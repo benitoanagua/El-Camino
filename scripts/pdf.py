@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
 
 from maestro import RAIZ, VERSION, generar
 
@@ -59,13 +59,15 @@ def estilo(nombre, **kw):
 
 
 E = {
-    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=20, leading=25, spaceBefore=6, spaceAfter=10),
-    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=13.5, leading=18, spaceBefore=10, spaceAfter=6),
-    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=11, leading=15, spaceBefore=6),
+    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=21, leading=27, textColor=CARBON, spaceBefore=13, spaceAfter=11, keepWithNext=True),
+    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=14, leading=19, textColor=colors.HexColor("#176477"), spaceBefore=12, spaceAfter=7, keepWithNext=True),
+    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=11.5, leading=16, spaceBefore=8, spaceAfter=4, keepWithNext=True),
     "p": estilo("p"),
     "li": estilo("li", leftIndent=12, bulletIndent=2, spaceAfter=2),
-    "celda": estilo("celda", fontSize=8, leading=10.5, spaceAfter=0),
+    "celda": estilo("celda", fontSize=8.2, leading=11, spaceAfter=0, splitLongWords=0),
     "pie": estilo("pie", fontSize=7.5, leading=10, alignment=1),
+    "portada": estilo("portada", fontName="Manrope-Bold", fontSize=34, leading=41, textColor=CARBON, alignment=0, spaceAfter=12),
+    "bajada": estilo("bajada", fontSize=12, leading=18, textColor=colors.HexColor("#334646"), spaceAfter=12),
 }
 
 
@@ -77,16 +79,43 @@ def linea(t):
 
 
 def tabla(filas):
+    """Tabla editorial con columnas proporcionadas y texto sin cortes arbitrarios."""
     n = len(filas[0])
-    ancho = 174 * mm
-    largos = [max(8, min(45, max(len(f[i]) for f in filas))) for i in range(n)]
-    t = Table([[Paragraph(linea(c), E["celda"]) for c in f] for f in filas],
-              colWidths=[ancho * l / sum(largos) for l in largos], repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), MARFIL),
-                           ("LINEBELOW", (0, 0), (-1, 0), 1.2, NARANJA),
-                           ("LINEBELOW", (0, 1), (-1, -1), 0.3, colors.lightgrey),
-                           ("VALIGN", (0, 0), (-1, -1), "TOP")]))
-    return [t, Spacer(1, 6)]
+    ancho = A4[0] - 36 * mm
+    largos = []
+    for i in range(n):
+        muestras = [len(re.sub(r"[*_]", "", f[i])) for f in filas]
+        largos.append(max(12, min(42, max(muestras, default=12))))
+    minimo = [ancho * .11 for _ in range(n)]
+    pesos = [max(1, v) for v in largos]
+    disponible = ancho - sum(minimo)
+    col_widths = [m + disponible * p / sum(pesos) for m, p in zip(minimo, pesos)]
+    celdas = []
+    for ri, fila in enumerate(filas):
+        estilo_celda = estilo(
+            f"tabla_{ri}", fontName="Inter-Bold" if ri == 0 else "Inter-Regular",
+            fontSize=8.2, leading=11, textColor=MARFIL if ri == 0 else CARBON,
+            spaceAfter=0, splitLongWords=0
+        )
+        celdas.append([Paragraph(linea(c), estilo_celda) for c in fila])
+    t = Table(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
+    reglas = [
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334646")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.4, colors.HexColor("#176477")),
+        ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+        ("TOPPADDING", (0, 0), (-1, 0), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 8),
+        ("TOPPADDING", (0, 1), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 1), (-1, -1), 6),
+    ]
+    for ri in range(1, len(filas)):
+        if ri % 2 == 0:
+            reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#F5F1E8")))
+    t.setStyle(TableStyle(reglas))
+    return [t, Spacer(1, 9)]
 
 
 def markdown(texto):
@@ -112,18 +141,25 @@ def markdown(texto):
 
 def pagina(lienzo, doc):
     lienzo.saveState()
-    lienzo.setFillColor(NARANJA)
-    lienzo.rect(0, A4[1] - 3 * mm, A4[0], 3 * mm, stroke=0, fill=1)
-    lienzo.setFillColor(CARBON)
-    lienzo.setFont("Inter-Regular", 7.5)
-    lienzo.drawString(18 * mm, 10 * mm, f"El Camino · versión {VERSION} · propuesta para aprobación")
-    lienzo.drawRightString(A4[0] - 18 * mm, 10 * mm, str(doc.page))
+    if doc.page > 1:
+        lienzo.setFillColor(colors.HexColor("#176477"))
+        lienzo.rect(20 * mm, A4[1] - 13 * mm, 12 * mm, 1.2 * mm, stroke=0, fill=1)
+        lienzo.setFillColor(colors.HexColor("#334646"))
+        lienzo.setFont("Inter-Bold", 7)
+        lienzo.drawString(36 * mm, A4[1] - 13.5 * mm, "EL CAMINO  /  DOCUMENTO MAESTRO")
+        lienzo.setStrokeColor(colors.HexColor("#D8CCB9"))
+        lienzo.setLineWidth(.4)
+        lienzo.line(20 * mm, A4[1] - 16 * mm, A4[0] - 20 * mm, A4[1] - 16 * mm)
+        lienzo.setFillColor(colors.HexColor("#334646"))
+        lienzo.setFont("Inter-Regular", 7.2)
+        lienzo.drawString(20 * mm, 10 * mm, f"El Camino · versión {VERSION} · propuesta para aprobación")
+        lienzo.drawRightString(A4[0] - 20 * mm, 10 * mm, f"{doc.page:02d}")
     lienzo.restoreState()
 
 
 def guardar(nombre, flujo, titulo):
     doc = SimpleDocTemplate(str(SALIDA / nombre), pagesize=A4, title=titulo, author="Mamaya Tech",
-                            leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=18 * mm)
+                            leftMargin=20 * mm, rightMargin=20 * mm, topMargin=22 * mm, bottomMargin=20 * mm)
     doc.build(flujo, onFirstPage=pagina, onLaterPages=pagina)
 
 
@@ -144,7 +180,13 @@ def main():
     from marca import generar_marca
 
     generar_marca()
-    guardar("documento-maestro.pdf", markdown(generar()), "El Camino: Documento maestro")
+    portada = [Spacer(1, 35 * mm), Paragraph("EL CAMINO", estilo("marca_portada", fontName="Inter-Bold", fontSize=10, leading=14, textColor=colors.HexColor("#176477"), spaceAfter=16)),
+               Paragraph("Documento<br/>maestro", E["portada"]),
+               Paragraph("Programa de desarrollo, reconocimiento y transferencia de conocimiento", E["bajada"]),
+               Spacer(1, 12 * mm),
+               Paragraph(f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", estilo("version_portada", fontName="Inter-Bold", fontSize=8, leading=12, textColor=colors.HexColor("#334646"))),
+               Spacer(1, 45 * mm), Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=18, leading=24, textColor=colors.HexColor("#287653"))), PageBreak()]
+    guardar("documento-maestro.pdf", portada + markdown(generar()), "El Camino: Documento maestro")
     print("Generado salida/documento-maestro.pdf")
 
 
