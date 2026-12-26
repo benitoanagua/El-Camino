@@ -11,7 +11,7 @@ Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 |---|---|
 | [programa](programa/) | Fuente única de las reglas |
 | [plantillas](plantillas/) | Fichas y Bitácora |
-| [identidad](identidad/README.md) | Marca, iconografía y láminas |
+| [identidad](identidad/README.md) | Marca, iconografía, línea gráfica y recursos vectoriales |
 | [comunicacion](comunicacion/ceremonia.md) | Ceremonia y [frases](comunicacion/frases.md) |
 | [implementacion](implementacion/plan.md) | Plan, indicadores, [presupuesto](implementacion/presupuesto.md) y [aprobaciones](implementacion/aprobaciones.md) |
 
@@ -25,7 +25,7 @@ El estado de cada entregable está en [entregables.md](entregables.md).
 ## Generar PDF
 `pip install -r requirements.txt && python3 scripts/pdf.py` crea en `salida/` el sistema de marca y el documento maestro. GitHub Actions también los publica como artefacto de cada ejecución.
 
-El arte que falta está en [pendientes](identidad/iconos/pendientes.md).
+El arte que falta está en [pendientes](identidad/iconos/pendientes.md). La dirección visual transversal está en [línea gráfica Editorial Journey](identidad/linea-grafica.md), con tokens en `identidad/tokens.json` y motivos SVG en `identidad/recursos/`.
 
 El sistema de marca se escribe en `marca/`, un archivo por parte. Se edita el texto y se vuelve a ejecutar el script; no necesita IA ni internet tras instalar las dependencias.
 
