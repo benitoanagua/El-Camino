@@ -23,9 +23,11 @@ El estado de cada entregable está en [entregables.md](entregables.md).
 3. Confirma ambos cambios. GitHub comprueba que coincidan y que no haya enlaces rotos.
 
 ## Generar PDF
-`pip install -r requirements.txt && python3 scripts/pdf.py` crea en `salida/` el brandbook y el documento maestro. GitHub Actions también los publica como artefacto de cada ejecución.
+`pip install -r requirements.txt && python3 scripts/pdf.py` crea en `salida/` el sistema de marca y el documento maestro. GitHub Actions también los publica como artefacto de cada ejecución.
 
 El arte que falta está en [pendientes](identidad/iconos/pendientes.md).
+
+El sistema de marca se escribe en `marca/`, un archivo por parte. Se edita el texto y se vuelve a ejecutar el script; no necesita IA ni internet tras instalar las dependencias.
 
 ## Cuidados
 - No guardar contraseñas, códigos de aprobación ni datos personales de clientes.

@@ -16,3 +16,7 @@
 - Logotipo, fuentes, recortes provisionales y lista de arte pendiente.
 - Validación de Aprendiz corregida y suplencia inicial.
 - `verificar.py` pasa a `maestro.py`; versión en `VERSION`.
+
+## Sistema de marca
+- `marca/` con las siete partes y `scripts/marca.py`, que genera el PDF 16:9.
+- Reemplaza al brandbook anterior.

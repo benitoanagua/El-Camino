@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Genera salida/brandbook.pdf y salida/documento-maestro.pdf desde el contenido del repo.
+"""Genera los PDF: documento maestro y sistema de marca (ver marca.py).
 
-Uso: pip install -r requirements.txt && python3 scripts/pdf.py
-Arte final: identidad/iconos/final/ICO-xx.png reemplaza al borrador del mismo código.
-"""
+Uso: pip install -r requirements.txt && python3 scripts/pdf.py"""
 import re
 from xml.sax.saxutils import escape
 
@@ -13,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from maestro import RAIZ, VERSION, generar
 
@@ -129,32 +127,6 @@ def guardar(nombre, flujo, titulo):
     doc.build(flujo, onFirstPage=pagina, onLaterPages=pagina)
 
 
-def imagen(ruta, ancho, alto):
-    img = Image(str(ruta))
-    img._restrictSize(ancho, alto)
-    return img
-
-
-def rejilla(piezas, columnas, alto):
-    """piezas: filas [código, nombre, concepto] de identidad/iconografia.md."""
-    celdas = []
-    for codigo, nombre, concepto in piezas:
-        final = ID / "iconos" / "final" / f"{codigo}.png"
-        borrador = ID / "iconos" / "borrador" / f"{codigo}.png"
-        arte = final if final.exists() else borrador if borrador.exists() else None
-        estado = "Final" if arte == final else "Borrador" if arte else "Pendiente"
-        if estado == "Borrador" and codigo in ("ICO-06", "ICO-10", "ICO-13"):
-            estado = "Borrador con el concepto anterior"
-        nombre = nombre.split(":")[0]
-        vista = imagen(arte, 174 * mm / columnas - 8 * mm, alto) if arte else Paragraph("Sin arte todavía", E["pie"])
-        celdas.append([vista, Paragraph(f"<b>{codigo} · {linea(nombre)}</b><br/>{linea(concepto)}<br/><i>{estado}</i>", E["pie"])])
-    celdas += [[""]] * (-len(celdas) % columnas)
-    t = Table([celdas[i:i + columnas] for i in range(0, len(celdas), columnas)],
-              colWidths=[174 * mm / columnas] * columnas)
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (0, 0), (-1, -1), "CENTER")]))
-    return t
-
-
 def iconos():
     piezas = []
     for t in tablas(leer("identidad/iconografia.md")):
@@ -167,48 +139,13 @@ def iconos():
     return piezas
 
 
-def brandbook():
-    fundamentos = leer("programa/01-fundamentos.md")
-    identidad = leer("identidad/README.md")
-    piezas = iconos()
-    h = lambda t: Paragraph(t, E["h1"])
-    f = [Spacer(1, 55 * mm), imagen(LOGO, 70 * mm, 20 * mm), Spacer(1, 18 * mm),
-         Paragraph("EL CAMINO", estilo("t", fontName="Manrope-Bold", fontSize=42, leading=48, alignment=1)),
-         Paragraph("Brandbook", estilo("s", fontSize=16, leading=22, alignment=1, textColor=NARANJA)),
-         Paragraph("Programa de desarrollo, reconocimiento y transferencia de conocimiento", E["pie"]),
-         PageBreak(), h("Esencia")]
-    for titulo in ("Visión", "Credo", "Valores"):
-        f += [Paragraph(titulo, E["h2"])] + markdown(seccion(fundamentos, titulo))
-    f += [PageBreak(), h("Marca")] + markdown("## Dirección\n" + seccion(identidad, "Dirección aprobada"))
-    f += [Spacer(1, 8), imagen(LOGO, 90 * mm, 25 * mm), Spacer(1, 8)]
-    f += markdown("## Reglas\n" + seccion(identidad, "Reglas"))
-    f += markdown("## Símbolo del programa\n" + seccion(identidad, "Símbolo del programa") + "\n*Vector pendiente.*")
-    f += [PageBreak(), h("Color")]
-    muestras = [["", Paragraph(f"<b>{n}</b><br/>{c}", E["p"])] for n, c in PALETA.items()]
-    t = Table(muestras, colWidths=[55 * mm, 80 * mm], rowHeights=17 * mm)
-    t.setStyle(TableStyle([("BACKGROUND", (0, i), (0, i), colors.HexColor(c)) for i, c in enumerate(PALETA.values())]
-                          + [("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("GRID", (0, 0), (0, -1), 2, colors.white)]))
-    f += [t, Paragraph("Naranja y gris medidos en el PNG; confirmar con el vector oficial.", E["p"]),
-          Paragraph("Tipografía", E["h2"]),
-          Paragraph("Manrope Bold · AaBbCc 0123 ÁÉÍÓÚ Ññ", E["h1"]),
-          Paragraph("Inter Regular · Texto, documentación e interfaces. ¿Lo confirmaste con el usuario?", E["p"]),
-          PageBreak(), h("Iconografía")]
-    f += markdown(seccion(leer("identidad/iconografia.md"), "Dirección artística"))
-    f += markdown("## Legibilidad\n" + seccion(leer("identidad/iconografia.md"), "Reglas de legibilidad"))
-    f += [Paragraph("Emblemas de etapa", E["h2"]), rejilla(piezas[:4], 4, 48 * mm),
-          PageBreak(), h("Insignias"), rejilla(piezas[4:], 4, 36 * mm),
-          PageBreak(), h("Frases y ceremonia")]
-    f += tabla(tablas(leer("comunicacion/frases.md"))[0]) + markdown(leer("comunicacion/ceremonia.md").split("\n", 1)[1].replace(" Ver [frases](frases.md).", ""))
-    f += [PageBreak(), h("Piezas físicas")] + tabla(tablas(seccion(leer("entregables.md"), "3. Reconocimientos físicos"))[0])
-    f += markdown("No fabricar antes de aprobar las artes maestras.")
-    return f
-
-
 def main():
     SALIDA.mkdir(exist_ok=True)
-    guardar("brandbook.pdf", brandbook(), "El Camino: Brandbook")
+    from marca import generar_marca
+
+    generar_marca()
     guardar("documento-maestro.pdf", markdown(generar()), "El Camino: Documento maestro")
-    print("Generados en salida/: brandbook.pdf y documento-maestro.pdf")
+    print("Generado salida/documento-maestro.pdf")
 
 
 if __name__ == "__main__":

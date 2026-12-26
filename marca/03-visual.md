@@ -1,0 +1,65 @@
+# Identidad visual y dirección de arte
+La estrategia y la voz, traducidas a lo gráfico.
+
+<!-- pagina: logotipo -->
+
+## Reglas del logotipo
+El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco** (acompañamiento). El vector definitivo está pendiente.
+
+| Regla propuesta | Valor |
+|---|---|
+| Área de protección | La altura de la «E» del nombre en los cuatro lados |
+| Tamaño mínimo del logotipo | 30 mm o 120 px de ancho |
+| Tamaño mínimo del símbolo | 7 mm o 24 px |
+| Versiones | Horizontal, símbolo solo, una tinta y negativo |
+
+<!-- pagina: incorrectos -->
+
+## Color
+| Color | HEX | Significado y uso |
+|---|---|---|
+| Arena | #C8A477 | El inicio del recorrido (Iniciado) |
+| Azul | #176477 | Aprendizaje (Aprendiz) |
+| Verde | #287653 | Protección (Guardián) |
+| Carbón | #292C2D | Experiencia (Maestro) y texto |
+| Marfil | #F5F1E8 | Fondo principal |
+| Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
+| Gris Mamaya | #334646 | Firma corporativa |
+
+<!-- pagina: color -->
+
+## Tipografía
+| Nivel | Fuente | Pantalla | Impreso |
+|---|---|---|---|
+| Portada | Manrope Bold | 48 px | 42 pt |
+| Título | Manrope Bold | 28 px | 20 pt |
+| Subtítulo | Manrope Bold | 20 px | 14 pt |
+| Texto | Inter Regular | 16 px | 10 pt |
+| Etiqueta | Inter Bold | 12 px | 8 pt |
+
+En documentos de oficina sin estas fuentes se usa Arial.
+
+<!-- pagina: tipografia -->
+
+## Fotografía e ilustración
+| Categoría | Qué muestra |
+|---|---|
+| Panorama | La operación que se protege: plantas, despachos, puntos de venta |
+| Detalle | Manos, pantallas sin datos, apuntes |
+| Personas | Colegas trabajando juntos, sin poses forzadas |
+| Ilustración | Emblemas e insignias con contorno y textura comunes |
+
+Luz natural y color cálido. Toda foto de personas requiere su consentimiento, y ninguna muestra contraseñas, códigos ni datos de clientes.
+
+## Iconografía y acabados
+| Pieza | Forma | Acabado propuesto |
+|---|---|---|
+| Emblemas de etapa | Arco | Impresión mate |
+| Insignias de Aprendiz | Círculo | Adhesivo mate resistente al roce |
+| Insignias de Guardián | Escudo | Pin metálico esmaltado |
+| Piezas de equipo | Hexágono | Emblema para el mural |
+| Maestro | Anillo de sello | Acero grabado |
+
+Cada pieza debe reconocerse en blanco y negro a 2,5 cm.
+
+<!-- pagina: iconos -->
