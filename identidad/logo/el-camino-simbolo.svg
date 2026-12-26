@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Símbolo de El Camino</title><desc id="desc">Una ruta ascendente que cruza un arco y se abre hacia un horizonte.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 194V112a92 92 0 0 1 184 0v82" stroke="#334646" stroke-width="14"/>
+    <path d="M58 194c0-28 20-42 43-57 24-16 43-29 43-57" stroke="#C8A477" stroke-width="15"/>
+    <path d="M144 80l-1 31 30-7" stroke="#F5821F" stroke-width="12"/>
+    <path d="M58 194h140" stroke="#334646" stroke-width="14"/>
+    <circle cx="58" cy="194" r="10" fill="#C8A477" stroke="none"/>
+    <circle cx="198" cy="194" r="10" fill="#176477" stroke="none"/>
+  </g>
+</svg>
