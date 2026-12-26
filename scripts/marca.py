@@ -136,13 +136,17 @@ def cerrar(actual=None, claro=False):
 
 
 def base(n, titulo, bajada=""):
-    """Página de contenido: panel de título a la izquierda, contenido a la derecha."""
+    """Página de contenido con panel editorial contenido y eje cromático."""
     caja(0, 0, W, H, MARFIL)
-    caja(0, 35, 290, H - 35, FONDOS[n])
-    texto(32, H - 46, f"{n + 1:02d}  {partes[n]['titulo']}"[:44], 9, "Inter-Bold", MARFIL)
-    y = titular(32, H - 96, titulo, 230, 30, MARFIL)
+    caja(0, 35, 252, H - 35, FONDOS[n])
+    caja(252, 35, 3, H - 35, ARENA)
+    texto(30, H - 46, f"{n + 1:02d}  /  {partes[n]['titulo'].upper()}"[:48], 8.5, "Inter-Bold", MARFIL)
+    y = titular(30, H - 100, titulo, 198, 28, MARFIL)
     if bajada:
-        parrafo(32, y - 4, 225, bajada, 11, MARFIL)
+        parrafo(30, y - 12, 192, bajada, 10.5, MARFIL)
+    lz.setStrokeColor(colors.Color(1, 1, 1, alpha=.22))
+    lz.setLineWidth(.6)
+    lz.line(30, 64, 222, 64)
 
 
 def contenido(n, titulo, cuerpo):
@@ -153,15 +157,16 @@ def contenido(n, titulo, cuerpo):
     if abierta:
         caja(0, 0, W, H, MARFIL)
         caja(48, H - 78, 34, 2, FONDOS[n])
-        texto(48, H - 58, f"{n + 1:02d}  /  {partes[n]['titulo'].upper()}", 9, "Inter-Bold", GRIS)
-        titular(48, H - 105, titulo, 820, 31, CARBON)
+        texto(48, H - 58, f"{n + 1:02d}  /  {partes[n]['titulo'].upper()}", 8.5, "Inter-Bold", GRIS)
+        texto(W - 48, H - 58, f"{pagina_siguiente:02d}", 9, "Inter-Bold", FONDOS[n], "r")
+        titular(48, H - 105, titulo, 820, 32, CARBON)
         lz.setStrokeColor(colors.HexColor("#D8CCB9"))
         lz.setLineWidth(.6)
         lz.line(48, H - 125, W - 48, H - 125)
         x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 48, 864, H - 160, H - 145
     else:
         base(n, titulo)
-        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 322, 610, H - 110, H - 52
+        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 282, 638, H - 110, H - 52
 
     for l in cuerpo.split("\n") + [""]:
         if l.startswith("|"):
@@ -428,20 +433,32 @@ def generar_marca():
     lz.setTitle("El Camino: Sistema de marca")
     lz.setAuthor("Mamaya Tech")
 
-    paisaje(0, 0, W, H, ARENA)
-    caja(0, 0, 500, H, CARBON)
-    texto(44, 360, "El Camino", 72, "Manrope-Bold", MARFIL)
-    texto(44, 305, "Sistema de marca", 30, "Manrope-Bold", NARANJA)
-    texto(44, 270, f"Versión {VERSION} · propuesta para aprobación", 13, color=MARFIL)
-    logo_mamaya(54, 60, 160)
+    # Portada: contraste tipográfico, paisaje a sangre y firma secundaria.
+    paisaje(468, 35, 492, H - 35, ARENA)
+    caja(0, 0, 492, H, CARBON)
+    caja(44, 442, 34, 3, NARANJA)
+    texto(44, 408, "PROGRAMA DE DESARROLLO  /  MAMAYA TECH", 8.5, "Inter-Bold", MARFIL)
+    texto(42, 302, "El Camino", 68, "Manrope-Bold", MARFIL)
+    texto(44, 260, "Sistema de marca", 25, "Manrope-Bold", NARANJA)
+    lz.setStrokeColor(colors.Color(1, 1, 1, alpha=.25))
+    lz.line(44, 232, 420, 232)
+    texto(44, 205, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", 8.5, "Inter-Bold", MARFIL)
+    texto(44, 94, "Nadie empieza solo.", 17, "Manrope-Bold", MARFIL)
+    logo_mamaya(44, 48, 128)
     cerrar(claro=True)
 
     caja(0, 0, W, H, CARBON)
-    texto(44, H - 60, "Contenido", 24, "Manrope-Bold", NARANJA)
+    caja(44, H - 76, 34, 3, NARANJA)
+    texto(44, H - 112, "Contenido", 31, "Manrope-Bold", MARFIL)
+    texto(W - 44, H - 108, "EL CAMINO  /  SISTEMA DE MARCA", 8, "Inter-Bold", ARENA, "r")
     for i, p in enumerate(partes):
-        y = 420 - i * 52
-        texto(44, y, f"{i + 1:02d}", 30, color=ARENA)
-        texto(110, y, p["titulo"], 30, "Manrope-Bold", MARFIL)
+        y = 402 - i * 49
+        lz.setStrokeColor(colors.Color(1, 1, 1, alpha=.16))
+        lz.setLineWidth(.5)
+        lz.line(44, y - 13, W - 44, y - 13)
+        texto(44, y, f"{i + 1:02d}", 18, "Manrope-Bold", ARENA)
+        texto(105, y, p["titulo"], 22, "Manrope-Bold", MARFIL)
+        texto(W - 44, y + 2, "CAPÍTULO", 7, "Inter-Bold", GRIS, "r")
     cerrar(claro=True)
 
     for n, p in enumerate(partes):
