@@ -3,10 +3,9 @@
 
 **Versión 1.0**
 
-Este catálogo organiza los entregables como un proyecto de identidad, desarrollo organizacional y experiencia interna. Cada paquete debe tener propósito, contenido, especificaciones y criterios de aceptación.
+Este catálogo organiza los entregables como un proyecto de identidad, desarrollo organizacional y experiencia interna.
 
 ## Resumen
-
 - 8 paquetes de trabajo.
 - 4 emblemas de etapa.
 - 10 insignias de logros.
@@ -23,14 +22,13 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 | ID-05 | Sistema cromático | Colores corporativos, etapas y fondos. |
 | ID-06 | Sistema tipográfico | Manrope, Inter y jerarquías. |
 | ID-07 | Recursos gráficos | Texturas, fondos, separadores y elementos decorativos. |
-| ID-08 | Manual de identidad | Reglas de aplicación y usos incorrectos. |
+| ID-08 | Manual de identidad | Reglas y usos incorrectos. |
 
-**Aceptación:** marca reproducible en pantalla e impresión, con relación institucional clara y sin modificar el logotipo original de Mamaya Tech.
+**Aceptación:** marca reproducible en pantalla e impresión, relación institucional clara y sin modificar el logotipo original de Mamaya Tech.
 
 ## 2. Sistema iconográfico (ICO)
 
-### Emblemas de etapa
-
+### Emblemas
 | Código | Emblema | Concepto |
 |---|---|---|
 | ICO-01 | Iniciado | Caminante |
@@ -38,8 +36,7 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 | ICO-03 | Guardián | Fortaleza |
 | ICO-04 | Maestro | Antorcha |
 
-### Insignias de logros
-
+### Insignias
 | Código | Insignia |
 |---|---|
 | ICO-05 | Lectura |
@@ -53,37 +50,19 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 | ICO-13 | Nunca Más |
 | ICO-14 | Legado |
 
-### Especificación técnica de cada ilustración
+Cada símbolo tendrá ilustración principal a color, versión simplificada, monocromática, fondo transparente, aplicación sobre color de etapa y versión para tamaños pequeños.
 
-Cada símbolo tendrá:
-- Ilustración principal a color.
-- Versión simplificada.
-- Versión monocromática.
-- Fondo transparente.
-- Aplicación sobre color de etapa.
-- Aplicación en tamaños pequeños.
-- Archivo maestro SVG editable.
-- Exportación PNG de alta resolución.
-- PDF cuando se requiera para producción o presentación.
+**Dirección artística:** ilustración conceptual contemporánea, personalidad editorial, formas simplificadas y orgánicas, profundidad moderada, texturas y sombras controladas. Las 14 piezas compartirán técnica, contornos, sombras, texturas, paleta y complejidad visual. No se usará una plantilla que convierta todos los símbolos en escudos o medallones; cada ilustración tendrá composición propia.
 
-**Dirección artística:** ilustración conceptual contemporánea, personalidad editorial, formas simplificadas y orgánicas, profundidad moderada, texturas y sombras controladas. Las 14 piezas compartirán técnica, contornos, sombras, texturas, paleta y complejidad visual.
+**Formatos:** SVG editable como maestro; PNG de alta resolución y PDF cuando corresponda.
 
-No se usará una plantilla que convierta todos los símbolos en escudos o medallones. Cada ilustración tendrá composición propia.
+Láminas: cuatro emblemas, seis logros de Aprendiz, cuatro logros de Guardián, colección general y especificaciones visuales.
 
-### Láminas de presentación
-
-- Lámina de cuatro emblemas.
-- Lámina de seis logros de Aprendiz.
-- Lámina de cuatro logros de Guardián.
-- Lámina general de colección.
-- Lámina de especificaciones visuales.
-
-**Aceptación:** todas parecen parte de la misma familia, pero cada símbolo es individualmente reconocible.
+**Aceptación:** las piezas pertenecen a la misma familia, pero cada símbolo es individualmente reconocible.
 
 ## 3. Reconocimientos físicos (PHY)
 
 ### Portacredenciales
-
 | Código | Producto | Características |
 |---|---|---|
 | PHY-01 | Iniciado | Arena |
@@ -91,29 +70,28 @@ No se usará una plantilla que convierta todos los símbolos en escudos o medall
 | PHY-03 | Guardián | Verde |
 | PHY-04 | Maestro | Carbón |
 
-Cada diseño incluye nombre de etapa, emblema y firma visual de El Camino.
+Cada diseño incluye nombre de etapa, emblema y firma visual.
 
 ### Reconocimientos
-
 | Código | Producto | Especificación |
 |---|---|---|
-| PHY-05 | Llavero de Iniciado | Cordón trenzado arena, emblema y pieza metálica. |
-| PHY-06 | Adhesivos de Aprendiz | Seis diseños individuales, resistentes y troquelados. |
-| PHY-07 | Pines de Guardián | Cuatro diseños, esmalte metálico y fijación definida. |
+| PHY-05 | Llavero de Iniciado | Cordón trenzado arena y pieza metálica. |
+| PHY-06 | Adhesivos de Aprendiz | Seis ilustraciones individuales, resistentes y troqueladas. |
+| PHY-07 | Pines de Guardián | Cuatro ilustraciones, esmalte y fijación definidos. |
 | PHY-08 | Anillo de Maestro | Símbolo, grabado interior, acero preferente y alternativa sin anillo. |
-| PHY-09 | Empaque | Caja o empaque de reconocimientos. |
-| PHY-10 | Tarjetas | Tarjetas individuales de presentación. |
+| PHY-09 | Empaque | Caja o empaque. |
+| PHY-10 | Tarjetas | Tarjetas individuales. |
 | PHY-11 | Estuche Maestro | Presentación del reconocimiento. |
 | PHY-12 | Exhibidor | Mural físico de insignias. |
 
-**Aceptación:** diseño aprobado, dimensiones, materiales, acabados, especificación de fabricación y cotización.
+**Aceptación:** diseño, dimensiones, materiales, acabados, especificación de fabricación y cotización aprobados.
 
 ## 4. Sistema documental (DOC)
 
 | Código | Entregable | Contenido |
 |---|---|---|
 | DOC-01 | Bitácora del Camino | Registro de progreso y logros. |
-| DOC-02 | Ficha de evidencia | Formulario de cada logro. |
+| DOC-02 | Ficha de evidencia | Formulario por logro. |
 | DOC-03 | Ficha de evaluación | Criterios de validación. |
 | DOC-04 | Certificado de etapa | Reconocimiento formal. |
 | DOC-05 | Certificado de logro | Reconocimiento individual. |
@@ -121,13 +99,13 @@ Cada diseño incluye nombre de etapa, emblema y firma visual de El Camino.
 | DOC-07 | Biblioteca | Estructura documental. |
 | DOC-08 | Guía de uso | Registro y consulta. |
 | DOC-09 | Reglamento | Reglas de funcionamiento. |
-| DOC-10 | Manual del Maestro | Responsabilidades y metodología de acompañamiento. |
+| DOC-10 | Manual del Maestro | Responsabilidades y metodología. |
 
-La Bitácora registra integrante, etapa, fecha de ingreso, maestro, logros, evidencias, validadores, observaciones e historial de progresión. La versión digital será fuente principal y la imprimible será complemento.
+La Bitácora registra integrante, etapa, ingreso, maestro, logros, evidencias, validadores, observaciones e historial. La versión digital será fuente principal; la imprimible, complementaria.
 
 ## 5. Experiencia digital (DIG)
 
-No desarrollar una aplicación completa de inicio. Primero diseñar y validar la experiencia.
+No desarrollar una aplicación completa antes de validar necesidades. Diseñar primero un prototipo navegable.
 
 | Código | Módulo | Funcionalidades |
 |---|---|---|
@@ -140,7 +118,7 @@ No desarrollar una aplicación completa de inicio. Primero diseñar y validar la
 | DIG-07 | Gratitud | Reconocimiento entre colegas. |
 | DIG-08 | Misión Conjunta | Contribuciones colectivas. |
 
-Pantallas: inicio, perfil, detalle de etapa, catálogo de logros, detalle de logro, registro de evidencia, historial, Biblioteca, perfil del Maestro y mural.
+Pantallas: inicio, perfil, detalle de etapa, catálogo y detalle de logros, registro de evidencia, historial, Biblioteca, perfil Maestro y mural.
 
 **Aceptación:** prototipo navegable, coherente con identidad y validado antes de desarrollar software.
 
@@ -165,14 +143,14 @@ Dimensiones de competencia: conocimiento funcional, diagnóstico, autonomía, do
 |---|---|---|
 | COM-01 | Presentación ejecutiva | Aprobación de dirección. |
 | COM-02 | Presentación del programa | Explicación al equipo. |
-| COM-03 | Kit de bienvenida | Integración de nuevos integrantes. |
+| COM-03 | Kit de bienvenida | Integración. |
 | COM-04 | Invitación a ceremonia | Reconocimiento mensual. |
 | COM-05 | Guion de ceremonia | Protocolo. |
 | COM-06 | Piezas de comunicación | Anuncios y novedades. |
 | COM-07 | Mural | Visibilidad de logros. |
 | COM-08 | Material de lanzamiento | Presentación inicial. |
 
-La ceremonia contempla bienvenida, contexto, presentación, explicación de evidencia, entrega, palabras del maestro o líder y cierre colectivo: «Este es el camino».
+Ceremonia: bienvenida, contexto, presentación, explicación de evidencia, entrega, palabras del maestro o líder y cierre «Este es el camino».
 
 ## 8. Gobierno y sostenibilidad (GOV)
 
@@ -182,14 +160,14 @@ La ceremonia contempla bienvenida, contexto, presentación, explicación de evid
 | GOV-02 | Matriz de responsabilidades | Responsables y aprobaciones. |
 | GOV-03 | Presupuesto | Costos iniciales y recurrentes. |
 | GOV-04 | Plan de implementación | Fases, tiempos y responsables. |
-| GOV-05 | Tablero de indicadores | Medición del impacto. |
+| GOV-05 | Tablero de indicadores | Medición de impacto. |
 | GOV-06 | Informe del piloto | Resultados y aprendizajes. |
-| GOV-07 | Plan de sostenibilidad | Continuidad y mantenimiento. |
+| GOV-07 | Plan de sostenibilidad | Continuidad. |
 | GOV-08 | Revisión anual | Evaluación y actualización. |
 
-## Formatos de archivos
+## Formatos
 
-| Tipo | Formato principal | Complementario |
+| Tipo | Principal | Complementario |
 |---|---|---|
 | Logotipos e ilustraciones | SVG | PNG, PDF |
 | Manual de identidad | PDF | Fuente editable |
@@ -202,20 +180,14 @@ La ceremonia contempla bienvenida, contexto, presentación, explicación de evid
 
 ## Estructura de carpetas
 
-```text
+\`\`\`text
 EL_CAMINO/
 ├── 00-gestion/
 ├── 01-fundamentos/
 ├── 02-identidad-visual/
 ├── 03-iconografia/
-│   ├── emblemas/
-│   │   ├── iniciado/
-│   │   ├── aprendiz/
-│   │   ├── guardian/
-│   │   └── maestro/
-│   ├── logros/
-│   │   ├── aprendiz/
-│   │   └── guardian/
+│   ├── emblemas/{iniciado,aprendiz,guardian,maestro}/
+│   ├── logros/{aprendiz,guardian}/
 │   ├── variantes/
 │   └── laminas/
 ├── 04-reconocimientos/
@@ -224,39 +196,35 @@ EL_CAMINO/
 ├── 07-modelo-operativo/
 ├── 08-comunicacion-lanzamiento/
 └── 09-gobierno-implementacion/
-```
+\`\`\`
 
-## Criterios generales de aceptación
-
-Un entregable se considera terminado cuando cumple:
-1. Completitud: contiene los elementos definidos.
-2. Consistencia: respeta el sistema visual y organizacional.
-3. Usabilidad: cumple su propósito.
-4. Validación: cuenta con revisión del responsable.
-5. Producción: dispone de archivos y especificaciones necesarios.
+## Criterios de aceptación
+1. Completitud.
+2. Consistencia con el sistema visual y organizacional.
+3. Usabilidad.
+4. Validación del responsable.
+5. Archivos y especificaciones necesarios.
 
 ## Priorización
 
 | Prioridad | Entregables | Momento |
 |---|---|---|
-| P0 — Imprescindible | Modelo operativo, gobierno, identidad básica y criterios de logros | Antes del piloto |
-| P1 — Necesario | 14 ilustraciones, Bitácora, certificados y prototipo digital | Durante diseño |
-| P2 — Producción | Pines, adhesivos, llavero, portacredenciales y anillo | Después de validar piloto |
-| P3 — Evolución | Plataforma digital, mural permanente y automatizaciones | Después del lanzamiento inicial |
+| P0 — Imprescindible | Modelo operativo, gobierno, identidad básica y criterios | Antes del piloto |
+| P1 — Necesario | 14 ilustraciones, Bitácora, certificados y prototipo | Durante diseño |
+| P2 — Producción | Pines, adhesivos, llavero, credenciales y anillo | Tras validar piloto |
+| P3 — Evolución | Plataforma, mural permanente y automatizaciones | Después del lanzamiento |
 
-## Secuencia de producción
-
-1. Aprobación de modelo, gobierno y arquitectura de marca.
-2. Identidad: logotipo, paleta, tipografía y manual.
-3. Iconografía: 14 ilustraciones.
-4. Reconocimientos físicos: diseño, prototipos y cotizaciones.
+## Secuencia
+1. Modelo, gobierno y arquitectura de marca.
+2. Identidad.
+3. Catorce ilustraciones.
+4. Reconocimientos físicos.
 5. Documentación y operación.
-6. Experiencia digital: prototipo y validación.
+6. Experiencia digital.
 7. Piloto y comunicación.
 8. Producción y lanzamiento.
 
-No fabricar objetos antes de aprobar las ilustraciones maestras.
+No fabricar objetos antes de aprobar ilustraciones maestras.
 
-## Tablero de seguimiento
-
-El estado de cada entregable debe distinguir: pendiente, en diseño, en revisión, aprobado y producido. Un entregable no se marca como completo solo por haberse iniciado.
+## Seguimiento
+Estados: pendiente, en diseño, en revisión, aprobado y producido. Un entregable no se marca completo solo por haberse iniciado.
