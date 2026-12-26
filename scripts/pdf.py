@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
+from reportlab.platypus import LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
 
 from maestro import RAIZ, VERSION, generar
 
@@ -59,8 +59,8 @@ def estilo(nombre, **kw):
 
 
 E = {
-    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=23, leading=29, textColor=CARBON, spaceBefore=17, spaceAfter=12, keepWithNext=True),
-    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor("#176477"), spaceBefore=15, spaceAfter=8, keepWithNext=True),
+    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=22, leading=28, textColor=CARBON, spaceBefore=19, spaceAfter=13, keepWithNext=True, borderColor=colors.HexColor("#C8A477"), borderWidth=0, borderPadding=(0, 0, 0, 0)),
+    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor("#176477"), spaceBefore=16, spaceAfter=8, keepWithNext=True),
     "h3": estilo("h3", fontName="Manrope-Bold", fontSize=12, leading=17, textColor=colors.HexColor("#334646"), spaceBefore=10, spaceAfter=5, keepWithNext=True),
     "p": estilo("p", fontSize=10, leading=15, spaceAfter=6),
     "li": estilo("li", fontSize=9.8, leading=14.5, leftIndent=14, bulletIndent=2, spaceAfter=4),
@@ -81,7 +81,7 @@ def linea(t):
 def tabla(filas):
     """Tabla editorial con columnas proporcionadas y texto sin cortes arbitrarios."""
     n = len(filas[0])
-    ancho = A4[0] - 36 * mm
+    ancho = A4[0] - 42 * mm
     largos = []
     for i in range(n):
         muestras = [len(re.sub(r"[*_]", "", f[i])) for f in filas]
@@ -98,7 +98,7 @@ def tabla(filas):
             spaceAfter=0, splitLongWords=0
         )
         celdas.append([Paragraph(linea(c), estilo_celda) for c in fila])
-    t = Table(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
+    t = LongTable(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
     reglas = [
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334646")),
         ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#C8A477")),
@@ -113,7 +113,7 @@ def tabla(filas):
     ]
     for ri in range(1, len(filas)):
         if ri % 2 == 0:
-            reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#F5F1E8")))
+            reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#EEE9DF")))
     t.setStyle(TableStyle(reglas))
     return [t, Spacer(1, 9)]
 
@@ -142,18 +142,18 @@ def markdown(texto):
 def pagina(lienzo, doc):
     lienzo.saveState()
     if doc.page > 1:
-        lienzo.setFillColor(colors.HexColor("#176477"))
-        lienzo.rect(20 * mm, A4[1] - 13 * mm, 12 * mm, 1.2 * mm, stroke=0, fill=1)
+        lienzo.setFillColor(colors.HexColor("#C8A477"))
+        lienzo.rect(21 * mm, A4[1] - 13 * mm, 16 * mm, 1.1 * mm, stroke=0, fill=1)
         lienzo.setFillColor(colors.HexColor("#334646"))
         lienzo.setFont("Inter-Bold", 7)
-        lienzo.drawString(36 * mm, A4[1] - 13.5 * mm, "EL CAMINO  /  DOCUMENTO MAESTRO")
+        lienzo.drawString(42 * mm, A4[1] - 13.5 * mm, "EL CAMINO  /  DOCUMENTO MAESTRO")
         lienzo.setStrokeColor(colors.HexColor("#D8CCB9"))
         lienzo.setLineWidth(.4)
-        lienzo.line(20 * mm, A4[1] - 16 * mm, A4[0] - 20 * mm, A4[1] - 16 * mm)
+        lienzo.line(21 * mm, A4[1] - 16 * mm, A4[0] - 21 * mm, A4[1] - 16 * mm)
         lienzo.setFillColor(colors.HexColor("#334646"))
         lienzo.setFont("Inter-Regular", 7.2)
-        lienzo.drawString(20 * mm, 10 * mm, f"El Camino · versión {VERSION} · propuesta para aprobación")
-        lienzo.drawRightString(A4[0] - 20 * mm, 10 * mm, f"{doc.page:02d}")
+        lienzo.drawString(21 * mm, 10 * mm, f"EL CAMINO  ·  VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
+        lienzo.drawRightString(A4[0] - 21 * mm, 10 * mm, f"{doc.page:02d}")
     lienzo.restoreState()
 
 
