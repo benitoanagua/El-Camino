@@ -43,6 +43,10 @@ Los códigos de Mamaya Tech se midieron en el [logotipo PNG](logo/mamaya-tech.pn
 ## Símbolo del programa
 Representa el camino (crecimiento), el horizonte (aprendizaje continuo) y el arco (acompañamiento).
 
+## Línea gráfica transversal
+
+La propuesta **Editorial Journey** define retícula, jerarquía tipográfica, componentes documentales, estados de madurez del arte y reglas comunes para el sistema de marca 16:9 y el documento maestro A4. Ver [línea gráfica](linea-grafica.md), [tokens](tokens.json), [motivo del camino](recursos/motivo-camino.svg) y [trama topográfica](recursos/trama-topografica.svg). Los SVG son recursos conceptuales; no sustituyen el logotipo vectorial ni se consideran artes de producción.
+
 ## Archivos
 - [Arte pendiente](iconos/pendientes.md).
 - Fuentes Manrope e Inter en `fuentes/`, con licencia OFL.
