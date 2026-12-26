@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Motivo editorial del camino</title>
+  <desc id="desc">Paisaje geométrico abstracto con horizonte, sol naranja institucional, montañas verde grisáceo y camino marfil. Recurso conceptual, no logotipo final.</desc>
+  <rect width="1600" height="900" fill="#F5F1E8"/>
+  <path d="M0 0H1600V560L1320 430 1040 590 760 380 470 590 220 430 0 560Z" fill="#C8A477"/>
+  <circle cx="1090" cy="310" r="190" fill="#F5821F"/>
+  <path d="M0 570 260 250 525 570 790 185 1080 570 1320 300 1600 580V900H0Z" fill="#334646"/>
+  <path d="M0 610 380 440 670 650 1010 455 1290 640 1600 510V900H0Z" fill="#292C2D"/>
+  <path d="M520 900C740 780 720 660 650 570S590 420 760 330C680 470 770 565 875 650S1010 800 920 900Z" fill="#F5F1E8"/>
+  <path d="M0 760C300 720 360 650 510 585M0 810C320 770 410 705 560 630" fill="none" stroke="#C8A477" stroke-width="3" opacity=".3"/>
+</svg>
