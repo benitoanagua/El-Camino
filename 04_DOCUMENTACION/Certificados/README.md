@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Certificados
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Pendiente: aún no hay archivos. Ver el [catálogo de entregables](../../00_GESTION/Plan_Entregables/catalogo-entregables.md).

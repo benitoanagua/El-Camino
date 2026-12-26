@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Cronograma
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Fases: alineación (2 semanas), diseño (3), piloto (3 meses), evaluación (2 semanas) y lanzamiento. Falta fijar fechas.

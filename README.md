@@ -7,7 +7,18 @@ Una iniciativa de Mamaya Tech.
 
 ## Documento rector
 
-El documento maestro vigente es la **versión 3.1 — propuesta para aprobación**. Se conserva en [01_IDENTIDAD/Manual/Documento_Maestro_v3.1.md](01_IDENTIDAD/Manual/Documento_Maestro_v3.1.md) como referencia integral del programa. Su contenido prevalece sobre borradores anteriores.
+El documento maestro vigente es [DOCUMENTO_MAESTRO.md](DOCUMENTO_MAESTRO.md), **versión 3.1, propuesta para aprobación**. Prevalece sobre cualquier otro archivo del repositorio. Las cantidades, metas y plazos son propuestas que se calibran en el piloto.
+
+## Una sola fuente por tema
+
+| Tema | Fuente |
+|---|---|
+| Logros y criterios | [Matriz de logros](06_OPERACION/Competencias/matriz-logros.md) |
+| Validación y reclamos | [Evaluación](06_OPERACION/Procedimientos/evaluacion.md) |
+| Iconografía | [02_ICONOGRAFIA](02_ICONOGRAFIA/README.md) |
+| Ceremonia y frases | [Ceremonias](07_COMUNICACION/Ceremonias/README.md) |
+| Indicadores | [Indicadores](08_GOBIERNO/Indicadores/README.md) |
+| Presupuesto | [Presupuesto](00_GESTION/Presupuesto/README.md) |
 
 ## Estructura del repositorio
 

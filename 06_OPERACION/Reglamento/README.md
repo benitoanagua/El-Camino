@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Reglamento
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Contenido: [reglamento.md](reglamento.md).

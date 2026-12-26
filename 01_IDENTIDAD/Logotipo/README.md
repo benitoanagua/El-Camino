@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Logotipo
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Aquí van el vector oficial de Mamaya Tech (sin modificar) y el logotipo de El Camino.

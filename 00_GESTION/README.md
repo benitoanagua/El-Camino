@@ -1,3 +1,3 @@
-# Sección de El Camino
+# 00 GESTION
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Entregables, cronograma, presupuesto y aprobaciones del programa.

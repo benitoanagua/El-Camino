@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Mentoria
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Contenido: [ficha-mentoria.md](ficha-mentoria.md), [modelo-mentoria.md](modelo-mentoria.md).

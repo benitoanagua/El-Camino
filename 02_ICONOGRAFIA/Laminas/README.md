@@ -1,3 +1,4 @@
-# Sección de El Camino
+# Láminas
+![Lámina borrador](lamina-emblemas-y-logros-v3.0-borrador.png)
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+**Borrador, anterior a la 3.1.** Pendiente: nuevos símbolos según [la guía](../README.md), piezas de equipo, Gris Mamaya en la paleta, logotipo oficial y versiones simplificadas.

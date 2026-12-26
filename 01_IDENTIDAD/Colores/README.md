@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Colores
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+Paleta definida en [01_IDENTIDAD](../README.md). Falta confirmar Naranja y Gris Mamaya.

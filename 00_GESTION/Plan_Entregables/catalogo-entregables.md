@@ -9,7 +9,8 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 - 8 paquetes de trabajo.
 - 4 emblemas de etapa.
 - 10 insignias de logros.
-- 14 ilustraciones principales.
+- 2 piezas de equipo.
+- 16 ilustraciones principales.
 
 ## 1. Identidad de marca (ID)
 
@@ -26,65 +27,11 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 
 **Aceptación:** marca reproducible en pantalla e impresión, relación institucional clara y sin modificar el logotipo original de Mamaya Tech.
 
-## 2. Sistema iconográfico (ICO)
+## 2. Sistema iconográfico (ICO-01 a ICO-16)
+Cuatro emblemas, diez insignias y dos piezas de equipo. Detalle y aceptación: [02_ICONOGRAFIA](../../02_ICONOGRAFIA/README.md).
 
-### Emblemas
-| Código | Emblema | Concepto |
-|---|---|---|
-| ICO-01 | Iniciado | Caminante |
-| ICO-02 | Aprendiz | Brújula |
-| ICO-03 | Guardián | Fortaleza |
-| ICO-04 | Maestro | Antorcha |
-
-### Insignias
-| Código | Insignia |
-|---|---|
-| ICO-05 | Lectura |
-| ICO-06 | Memoria |
-| ICO-07 | Huella Clara |
-| ICO-08 | Doble Check |
-| ICO-09 | Pido Refuerzos |
-| ICO-10 | Foco |
-| ICO-11 | Detective de Raíz |
-| ICO-12 | Puente |
-| ICO-13 | Nunca Más |
-| ICO-14 | Legado |
-
-Cada símbolo tendrá ilustración principal a color, versión simplificada, monocromática, fondo transparente, aplicación sobre color de etapa y versión para tamaños pequeños.
-
-**Dirección artística:** ilustración conceptual contemporánea, personalidad editorial, formas simplificadas y orgánicas, profundidad moderada, texturas y sombras controladas. Las 14 piezas compartirán técnica, contornos, sombras, texturas, paleta y complejidad visual. No se usará una plantilla que convierta todos los símbolos en escudos o medallones; cada ilustración tendrá composición propia.
-
-**Formatos:** SVG editable como maestro; PNG de alta resolución y PDF cuando corresponda.
-
-Láminas: cuatro emblemas, seis logros de Aprendiz, cuatro logros de Guardián, colección general y especificaciones visuales.
-
-**Aceptación:** las piezas pertenecen a la misma familia, pero cada símbolo es individualmente reconocible.
-
-## 3. Reconocimientos físicos (PHY)
-
-### Portacredenciales
-| Código | Producto | Características |
-|---|---|---|
-| PHY-01 | Iniciado | Arena |
-| PHY-02 | Aprendiz | Azul |
-| PHY-03 | Guardián | Verde |
-| PHY-04 | Maestro | Carbón |
-
-Cada diseño incluye nombre de etapa, emblema y firma visual.
-
-### Reconocimientos
-| Código | Producto | Especificación |
-|---|---|---|
-| PHY-05 | Llavero de Iniciado | Cordón trenzado arena y pieza metálica. |
-| PHY-06 | Adhesivos de Aprendiz | Seis ilustraciones individuales, resistentes y troqueladas. |
-| PHY-07 | Pines de Guardián | Cuatro ilustraciones, esmalte y fijación definidos. |
-| PHY-08 | Anillo de Maestro | Símbolo, grabado interior, acero preferente y alternativa sin anillo. |
-| PHY-09 | Empaque | Caja o empaque. |
-| PHY-10 | Tarjetas | Tarjetas individuales. |
-| PHY-11 | Estuche Maestro | Presentación del reconocimiento. |
-| PHY-12 | Exhibidor | Mural físico de insignias. |
-
-**Aceptación:** diseño, dimensiones, materiales, acabados, especificación de fabricación y cotización aprobados.
+## 3. Reconocimientos físicos (PHY-01 a PHY-12)
+Detalle: [03_RECONOCIMIENTOS](../../03_RECONOCIMIENTOS/README.md). Aceptación: diseño, medidas, materiales, fabricación y cotización aprobados.
 
 ## 4. Sistema documental (DOC)
 
@@ -103,24 +50,8 @@ Cada diseño incluye nombre de etapa, emblema y firma visual.
 
 La Bitácora registra integrante, etapa, ingreso, maestro, logros, evidencias, validadores, observaciones e historial. La versión digital será fuente principal; la imprimible, complementaria.
 
-## 5. Experiencia digital (DIG)
-
-No desarrollar una aplicación completa antes de validar necesidades. Diseñar primero un prototipo navegable.
-
-| Código | Módulo | Funcionalidades |
-|---|---|---|
-| DIG-01 | Perfil | Información, etapa y emblema. |
-| DIG-02 | Progreso | Logros alcanzados y pendientes. |
-| DIG-03 | Bitácora | Registro y consulta de evidencias. |
-| DIG-04 | Biblioteca | Guías y soluciones. |
-| DIG-05 | Mentoría | Maestro asignado y seguimiento. |
-| DIG-06 | Mural | Reconocimientos individuales y colectivos. |
-| DIG-07 | Gratitud | Reconocimiento entre colegas. |
-| DIG-08 | Misión Conjunta | Contribuciones colectivas. |
-
-Pantallas: inicio, perfil, detalle de etapa, catálogo y detalle de logros, registro de evidencia, historial, Biblioteca, perfil Maestro y mural.
-
-**Aceptación:** prototipo navegable, coherente con identidad y validado antes de desarrollar software.
+## 5. Experiencia digital (DIG-01 a DIG-08)
+Detalle: [05_DIGITAL](../../05_DIGITAL/README.md). Aceptación: prototipo navegable validado antes de desarrollar software.
 
 ## 6. Modelo operativo (OPS)
 
@@ -180,23 +111,17 @@ Ceremonia: bienvenida, contexto, presentación, explicación de evidencia, entre
 
 ## Estructura de carpetas
 
-\`\`\`text
-EL_CAMINO/
-├── 00-gestion/
-├── 01-fundamentos/
-├── 02-identidad-visual/
-├── 03-iconografia/
-│   ├── emblemas/{iniciado,aprendiz,guardian,maestro}/
-│   ├── logros/{aprendiz,guardian}/
-│   ├── variantes/
-│   └── laminas/
-├── 04-reconocimientos/
-├── 05-documentacion/
-├── 06-experiencia-digital/
-├── 07-modelo-operativo/
-├── 08-comunicacion-lanzamiento/
-└── 09-gobierno-implementacion/
-\`\`\`
+```text
+00_GESTION/
+01_IDENTIDAD/
+02_ICONOGRAFIA/
+03_RECONOCIMIENTOS/
+04_DOCUMENTACION/
+05_DIGITAL/
+06_OPERACION/
+07_COMUNICACION/
+08_GOBIERNO/
+```
 
 ## Criterios de aceptación
 1. Completitud.
@@ -210,14 +135,14 @@ EL_CAMINO/
 | Prioridad | Entregables | Momento |
 |---|---|---|
 | P0 — Imprescindible | Modelo operativo, gobierno, identidad básica y criterios | Antes del piloto |
-| P1 — Necesario | 14 ilustraciones, Bitácora, certificados y prototipo | Durante diseño |
+| P1 — Necesario | 16 ilustraciones, Bitácora, certificados y prototipo | Durante diseño |
 | P2 — Producción | Pines, adhesivos, llavero, credenciales y anillo | Tras validar piloto |
 | P3 — Evolución | Plataforma, mural permanente y automatizaciones | Después del lanzamiento |
 
 ## Secuencia
 1. Modelo, gobierno y arquitectura de marca.
 2. Identidad.
-3. Catorce ilustraciones.
+3. Dieciséis ilustraciones.
 4. Reconocimientos físicos.
 5. Documentación y operación.
 6. Experiencia digital.

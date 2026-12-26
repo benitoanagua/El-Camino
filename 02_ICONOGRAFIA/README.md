@@ -1,7 +1,7 @@
 # Sistema iconográfico de El Camino
 
-## Dirección artística aprobada
-**Ilustraciones conceptuales con personalidad**, de carácter editorial, elegante y cercano. No utilizar pictogramas genéricos ni forzar un contenedor geométrico común.
+## Dirección artística
+**Ilustraciones conceptuales con personalidad**, de carácter editorial, elegante y cercano. No utilizar pictogramas genéricos. **Propuesta por aprobar:** la forma indica el tipo (arco: etapas; círculo: Aprendiz; escudo: Guardián; hexágono: equipo).
 
 Todas las piezas deben compartir técnica de ilustración, tratamiento de contornos, sombras, texturas, paleta controlada, nivel de detalle y proporciones compatibles. La diversidad debe estar en los conceptos, no en la línea gráfica.
 
@@ -20,21 +20,32 @@ El caminante será el único emblema con figura humana como elemento principal.
 
 | Código | Logro | Concepto |
 |---|---|---|
-| ICO-05 | Lectura | Libro abierto iluminado. |
-| ICO-06 | Memoria | Piedras o capas de conocimiento equilibradas. |
-| ICO-07 | Huella Clara | Documento y pluma. |
-| ICO-08 | Doble Check | Dos verificaciones complementarias. |
-| ICO-09 | Pido Refuerzos | Personas que se ayudan durante una dificultad. |
-| ICO-10 | Foco | Cumbre u objetivo identificado. |
+| ICO-05 | Lectura | Libro abierto con marcador naranja. |
+| ICO-06 | Memoria | Mapa plegado con ruta y punto. |
+| ICO-07 | Huella Clara | Huellas sobre una hoja. |
+| ICO-08 | Doble Check | Dos marcas entrelazadas. |
+| ICO-09 | Pido Refuerzos | Dos manos que se sujetan. |
+| ICO-10 | Foco | Catalejo. |
 
 ## Insignias de Guardián
 
 | Código | Logro | Concepto |
 |---|---|---|
-| ICO-11 | Detective de Raíz | Lupa que revela raíces. |
-| ICO-12 | Puente | Puente que conecta dos lados. |
-| ICO-13 | Nunca Más | Continuidad y prevención. |
-| ICO-14 | Legado | Planta que crece y representa transmisión de conocimiento. |
+| ICO-11 | Detective de Raíz | Lupa sobre raíces. |
+| ICO-12 | Puente | Arco de piedra, sin paisaje. |
+| ICO-13 | Nunca Más | Escudo sobre una grieta sellada. |
+| ICO-14 | Legado | Brote que sale de un árbol. |
+
+## Piezas de equipo
+| Código | Pieza | Concepto |
+|---|---|---|
+| ICO-15 | Misión Conjunta | Varias antorchas encendidas juntas. |
+| ICO-16 | Señal de Gratitud | Farol que pasa de una mano a otra. |
+
+## Reglas de legibilidad
+- Tres niveles de detalle: certificado, adhesivo y pin (un solo objeto).
+- Fondo liso, máximo tres colores más contorno y naranja en un solo detalle.
+- Prueba en blanco y negro a 2,5 cm: tres colegas deben identificar cada pieza.
 
 ## Variantes requeridas por símbolo
 - Principal a color.
@@ -50,9 +61,9 @@ El caminante será el único emblema con figura humana como elemento principal.
 
 ## Criterios de aceptación
 1. Cada símbolo comunica su concepto sin depender del texto.
-2. Las 14 ilustraciones forman una familia visual coherente.
+2. Las 16 ilustraciones forman una familia visual coherente.
 3. Ningún concepto se repite innecesariamente.
-4. No se fuerza la misma forma exterior para todas las insignias.
+4. La forma exterior es coherente con el tipo de pieza.
 5. Se mantiene legibilidad a tamaños pequeños.
 6. Las versiones físicas y digitales conservan el carácter de la ilustración.
 

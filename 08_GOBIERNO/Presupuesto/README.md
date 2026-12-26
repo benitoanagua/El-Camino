@@ -1,3 +1,3 @@
-# Sección de El Camino
+# Presupuesto
 
-Este directorio forma parte de la estructura oficial del repositorio. Incorporar aquí los documentos, recursos y evidencias correspondientes, conservando versiones editables y señalando claramente los materiales pendientes de aprobación.
+La fuente única es [00_GESTION/Presupuesto](../../00_GESTION/Presupuesto/README.md).
