@@ -146,8 +146,23 @@ def base(n, titulo, bajada=""):
 
 
 def contenido(n, titulo, cuerpo):
-    base(n, titulo)
+    """Página editorial alternada: panel de capítulo o composición abierta."""
+    pagina_siguiente = pagina + 1
+    abierta = pagina_siguiente % 2 == 0
     flujo, filas = [], []
+    if abierta:
+        caja(0, 0, W, H, MARFIL)
+        caja(48, H - 78, 34, 2, FONDOS[n])
+        texto(48, H - 58, f"{n + 1:02d}  /  {partes[n]['titulo'].upper()}", 9, "Inter-Bold", GRIS)
+        titular(48, H - 105, titulo, 820, 31, CARBON)
+        lz.setStrokeColor(colors.HexColor("#D8CCB9"))
+        lz.setLineWidth(.6)
+        lz.line(48, H - 125, W - 48, H - 125)
+        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 48, 864, H - 160, H - 145
+    else:
+        base(n, titulo)
+        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 322, 610, H - 110, H - 52
+
     for l in cuerpo.split("\n") + [""]:
         if l.startswith("|"):
             filas.append(l)
@@ -155,36 +170,41 @@ def contenido(n, titulo, cuerpo):
         if filas:
             datos = tablas("\n".join(filas))[0]
             largos = [max(12, min(42, max(len(f[i]) for f in datos))) for i in range(len(datos[0]))]
-            minimo = [600 * .11 for _ in largos]
-            disponible = 600 - sum(minimo)
+            minimo = [ancho_cuerpo * .105 for _ in largos]
+            disponible = ancho_cuerpo - sum(minimo)
             anchos = [m + disponible * v / sum(largos) for m, v in zip(minimo, largos)]
-            st = estilo("c", fontSize=10.5, leading=14.5, spaceAfter=0, splitLongWords=0)
-            cab = estilo("h", fontName="Inter-Bold", fontSize=10.5, leading=14.5,
-                         textColor=MARFIL, spaceAfter=0, splitLongWords=0)
+            st = estilo("c", fontSize=10.2 if abierta else 10.5, leading=14.2 if abierta else 14.5,
+                        spaceAfter=0, splitLongWords=0)
+            cab = estilo("h", fontName="Inter-Bold", fontSize=9.5 if abierta else 10.5,
+                         leading=13.5 if abierta else 14.5, textColor=MARFIL,
+                         spaceAfter=0, splitLongWords=0)
             celdas = [[Paragraph(linea(c), cab if i == 0 else st) for c in f] for i, f in enumerate(datos)]
             t = Table(celdas, colWidths=anchos, repeatRows=1, hAlign="LEFT")
             reglas = [("BACKGROUND", (0, 0), (-1, 0), GRIS),
-                      ("LINEBELOW", (0, 0), (-1, 0), 1.5, FONDOS[n]),
-                      ("LINEBELOW", (0, 1), (-1, -1), .45, ARENA),
+                      ("LINEBELOW", (0, 0), (-1, 0), 1.1, FONDOS[n]),
+                      ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                      ("LEFTPADDING", (0, 0), (-1, -1), 7),
-                      ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-                      ("TOPPADDING", (0, 0), (-1, -1), 8),
-                      ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]
+                      ("LEFTPADDING", (0, 0), (-1, -1), 8 if abierta else 7),
+                      ("RIGHTPADDING", (0, 0), (-1, -1), 8 if abierta else 7),
+                      ("TOPPADDING", (0, 0), (-1, -1), 7 if abierta else 8),
+                      ("BOTTOMPADDING", (0, 0), (-1, -1), 7 if abierta else 8)]
             for ri in range(2, len(datos), 2):
-                reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#F5F1E8")))
+                reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#EEE9DF")))
             t.setStyle(TableStyle(reglas))
-            flujo += [t, Spacer(1, 14)]
+            flujo += [t, Spacer(1, 12 if abierta else 14)]
             filas = []
+        l = l.strip()
         if l.startswith("- "):
-            flujo.append(Paragraph(linea(l[2:]), estilo("l", fontSize=14, leading=20, leftIndent=16, spaceAfter=9), bulletText="•"))
-        elif l.strip() and not l.startswith("|"):
-            flujo.append(Paragraph(linea(l), estilo("p", fontSize=14, leading=21, spaceAfter=12)))
-    marco = KeepInFrame(610, H - 110, flujo, mode="shrink")
-    _, alto = marco.wrapOn(lz, 610, H - 110)
-    marco.drawOn(lz, 322, H - 52 - alto)
-    cerrar(n)
+            flujo.append(Paragraph(linea(l[2:]), estilo("l", fontSize=13 if abierta else 14,
+                leading=19 if abierta else 20, leftIndent=16, spaceAfter=8), bulletText="•"))
+        elif l and not l.startswith("|"):
+            flujo.append(Paragraph(linea(l), estilo("p", fontSize=13.2 if abierta else 14,
+                leading=19.5 if abierta else 21, spaceAfter=10 if abierta else 12)))
 
+    marco = KeepInFrame(ancho_cuerpo, alto_cuerpo, flujo, mode="shrink")
+    _, alto = marco.wrapOn(lz, ancho_cuerpo, alto_cuerpo)
+    marco.drawOn(lz, x_cuerpo, y_tope - alto)
+    cerrar(n)
 
 # ---------- Páginas gráficas ----------
 def g_logotipo(n):
