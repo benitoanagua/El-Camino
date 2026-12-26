@@ -1,4 +1,4 @@
-<!-- Archivo generado por scripts/verificar.py. No editar a mano. -->
+<!-- Archivo generado por scripts/maestro.py. No editar a mano. -->
 # EL CAMINO
 ## Programa de desarrollo, reconocimiento y transferencia de conocimiento
 
@@ -156,10 +156,11 @@ Las muestras mínimas son propuestas y se calibran en el piloto. Cumplir la cant
 
 | Qué | Quién valida | Plazo |
 |---|---|---|
-| Logros de Aprendiz | Maestro asignado y líder | 15 días |
+| Logros de Aprendiz | Otro maestro y líder, con recomendación del maestro asignado | 15 días |
 | Logros de Guardián | Un maestro y líder | 15 días |
 | Paso a Maestro | Consejo de Maestros | 30 días |
 
+- Mientras no haya maestros suficientes, validan el líder y una persona designada por la dirección.
 - Nadie valida su propio logro ni el de una mentoría en la que tenga interés directo. En Legado valida un maestro distinto al mentor de quien postula.
 - Si se rechaza, se explica qué falta. La persona puede pedir revisión al Consejo dentro de 15 días; no participa quien rechazó.
 

@@ -9,4 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/verificar.py --check
+      - run: python3 scripts/maestro.py --check
+      - run: pip install -r requirements.txt
+      - run: python3 scripts/pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: el-camino-pdf
+          path: salida/*.pdf

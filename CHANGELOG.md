@@ -10,3 +10,9 @@
 - `programa/` es la única fuente; el documento maestro se genera.
 - Carpetas simplificadas y sin archivos de relleno.
 - Verificación automática, `.gitattributes` y `.gitignore`.
+
+## Brandbook y PDF
+- `scripts/pdf.py` genera brandbook y documento maestro.
+- Logotipo, fuentes, recortes provisionales y lista de arte pendiente.
+- Validación de Aprendiz corregida y suplencia inicial.
+- `verificar.py` pasa a `maestro.py`; versión en `VERSION`.

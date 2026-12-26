@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Genera DOCUMENTO_MAESTRO.md y verifica el repositorio.
 
-Uso: python3 scripts/verificar.py          (genera)
-     python3 scripts/verificar.py --check  (falla si está desactualizado o hay enlaces rotos)
+Uso: python3 scripts/maestro.py          (genera)
+     python3 scripts/maestro.py --check  (falla si está desactualizado o hay enlaces rotos)
 """
 import re
 import sys
@@ -12,12 +12,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "DOCUMENTO_MAESTRO.md"
 FUENTES = sorted((RAIZ / "programa").glob("*.md")) + [RAIZ / "implementacion" / "plan.md"]
 
-PORTADA = """<!-- Archivo generado por scripts/verificar.py. No editar a mano. -->
+VERSION = (RAIZ / "VERSION").read_text(encoding="utf-8").strip()
+
+PORTADA = f"""<!-- Archivo generado por scripts/maestro.py. No editar a mano. -->
 # EL CAMINO
 ## Programa de desarrollo, reconocimiento y transferencia de conocimiento
 
 **Una iniciativa de Mamaya Tech**
-**Documento maestro — Versión 3.1 (propuesta para aprobación)**
+**Documento maestro — Versión {VERSION} (propuesta para aprobación)**
 
 > Este es el camino.
 """
@@ -55,7 +57,7 @@ def main():
     texto = generar()
     if "--check" in sys.argv:
         if not SALIDA.exists() or SALIDA.read_text(encoding="utf-8") != texto:
-            errores.append("DOCUMENTO_MAESTRO.md desactualizado: ejecuta python3 scripts/verificar.py")
+            errores.append("DOCUMENTO_MAESTRO.md desactualizado: ejecuta python3 scripts/maestro.py")
     else:
         SALIDA.write_text(texto, encoding="utf-8", newline="\n")
     errores += [f"Enlace roto: {e}" for e in enlaces_rotos()]

@@ -15,10 +15,10 @@
 | Verde | #287653 | Guardián |
 | Carbón | #292C2D | Maestro |
 | Marfil | #F5F1E8 | Fondos |
-| Naranja Mamaya | Por confirmar desde vector oficial | Acento corporativo |
-| Gris Mamaya | Por confirmar desde vector oficial | Firma corporativa |
+| Naranja Mamaya | #F5821F | Acento corporativo |
+| Gris Mamaya | #334646 | Firma corporativa |
 
-Los códigos de Mamaya Tech deben confirmarse con el archivo vectorial oficial. Los colores de etapa son referencias de trabajo.
+Los códigos de Mamaya Tech se midieron en el [logotipo PNG](logo/mamaya-tech.png); confirmarlos con el vector oficial antes de imprimir. Los colores de etapa son referencias de trabajo.
 
 ## Reglas
 - No fusionar logotipos.
@@ -42,3 +42,7 @@ Los códigos de Mamaya Tech deben confirmarse con el archivo vectorial oficial. 
 
 ## Símbolo del programa
 Representa el camino (crecimiento), el horizonte (aprendizaje continuo) y el arco (acompañamiento).
+
+## Archivos
+- [Arte pendiente](iconos/pendientes.md).
+- Fuentes Manrope e Inter en `fuentes/`, con licencia OFL.

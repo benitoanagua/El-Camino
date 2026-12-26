@@ -19,8 +19,13 @@ El estado de cada entregable está en [entregables.md](entregables.md).
 
 ## Cómo cambiar algo
 1. Edita el archivo en `programa/` o `implementacion/`, nunca el documento maestro.
-2. Ejecuta `python3 scripts/verificar.py`.
+2. Ejecuta `python3 scripts/maestro.py`.
 3. Confirma ambos cambios. GitHub comprueba que coincidan y que no haya enlaces rotos.
+
+## Generar PDF
+`pip install -r requirements.txt && python3 scripts/pdf.py` crea en `salida/` el brandbook y el documento maestro. GitHub Actions también los publica como artefacto de cada ejecución.
+
+El arte que falta está en [pendientes](identidad/iconos/pendientes.md).
 
 ## Cuidados
 - No guardar contraseñas, códigos de aprobación ni datos personales de clientes.
