@@ -1,0 +1,12 @@
+:root {
+  --ec-arena: #C8A477;
+  --ec-azul: #176477;
+  --ec-verde: #287653;
+  --ec-carbon: #292C2D;
+  --ec-marfil: #F5F1E8;
+  --ec-naranja-mamaya: #F5821F;
+  --ec-gris-mamaya: #334646;
+  --ec-ink-muted: #60706D;
+  --ec-font-display: "Manrope", "Inter", sans-serif;
+  --ec-font-ui: "Inter", sans-serif;
+}
