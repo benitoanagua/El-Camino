@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
+from reportlab.platypus import Flowable, LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
 
 from maestro import RAIZ, VERSION, generar
 
@@ -70,6 +70,75 @@ E = {
     "bajada": estilo("bajada", fontSize=12.5, leading=19, textColor=colors.HexColor("#334646"), spaceAfter=12),
 }
 
+
+
+class PortadaEditorial(Flowable):
+    """Portada vectorial sobria: firma, jerarquía tipográfica y paisaje conceptual."""
+    def __init__(self):
+        super().__init__()
+        self.width = A4[0] - 42 * mm
+        self.height = 145 * mm
+
+    def wrap(self, availWidth, availHeight):
+        return self.width, self.height
+
+    def draw(self):
+        c = self.canv
+        w, h = self.width, self.height
+        panel = 58 * mm
+        c.saveState()
+        c.setFillColor(CARBON)
+        c.rect(0, 0, panel, h, stroke=0, fill=1)
+        c.setFillColor(MARFIL)
+        c.rect(panel, 0, w - panel, h, stroke=0, fill=1)
+        c.setFillColor(colors.HexColor("#F5821F"))
+        c.rect(12 * mm, h - 18 * mm, 11 * mm, 1.1 * mm, stroke=0, fill=1)
+        c.setFillColor(MARFIL)
+        c.setFont("Inter-Bold", 7.2)
+        c.drawString(12 * mm, h - 27 * mm, "MAMAYA TECH  /  PROGRAMA INTERNO")
+        c.setFont("Manrope-Bold", 21)
+        c.drawString(12 * mm, h - 58 * mm, "EL")
+        c.drawString(12 * mm, h - 70 * mm, "CAMINO")
+        c.setStrokeColor(colors.HexColor("#64706D"))
+        c.setLineWidth(.55)
+        c.line(12 * mm, 29 * mm, panel - 12 * mm, 29 * mm)
+        c.setFillColor(MARFIL)
+        c.setFont("Inter-Regular", 7)
+        c.drawString(12 * mm, 21 * mm, "NADIE EMPIEZA SOLO.")
+        x = panel + 13 * mm
+        c.setFillColor(colors.HexColor("#287653"))
+        c.setFont("Inter-Bold", 7.2)
+        c.drawString(x, h - 21 * mm, "DOCUMENTO INSTITUCIONAL  /  01")
+        c.setFillColor(CARBON)
+        c.setFont("Manrope-Bold", 31)
+        c.drawString(x, h - 48 * mm, "Documento")
+        c.drawString(x, h - 62 * mm, "maestro")
+        c.setFillColor(colors.HexColor("#334646"))
+        c.setFont("Inter-Regular", 9)
+        c.drawString(x, h - 77 * mm, "Programa de desarrollo, reconocimiento")
+        c.drawString(x, h - 83 * mm, "y transferencia de conocimiento")
+        c.setFont("Inter-Bold", 7.1)
+        c.drawString(x, h - 100 * mm, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
+        c.setFillColor(colors.HexColor("#C8A477"))
+        c.circle(w - 28 * mm, 27 * mm, 15 * mm, stroke=0, fill=1)
+        p = c.beginPath()
+        p.moveTo(panel, 0)
+        p.lineTo(panel, 28 * mm)
+        p.lineTo(w - 63 * mm, 50 * mm)
+        p.lineTo(w - 36 * mm, 23 * mm)
+        p.lineTo(w - 14 * mm, 34 * mm)
+        p.lineTo(w - 14 * mm, 0)
+        p.close()
+        c.setFillColor(colors.HexColor("#334646"))
+        c.drawPath(p, stroke=0, fill=1)
+        p = c.beginPath()
+        p.moveTo(w - 48 * mm, 0)
+        p.curveTo(w - 18 * mm, 9 * mm, w - 60 * mm, 18 * mm, w - 40 * mm, 37 * mm)
+        p.curveTo(w - 68 * mm, 21 * mm, w - 55 * mm, 10 * mm, w - 72 * mm, 0)
+        p.close()
+        c.setFillColor(MARFIL)
+        c.drawPath(p, stroke=0, fill=1)
+        c.restoreState()
 
 def linea(t):
     t = escape(t)
@@ -180,28 +249,9 @@ def main():
     from marca import generar_marca
 
     generar_marca()
-    portada_izq = Paragraph("EL<br/>CAMINO", estilo("marca_portada", fontName="Manrope-Bold", fontSize=21, leading=25, textColor=MARFIL, spaceAfter=8))
-    portada_dcha = [Paragraph("DOCUMENTO INSTITUCIONAL  /  01", estilo("portada_kicker", fontName="Inter-Bold", fontSize=7.5, leading=11, textColor=colors.HexColor("#287653"), spaceAfter=13)),
-                    Paragraph("Documento<br/>maestro", E["portada"]),
-                    Paragraph("Programa de desarrollo, reconocimiento y transferencia de conocimiento", E["bajada"]),
-                    Spacer(1, 8 * mm),
-                    Paragraph(f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", estilo("version_portada", fontName="Inter-Bold", fontSize=7.5, leading=11, textColor=colors.HexColor("#334646")))]
-    hero = Table([[portada_izq, portada_dcha]], colWidths=[48 * mm, 112 * mm], rowHeights=[112 * mm])
-    hero.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (0, 0), CARBON),
-        ("BACKGROUND", (1, 0), (1, 0), MARFIL),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (0, 0), 12 * mm),
-        ("RIGHTPADDING", (0, 0), (0, 0), 7 * mm),
-        ("LEFTPADDING", (1, 0), (1, 0), 13 * mm),
-        ("RIGHTPADDING", (1, 0), (1, 0), 8 * mm),
-        ("TOPPADDING", (0, 0), (-1, -1), 10 * mm),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 10 * mm),
-        ("LINEBEFORE", (1, 0), (1, 0), 1.5, colors.HexColor("#C8A477")),
-    ]))
-    portada = [Spacer(1, 22 * mm), hero, Spacer(1, 20 * mm),
-               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=19, leading=26, textColor=colors.HexColor("#287653"))),
-               Spacer(1, 3 * mm),
+    portada = [Spacer(1, 15 * mm), PortadaEditorial(), Spacer(1, 15 * mm),
+               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=20, leading=27, textColor=colors.HexColor("#287653"))),
+               Spacer(1, 2 * mm),
                Paragraph("El conocimiento que se comparte protege la operación.", estilo("portada_frase", fontSize=9.5, leading=14, textColor=colors.HexColor("#334646"))),
                PageBreak()]
     contenido = re.sub(r"(?s)^.*?^> Este es el camino\.\s*", "", generar(), count=1, flags=re.M)
