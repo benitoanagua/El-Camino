@@ -163,7 +163,19 @@ def contenido(n, titulo, cuerpo):
         lz.setStrokeColor(colors.HexColor("#D8CCB9"))
         lz.setLineWidth(.6)
         lz.line(48, H - 125, W - 48, H - 125)
-        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 48, 864, H - 160, H - 145
+        x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 48, 660, H - 160, H - 145
+        lz.saveState()
+        lz.setFillAlpha(.10)
+        lz.setFillColor(FONDOS[n])
+        lz.setFont("Manrope-Bold", 112)
+        lz.drawRightString(W - 48, 118, f"{n + 1:02d}")
+        lz.restoreState()
+        lz.setStrokeColor(colors.HexColor("#D8CCB9"))
+        lz.setLineWidth(.7)
+        lz.line(758, 105, 758, 360)
+        lz.setFillColor(FONDOS[n])
+        lz.circle(758, 360, 4, stroke=0, fill=1)
+        texto(778, 356, "EL CAMINO", 7.5, "Inter-Bold", GRIS)
     else:
         base(n, titulo)
         x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 282, 638, H - 110, H - 52
@@ -200,11 +212,11 @@ def contenido(n, titulo, cuerpo):
             filas = []
         l = l.strip()
         if l.startswith("- "):
-            flujo.append(Paragraph(linea(l[2:]), estilo("l", fontSize=13 if abierta else 14,
-                leading=19 if abierta else 20, leftIndent=16, spaceAfter=8), bulletText="•"))
+            flujo.append(Paragraph(linea(l[2:]), estilo("l", fontSize=14 if abierta else 14,
+                leading=21 if abierta else 20, leftIndent=16, spaceAfter=10), bulletText="•"))
         elif l and not l.startswith("|"):
-            flujo.append(Paragraph(linea(l), estilo("p", fontSize=13.2 if abierta else 14,
-                leading=19.5 if abierta else 21, spaceAfter=10 if abierta else 12)))
+            flujo.append(Paragraph(linea(l), estilo("p", fontSize=15 if abierta else 14,
+                leading=22 if abierta else 21, spaceAfter=14 if abierta else 12)))
 
     marco = KeepInFrame(ancho_cuerpo, alto_cuerpo, flujo, mode="shrink")
     _, alto = marco.wrapOn(lz, ancho_cuerpo, alto_cuerpo)
