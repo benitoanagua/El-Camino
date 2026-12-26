@@ -59,15 +59,15 @@ def estilo(nombre, **kw):
 
 
 E = {
-    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=21, leading=27, textColor=CARBON, spaceBefore=13, spaceAfter=11, keepWithNext=True),
-    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=14, leading=19, textColor=colors.HexColor("#176477"), spaceBefore=12, spaceAfter=7, keepWithNext=True),
-    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=11.5, leading=16, spaceBefore=8, spaceAfter=4, keepWithNext=True),
-    "p": estilo("p"),
-    "li": estilo("li", leftIndent=12, bulletIndent=2, spaceAfter=2),
-    "celda": estilo("celda", fontSize=8.2, leading=11, spaceAfter=0, splitLongWords=0),
-    "pie": estilo("pie", fontSize=7.5, leading=10, alignment=1),
-    "portada": estilo("portada", fontName="Manrope-Bold", fontSize=34, leading=41, textColor=CARBON, alignment=0, spaceAfter=12),
-    "bajada": estilo("bajada", fontSize=12, leading=18, textColor=colors.HexColor("#334646"), spaceAfter=12),
+    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=23, leading=29, textColor=CARBON, spaceBefore=17, spaceAfter=12, keepWithNext=True),
+    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor("#176477"), spaceBefore=15, spaceAfter=8, keepWithNext=True),
+    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=12, leading=17, textColor=colors.HexColor("#334646"), spaceBefore=10, spaceAfter=5, keepWithNext=True),
+    "p": estilo("p", fontSize=10, leading=15, spaceAfter=6),
+    "li": estilo("li", fontSize=9.8, leading=14.5, leftIndent=14, bulletIndent=2, spaceAfter=4),
+    "celda": estilo("celda", fontSize=8.6, leading=12.2, spaceAfter=0, splitLongWords=0),
+    "pie": estilo("pie", fontSize=7.2, leading=9, alignment=1),
+    "portada": estilo("portada", fontName="Manrope-Bold", fontSize=35, leading=42, textColor=CARBON, alignment=0, spaceAfter=12),
+    "bajada": estilo("bajada", fontSize=12.5, leading=19, textColor=colors.HexColor("#334646"), spaceAfter=12),
 }
 
 
@@ -94,22 +94,22 @@ def tabla(filas):
     for ri, fila in enumerate(filas):
         estilo_celda = estilo(
             f"tabla_{ri}", fontName="Inter-Bold" if ri == 0 else "Inter-Regular",
-            fontSize=8.2, leading=11, textColor=MARFIL if ri == 0 else CARBON,
+            fontSize=8.6, leading=12.2, textColor=MARFIL if ri == 0 else CARBON,
             spaceAfter=0, splitLongWords=0
         )
         celdas.append([Paragraph(linea(c), estilo_celda) for c in fila])
     t = Table(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
     reglas = [
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334646")),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.4, colors.HexColor("#176477")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#C8A477")),
         ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 7),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-        ("TOPPADDING", (0, 0), (-1, 0), 8),
-        ("BOTTOMPADDING", (0, 0), (-1, 0), 8),
-        ("TOPPADDING", (0, 1), (-1, -1), 6),
-        ("BOTTOMPADDING", (0, 1), (-1, -1), 6),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, 0), 9),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 9),
+        ("TOPPADDING", (0, 1), (-1, -1), 7),
+        ("BOTTOMPADDING", (0, 1), (-1, -1), 7),
     ]
     for ri in range(1, len(filas)):
         if ri % 2 == 0:
@@ -159,7 +159,7 @@ def pagina(lienzo, doc):
 
 def guardar(nombre, flujo, titulo):
     doc = SimpleDocTemplate(str(SALIDA / nombre), pagesize=A4, title=titulo, author="Mamaya Tech",
-                            leftMargin=20 * mm, rightMargin=20 * mm, topMargin=22 * mm, bottomMargin=20 * mm)
+                            leftMargin=21 * mm, rightMargin=21 * mm, topMargin=23 * mm, bottomMargin=21 * mm)
     doc.build(flujo, onFirstPage=pagina, onLaterPages=pagina)
 
 
@@ -180,12 +180,30 @@ def main():
     from marca import generar_marca
 
     generar_marca()
-    portada = [Spacer(1, 35 * mm), Paragraph("EL CAMINO", estilo("marca_portada", fontName="Inter-Bold", fontSize=10, leading=14, textColor=colors.HexColor("#176477"), spaceAfter=16)),
-               Paragraph("Documento<br/>maestro", E["portada"]),
-               Paragraph("Programa de desarrollo, reconocimiento y transferencia de conocimiento", E["bajada"]),
-               Spacer(1, 12 * mm),
-               Paragraph(f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", estilo("version_portada", fontName="Inter-Bold", fontSize=8, leading=12, textColor=colors.HexColor("#334646"))),
-               Spacer(1, 45 * mm), Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=18, leading=24, textColor=colors.HexColor("#287653"))), PageBreak()]
+    portada_izq = Paragraph("EL<br/>CAMINO", estilo("marca_portada", fontName="Manrope-Bold", fontSize=21, leading=25, textColor=MARFIL, spaceAfter=8))
+    portada_dcha = [Paragraph("DOCUMENTO INSTITUCIONAL  /  01", estilo("portada_kicker", fontName="Inter-Bold", fontSize=7.5, leading=11, textColor=colors.HexColor("#287653"), spaceAfter=13)),
+                    Paragraph("Documento<br/>maestro", E["portada"]),
+                    Paragraph("Programa de desarrollo, reconocimiento y transferencia de conocimiento", E["bajada"]),
+                    Spacer(1, 8 * mm),
+                    Paragraph(f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", estilo("version_portada", fontName="Inter-Bold", fontSize=7.5, leading=11, textColor=colors.HexColor("#334646")))]
+    hero = Table([[portada_izq, portada_dcha]], colWidths=[48 * mm, 112 * mm], rowHeights=[112 * mm])
+    hero.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (0, 0), CARBON),
+        ("BACKGROUND", (1, 0), (1, 0), MARFIL),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (0, 0), 12 * mm),
+        ("RIGHTPADDING", (0, 0), (0, 0), 7 * mm),
+        ("LEFTPADDING", (1, 0), (1, 0), 13 * mm),
+        ("RIGHTPADDING", (1, 0), (1, 0), 8 * mm),
+        ("TOPPADDING", (0, 0), (-1, -1), 10 * mm),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 10 * mm),
+        ("LINEBEFORE", (1, 0), (1, 0), 1.5, colors.HexColor("#C8A477")),
+    ]))
+    portada = [Spacer(1, 22 * mm), hero, Spacer(1, 20 * mm),
+               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=19, leading=26, textColor=colors.HexColor("#287653"))),
+               Spacer(1, 3 * mm),
+               Paragraph("El conocimiento que se comparte protege la operación.", estilo("portada_frase", fontSize=9.5, leading=14, textColor=colors.HexColor("#334646"))),
+               PageBreak()]
     contenido = re.sub(r"(?s)^.*?^> Este es el camino\.\s*", "", generar(), count=1, flags=re.M)
     guardar("documento-maestro.pdf", portada + markdown(contenido), "El Camino: Documento maestro")
     print("Generado salida/documento-maestro.pdf")
