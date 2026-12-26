@@ -186,7 +186,8 @@ def main():
                Spacer(1, 12 * mm),
                Paragraph(f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", estilo("version_portada", fontName="Inter-Bold", fontSize=8, leading=12, textColor=colors.HexColor("#334646"))),
                Spacer(1, 45 * mm), Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=18, leading=24, textColor=colors.HexColor("#287653"))), PageBreak()]
-    guardar("documento-maestro.pdf", portada + markdown(generar()), "El Camino: Documento maestro")
+    contenido = re.sub(r"(?s)^.*?^> Este es el camino\\.\\s*", "", generar(), count=1, flags=re.M)
+    guardar("documento-maestro.pdf", portada + markdown(contenido), "El Camino: Documento maestro")
     print("Generado salida/documento-maestro.pdf")
 
 
