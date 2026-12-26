@@ -113,3 +113,16 @@ No elevar automáticamente un borrador a aprobado por aparecer en el PDF.
 - Confirmar que el contenido no cambió durante el ajuste visual.
 - Renderizar ambos PDF y revisar todas las páginas.
 - Identificar claramente logotipos y artes provisionales o aprobados.
+
+## Refinamiento editorial 1.1
+La sofisticación se construye con proporción, ritmo y contención; no con decoración añadida.
+
+- Alternar páginas de lectura abierta con páginas de panel lateral. No repetir la misma composición en páginas consecutivas cuando el contenido permita otra jerarquía.
+- En páginas abiertas, usar un encabezado breve de capítulo, título dominante, filete fino y área de lectura amplia. El panel de color queda reservado para aperturas, comparativas y piezas de alto impacto.
+- Mantener una jerarquía tipográfica de tres niveles claramente diferenciados. Los títulos deben respirar; las etiquetas y folios nunca compiten con el contenido.
+- Priorizar fondos marfil y superficies claras. Los colores de etapa aparecen como acentos, códigos o planos puntuales, no como bloques grandes en todas las páginas.
+- Las tablas deben sentirse editoriales: encabezado carbón discreto, separadores horizontales finos, filas con alternancia casi imperceptible y padding generoso. Evitar cuadrículas completas.
+- El espacio vacío es intencional cuando crea pausa o destaca una decisión. No debe ser consecuencia de una columna demasiado estrecha ni de contenido encogido.
+- La portada debe tener una composición asimétrica, una sola idea dominante y una firma institucional secundaria.
+- El documento maestro debe conservar legibilidad y densidad funcional. No se debe convertir en una presentación ni fragmentar artificialmente el contenido para llenar páginas.
+- No añadir sombras, degradados, ornamentos ni texturas por defecto. Cada recurso visual debe explicar jerarquía, etapa, recorrido o reconocimiento.
