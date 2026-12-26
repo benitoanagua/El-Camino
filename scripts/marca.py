@@ -154,15 +154,26 @@ def contenido(n, titulo, cuerpo):
             continue
         if filas:
             datos = tablas("\n".join(filas))[0]
-            largos = [max(10, min(40, max(len(f[i]) for f in datos))) for i in range(len(datos[0]))]
-            st = estilo("c", fontSize=11, leading=15, spaceAfter=0)
-            cab = estilo("h", fontName="Inter-Bold", fontSize=11, leading=15, spaceAfter=0)
-            t = Table([[Paragraph(linea(c), cab if i == 0 else st) for c in f] for i, f in enumerate(datos)],
-                      colWidths=[600 * v / sum(largos) for v in largos])
-            t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, 0), 2, FONDOS[n]),
-                                   ("LINEBELOW", (0, 1), (-1, -1), .5, ARENA),
-                                   ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                                   ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
+            largos = [max(12, min(42, max(len(f[i]) for f in datos))) for i in range(len(datos[0]))]
+            minimo = [600 * .11 for _ in largos]
+            disponible = 600 - sum(minimo)
+            anchos = [m + disponible * v / sum(largos) for m, v in zip(minimo, largos)]
+            st = estilo("c", fontSize=10.5, leading=14.5, spaceAfter=0, splitLongWords=0)
+            cab = estilo("h", fontName="Inter-Bold", fontSize=10.5, leading=14.5,
+                         textColor=MARFIL, spaceAfter=0, splitLongWords=0)
+            celdas = [[Paragraph(linea(c), cab if i == 0 else st) for c in f] for i, f in enumerate(datos)]
+            t = Table(celdas, colWidths=anchos, repeatRows=1, hAlign="LEFT")
+            reglas = [("BACKGROUND", (0, 0), (-1, 0), GRIS),
+                      ("LINEBELOW", (0, 0), (-1, 0), 1.5, FONDOS[n]),
+                      ("LINEBELOW", (0, 1), (-1, -1), .45, ARENA),
+                      ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                      ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                      ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                      ("TOPPADDING", (0, 0), (-1, -1), 8),
+                      ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]
+            for ri in range(2, len(datos), 2):
+                reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#F5F1E8")))
+            t.setStyle(TableStyle(reglas))
             flujo += [t, Spacer(1, 14)]
             filas = []
         if l.startswith("- "):
