@@ -118,7 +118,7 @@ class PortadaEditorial(Flowable):
         c.drawString(x, h - 77 * mm, "Programa de desarrollo, reconocimiento")
         c.drawString(x, h - 83 * mm, "y transferencia de conocimiento")
         c.setFont("Inter-Bold", 7.1)
-        c.drawString(x, h - 100 * mm, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
+        c.drawString(x, h - 91 * mm, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
         c.setFillColor(colors.HexColor("#C8A477"))
         c.circle(w - 28 * mm, 27 * mm, 15 * mm, stroke=0, fill=1)
         p = c.beginPath()
