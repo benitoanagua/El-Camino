@@ -1,45 +1,29 @@
 # EL CAMINO
-
-**Programa de desarrollo, reconocimiento y transferencia de conocimiento**  
-Una iniciativa de Mamaya Tech.
+Programa de desarrollo, reconocimiento y transferencia de conocimiento de Mamaya Tech.
 
 > Este es el camino.
 
-## Documento rector
+**Estado:** versión 3.1, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
 
-El documento maestro vigente es [DOCUMENTO_MAESTRO.md](DOCUMENTO_MAESTRO.md), **versión 3.1, propuesta para aprobación**. Prevalece sobre cualquier otro archivo del repositorio. Las cantidades, metas y plazos son propuestas que se calibran en el piloto.
+Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 
-## Una sola fuente por tema
-
-| Tema | Fuente |
+| Carpeta | Contenido |
 |---|---|
-| Logros y criterios | [Matriz de logros](06_OPERACION/Competencias/matriz-logros.md) |
-| Validación y reclamos | [Evaluación](06_OPERACION/Procedimientos/evaluacion.md) |
-| Iconografía | [02_ICONOGRAFIA](02_ICONOGRAFIA/README.md) |
-| Ceremonia y frases | [Ceremonias](07_COMUNICACION/Ceremonias/README.md) |
-| Indicadores | [Indicadores](08_GOBIERNO/Indicadores/README.md) |
-| Presupuesto | [Presupuesto](00_GESTION/Presupuesto/README.md) |
+| [programa](programa/) | Fuente única de las reglas |
+| [plantillas](plantillas/) | Fichas y Bitácora |
+| [identidad](identidad/README.md) | Marca, iconografía y láminas |
+| [comunicacion](comunicacion/ceremonia.md) | Ceremonia y [frases](comunicacion/frases.md) |
+| [implementacion](implementacion/plan.md) | Plan, indicadores, [presupuesto](implementacion/presupuesto.md) y [aprobaciones](implementacion/aprobaciones.md) |
 
-## Estructura del repositorio
+El estado de cada entregable está en [entregables.md](entregables.md).
 
-- [00_GESTION](00_GESTION/README.md): entregables, cronograma, presupuesto y aprobaciones.
-- [01_IDENTIDAD](01_IDENTIDAD/README.md): logotipo, símbolo, colores, tipografía y manual.
-- [02_ICONOGRAFIA](02_ICONOGRAFIA/README.md): emblemas, logros, variantes y láminas.
-- [03_RECONOCIMIENTOS](03_RECONOCIMIENTOS/README.md): portacredenciales, llavero, adhesivos, pines y anillo.
-- [04_DOCUMENTACION](04_DOCUMENTACION/README.md): Bitácora, certificados, evaluación, mentoría y Biblioteca.
-- [05_DIGITAL](05_DIGITAL/README.md): UX/UI, prototipos y recursos.
-- [06_OPERACION](06_OPERACION/README.md): reglamento, competencias, Consejo y procedimientos.
-- [07_COMUNICACION](07_COMUNICACION/README.md): presentaciones, ceremonias y lanzamiento.
-- [08_GOBIERNO](08_GOBIERNO/README.md): indicadores, presupuesto, piloto y sostenibilidad.
+## Cómo cambiar algo
+1. Edita el archivo en `programa/` o `implementacion/`, nunca el documento maestro.
+2. Ejecuta `python3 scripts/verificar.py`.
+3. Confirma ambos cambios. GitHub comprueba que coincidan y que no haya enlaces rotos.
 
-## Principios de control
-
-- Los plazos son orientativos; el avance se demuestra mediante competencias y evidencias.
-- No hay rankings individuales ni niveles de soporte nuevos.
-- No fabricar reconocimientos antes de aprobar sus artes maestras.
-- Proteger los datos de clientes: no almacenar credenciales, códigos de aprobación ni datos personales; difuminar capturas.
-- Distinguir siempre entre propuestas y decisiones aprobadas.
-
-## Estado
-
-Documento maestro v3.1: propuesta para aprobación. Las decisiones de presupuesto, alcance inicial, designación del Consejo y maestros, tiempo de mentoría, herramienta de Bitácora y proveedores permanecen pendientes de aprobación.
+## Cuidados
+- No guardar contraseñas, códigos de aprobación ni datos personales de clientes.
+- No fabricar piezas antes de aprobar sus artes.
+- Las carpetas se crean cuando hay contenido; nombres en minúsculas y sin tildes.
+- Antes de agregar archivos `.psd`, `.ai` o `.tif`, ejecutar `git lfs install`.

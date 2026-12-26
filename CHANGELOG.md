@@ -5,3 +5,8 @@
 - Iconografía ajustada; 16 piezas con Misión Conjunta y Señal de Gratitud.
 - Frases de cultura popular.
 - Fuentes únicas, README con contenido propio y corrección de rutas.
+
+## Reestructuración (sobre 3.1)
+- `programa/` es la única fuente; el documento maestro se genera.
+- Carpetas simplificadas y sin archivos de relleno.
+- Verificación automática, `.gitattributes` y `.gitignore`.
