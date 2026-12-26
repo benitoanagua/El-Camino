@@ -445,6 +445,7 @@ def generar_marca():
     texto(44, 205, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN", 8.5, "Inter-Bold", MARFIL)
     texto(44, 94, "Nadie empieza solo.", 17, "Manrope-Bold", MARFIL)
     logo_mamaya(44, 48, 128)
+    caja(0, 0, W, 35, CARBON)
     cerrar(claro=True)
 
     caja(0, 0, W, H, CARBON)
