@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-labelledby="title desc">
+<title id="title">El Camino — identidad apilada</title><desc id="desc">Símbolo de ruta y horizonte sobre el nombre El Camino.</desc>
+<g transform="translate(82 18)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 194V112a92 92 0 0 1 184 0v82" stroke="#334646" stroke-width="14"/><path d="M58 194c0-28 20-42 43-57 24-16 43-29 43-57" stroke="#C8A477" stroke-width="15"/><path d="M144 80l-1 31 30-7" stroke="#F5821F" stroke-width="12"/><path d="M58 194h140" stroke="#334646" stroke-width="14"/><circle cx="58" cy="194" r="10" fill="#C8A477" stroke="none"/><circle cx="198" cy="194" r="10" fill="#176477" stroke="none"/></g></g>
+<text x="210" y="315" text-anchor="middle" fill="#292C2D" font-family="Manrope, Inter, Arial, sans-serif" font-size="53" font-weight="800" letter-spacing="-1">EL CAMINO</text>
+<text x="210" y="354" text-anchor="middle" fill="#60706D" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3">ESTE ES EL CAMINO</text>
+<path d="M95 382h230" stroke="#F5821F" stroke-width="4" stroke-linecap="round"/>
+</svg>
