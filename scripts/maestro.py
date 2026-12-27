@@ -4,6 +4,7 @@
 Uso: python3 scripts/maestro.py          (genera)
      python3 scripts/maestro.py --check  (falla si está desactualizado o hay enlaces rotos)
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -36,6 +37,7 @@ def generar():
     for fuente in FUENTES:
         lineas = []
         for linea in fuente.read_text(encoding="utf-8").strip().split("\n"):
+            linea = linea.replace("](../", "](")  # el maestro está en la raíz
             if linea.startswith("## "):
                 numero += 1
                 linea = f"## {numero}. {linea[3:]}"
@@ -52,6 +54,32 @@ def enlaces_rotos():
                 yield f"{md.relative_to(RAIZ)} -> {destino}"
 
 
+def colores():
+    """Colores por nombre, con identidad/tokens.json como única fuente."""
+    c = json.loads((RAIZ / "identidad" / "tokens.json").read_text(encoding="utf-8"))["color"]
+    return {
+        "Arena": c["stage"]["iniciado"], "Azul": c["stage"]["aprendiz"],
+        "Verde": c["stage"]["guardian"], "Carbón": c["stage"]["maestro"],
+        "Marfil": c["surface"]["canvas"], "Naranja Mamaya": c["brand"]["accent"],
+        "Gris Mamaya": c["brand"]["signature"],
+    }
+
+
+def colores_distintos():
+    paleta = colores()
+    for ruta in ("identidad/README.md", "marca/03-visual.md"):
+        texto = (RAIZ / ruta).read_text(encoding="utf-8")
+        for nombre, valor in paleta.items():
+            if not re.search(rf"\|\s*{nombre}\s*\|\s*{valor}\s*\|", texto):
+                yield f"{ruta}: {nombre} debe ser {valor}"
+
+
+def bitacora_distinta():
+    columnas = (RAIZ / "plantillas" / "bitacora.csv").read_text(encoding="utf-8").strip().split(",")
+    if len(columnas) != len(set(columnas)) or "estado" not in columnas:
+        yield "plantillas/bitacora.csv: columnas repetidas o falta 'estado'"
+
+
 def main():
     errores = []
     texto = generar()
@@ -61,6 +89,7 @@ def main():
     else:
         SALIDA.write_text(texto, encoding="utf-8", newline="\n")
     errores += [f"Enlace roto: {e}" for e in enlaces_rotos()]
+    errores += [*colores_distintos(), *bitacora_distinta()]
     print("\n".join(errores) or "Todo en orden.")
     return 1 if errores else 0
 

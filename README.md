@@ -3,7 +3,7 @@ Programa de desarrollo, reconocimiento y transferencia de conocimiento de Mamaya
 
 > Este es el camino.
 
-**Estado:** versión 3.1, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
+**Estado:** versión 3.2, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
 
 Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 

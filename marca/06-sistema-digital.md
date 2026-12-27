@@ -12,7 +12,7 @@ Se construye cuando color, tipografía y logotipo estén aprobados. Primero un p
 | color.etapa.maestro | #292C2D |
 | color.acento | #F5821F |
 | espacio.base | 4 px, en múltiplos 8, 16, 24 y 32 |
-| radio.tarjeta | 12 px |
+| radio.tarjeta | 10 px |
 
 ## Componentes y accesibilidad
 | Componente | Estados |

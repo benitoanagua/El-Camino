@@ -31,7 +31,7 @@ Ser el aliado tecnológico que mantiene en marcha la operación de sus clientes,
 
 ## Inspiración y lenguaje
 
-El Camino se inspira en la cultura popular que comparte el equipo (anime, videojuegos, cine y sagas): aprendizaje junto a un maestro, compañerismo, esfuerzo y superación. En el uso **interno** pueden citarse lemas conocidos. En materiales dirigidos a clientes, publicidad o productos para terceros no se usan nombres, personajes, símbolos ni frases de franquicias.
+El Camino se inspira en la cultura popular que comparte el equipo (anime, videojuegos, cine y sagas): aprendizaje junto a un maestro, compañerismo, esfuerzo y superación. En el uso **interno** pueden citarse lemas conocidos. En materiales dirigidos a clientes, publicidad o productos para terceros no se usan nombres, personajes, símbolos ni frases de franquicias. Esto incluye el lema «Este es el camino» hasta que la dirección confirme su uso.
 
 Decimos **líder** (no jefe), **maestro** (no instructor) y **colega** (no compañero de trabajo).
 

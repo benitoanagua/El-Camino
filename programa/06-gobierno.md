@@ -23,12 +23,13 @@ La dirección designa el primer Consejo por experiencia, conocimiento y capacida
 
 ## Consejo de Maestros
 
-- El primer Consejo lo designa la dirección.
+- El primer Consejo (fundador) lo designa la dirección. Actúa sin título ni anillo: cada integrante los obtiene al cumplir los 10 logros, validados sin su participación.
+- Propuesta: 3 integrantes, quórum de 2 y decisión por mayoría; si hay empate o conflicto de interés, la dirección designa un suplente.
 - Valida el paso a Maestro (30 días) y resuelve reclamos; no participa quien rechazó.
 - Cuida el credo, la Biblioteca y los criterios, y hace la revisión anual.
 
 ### Por definir
-Número de integrantes, quórum, forma de decidir e incorporación posterior.
+Incorporación y renovación de integrantes.
 
 ## Seguimiento y sostenibilidad
 
@@ -36,4 +37,4 @@ Revisión semanal maestro y aprendiz, ceremonia mensual, revisión trimestral in
 
 ## Decisiones pendientes
 
-Aprobación y presupuesto, alcance inicial, primeros maestros y Consejo, tiempo de mentoría, herramienta de Bitácora y proveedores.
+Aprobación y presupuesto, alcance inicial, primeros maestros y Consejo, tiempo de mentoría, herramienta de Bitácora, proveedores y uso del lema fuera del equipo.

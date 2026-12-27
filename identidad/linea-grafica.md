@@ -1,6 +1,6 @@
 # El Camino — Línea gráfica Editorial Journey
 
-**Versión 1.0 · sistema visual transversal**
+**Versión 1.1 · sistema visual transversal**
 
 ## Dirección
 El Camino adopta una dirección editorial institucional, cálida y contemporánea. Debe comunicar progreso, criterio, acompañamiento y legado; evitar la estética infantil de gamificación y el manual corporativo genérico.

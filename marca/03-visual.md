@@ -31,8 +31,8 @@ El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco**
 ## Tipografía
 | Nivel | Fuente | Pantalla | Impreso |
 |---|---|---|---|
-| Portada | Manrope Bold | 48 px | 42 pt |
-| Título | Manrope Bold | 28 px | 20 pt |
+| Portada | Manrope Bold | 48 px | 36 pt |
+| Título | Manrope Bold | 28 px | 22 pt |
 | Subtítulo | Manrope Bold | 20 px | 14 pt |
 | Texto | Inter Regular | 16 px | 10 pt |
 | Etiqueta | Inter Bold | 12 px | 8 pt |

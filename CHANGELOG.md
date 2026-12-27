@@ -1,4 +1,11 @@
 # Cambios
+## 3.2 (propuesta)
+- Maestro con título permanente; Memoria, Legado, requisito de Iniciado y Consejo fundador aclarados.
+- Piloto de 4 meses, línea base e indicadores definidos.
+- Bitácora con estados; ficha de evaluación, certificado, guía de uso y manual del Maestro.
+- Presupuesto estructurado y estado de entregables.
+- Contraste y portada del sistema de marca; colores desde `identidad/tokens.json`, verificados en CI.
+
 ## 3.1 (propuesta)
 - Documento maestro corregido y movido a la raíz.
 - Matrices, evaluación, reglamento, mentoría, fichas y plantilla de Bitácora.

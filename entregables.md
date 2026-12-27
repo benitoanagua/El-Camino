@@ -1,7 +1,7 @@
 # Catálogo maestro de entregables
 ## EL CAMINO — Mamaya Tech
 
-**Versión 1.0**
+**Versión 3.2 (propuesta)**
 
 Este catálogo organiza los entregables como un proyecto de identidad, desarrollo organizacional y experiencia interna.
 
@@ -82,6 +82,17 @@ No desarrollar una aplicación antes de validar necesidades; primero un prototip
 ## 6. Modelo operativo (OPS-01 a OPS-08)
 Redactado en [programa](programa/). Los reglamentos siguen en borrador.
 
+| Código | Contenido |
+|---|---|
+| OPS-01 | [Fundamentos y cultura](programa/01-fundamentos.md) |
+| OPS-02 | [Etapas](programa/02-etapas.md) |
+| OPS-03 | [Logros y competencias](programa/03-logros.md) |
+| OPS-04 | [Evaluación y registro](programa/04-evaluacion.md) |
+| OPS-05 | [Mentoría](programa/05-mentoria.md) |
+| OPS-06 | [Gobierno y reglas](programa/06-gobierno.md) |
+| OPS-07 | [Ceremonia](comunicacion/ceremonia.md) |
+| OPS-08 | [Plan e indicadores](implementacion/plan.md) |
+
 ## 7. Comunicación y lanzamiento
 - COM-01 Presentación ejecutiva para dirección.
 - COM-02 Presentación del programa al equipo.
@@ -152,4 +163,21 @@ No fabricar objetos antes de aprobar ilustraciones maestras.
 Estados: pendiente, en diseño, en revisión, aprobado y producido. Un entregable no se marca completo solo por haberse iniciado.
 
 ## Estado actual
-Redactados en borrador: modelo operativo, fichas y plantilla de Bitácora. Pendientes: logotipo, ilustraciones finales, piezas físicas, prototipo, presentaciones y presupuesto.
+Responsable y fecha se asignan al aprobar el plan.
+
+| Entregables | Estado | Archivo |
+|---|---|---|
+| OPS: reglas del programa | En revisión | [programa](programa/) |
+| GOV-01, GOV-02 | En revisión | [gobierno](programa/06-gobierno.md) |
+| GOV-03 presupuesto | En diseño (sin precios) | [presupuesto](implementacion/presupuesto.md) |
+| GOV-04, GOV-05 | En revisión | [plan](implementacion/plan.md) |
+| GOV-06 a GOV-08 | Pendiente | |
+| DOC-01, DOC-02, DOC-03, DOC-06 | En revisión | [plantillas](plantillas/) |
+| DOC-04, DOC-05 | En diseño (texto base) | [certificado](plantillas/certificado.md) |
+| DOC-07 biblioteca | Pendiente | |
+| DOC-08 guía de uso | En revisión | [guía](plantillas/guia-de-uso.md) |
+| DOC-09 reglamento | En revisión | [gobierno](programa/06-gobierno.md) |
+| DOC-10 manual del Maestro | En revisión | [manual](plantillas/manual-maestro.md) |
+| ID | En diseño (provisional) | [identidad](identidad/README.md) |
+| ICO | En diseño (14 borradores; faltan ICO-15 y 16) | [arte pendiente](identidad/iconos/pendientes.md) |
+| PHY, DIG, COM | Pendiente (hay guion de ceremonia) | [ceremonia](comunicacion/ceremonia.md) |

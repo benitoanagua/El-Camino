@@ -8,6 +8,8 @@
 - Tipografías: Manrope para títulos e identidad; Inter para textos e interfaces.
 
 ## Paleta de referencia
+La fuente de los valores es [tokens.json](tokens.json); la verificación avisa si un documento difiere.
+
 | Token | Valor provisional | Uso |
 |---|---|---|
 | Arena | #C8A477 | Iniciado |

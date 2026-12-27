@@ -20,6 +20,7 @@ W, H = 960, 540
 C = {k: colors.HexColor(v) for k, v in PALETA.items()}
 CARBON, MARFIL, NARANJA, ARENA = C["Carbón"], C["Marfil"], C["Naranja Mamaya"], C["Arena"]
 AZUL, VERDE, GRIS, BLANCO = C["Azul"], C["Verde"], C["Gris Mamaya"], colors.white
+LINEA, FILA = colors.HexColor("#D8CCB9"), colors.HexColor("#EEE9DF")
 ETAPAS = [("Iniciado", ARENA), ("Aprendiz", AZUL), ("Guardián", VERDE), ("Maestro", CARBON)]
 FONDOS = [VERDE, AZUL, GRIS, CARBON, AZUL, VERDE, GRIS]
 
@@ -129,7 +130,10 @@ def cerrar(actual=None, claro=False):
     texto(24, 13, f"El Camino · {VERSION}", 8, "Inter-Bold", color)
     x = 150
     for i, nombre in enumerate(["Estrategia", "Voz", "Visual", "Brandbook", "Movimiento", "Digital", "Activos"]):
-        texto(x, 13, nombre, 8, "Inter-Bold" if i == actual else "Inter-Regular", NARANJA if i == actual else color)
+        activo = i == actual
+        texto(x, 13, nombre, 8, "Inter-Bold" if activo else "Inter-Regular", NARANJA if activo and claro else color)
+        if activo:
+            caja(x, 8, stringWidth(nombre, "Inter-Bold", 8), 1.5, NARANJA)
         x += 74
     texto(W - 24, 13, f"{pagina:02d}", 9, "Inter-Bold", color, "r")
     lz.showPage()
@@ -160,7 +164,7 @@ def contenido(n, titulo, cuerpo):
         texto(48, H - 58, f"{n + 1:02d}  /  {partes[n]['titulo'].upper()}", 8.5, "Inter-Bold", GRIS)
         texto(W - 48, H - 58, f"{pagina_siguiente:02d}", 9, "Inter-Bold", FONDOS[n], "r")
         titular(48, H - 105, titulo, 820, 32, CARBON)
-        lz.setStrokeColor(colors.HexColor("#D8CCB9"))
+        lz.setStrokeColor(LINEA)
         lz.setLineWidth(.6)
         lz.line(48, H - 125, W - 48, H - 125)
         x_cuerpo, ancho_cuerpo, alto_cuerpo, y_tope = 48, 660, H - 160, H - 145
@@ -170,7 +174,7 @@ def contenido(n, titulo, cuerpo):
         lz.setFont("Manrope-Bold", 112)
         lz.drawRightString(W - 48, 118, f"{n + 1:02d}")
         lz.restoreState()
-        lz.setStrokeColor(colors.HexColor("#D8CCB9"))
+        lz.setStrokeColor(LINEA)
         lz.setLineWidth(.7)
         lz.line(758, 105, 758, 360)
         lz.setFillColor(FONDOS[n])
@@ -199,14 +203,14 @@ def contenido(n, titulo, cuerpo):
             t = Table(celdas, colWidths=anchos, repeatRows=1, hAlign="LEFT")
             reglas = [("BACKGROUND", (0, 0), (-1, 0), GRIS),
                       ("LINEBELOW", (0, 0), (-1, 0), 1.1, FONDOS[n]),
-                      ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
+                      ("LINEBELOW", (0, 1), (-1, -1), .35, LINEA),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"),
                       ("LEFTPADDING", (0, 0), (-1, -1), 8 if abierta else 7),
                       ("RIGHTPADDING", (0, 0), (-1, -1), 8 if abierta else 7),
                       ("TOPPADDING", (0, 0), (-1, -1), 7 if abierta else 8),
                       ("BOTTOMPADDING", (0, 0), (-1, -1), 7 if abierta else 8)]
             for ri in range(2, len(datos), 2):
-                reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#EEE9DF")))
+                reglas.append(("BACKGROUND", (0, ri), (-1, ri), FILA))
             t.setStyle(TableStyle(reglas))
             flujo += [t, Spacer(1, 12 if abierta else 14)]
             filas = []
@@ -274,6 +278,11 @@ def contraste(a, b):
     return (alto + .05) / (bajo + .05)
 
 
+def tinta(fondo):
+    """Carbón o blanco, el que más contraste tenga sobre el fondo."""
+    return max((CARBON, BLANCO), key=lambda t: contraste(fondo, t))
+
+
 def g_color(n):
     filas = tablas(partes[n]["cuerpo"]["Color"])[0][1:]
     anchos = [150 if f[0] == "Marfil" else 135 for f in filas]
@@ -282,16 +291,16 @@ def g_color(n):
         color = colors.HexColor(f[1])
         a = a * W / sum(anchos)
         caja(x, 35, a, H - 35, color)
-        tinta = max((CARBON, BLANCO), key=lambda t: contraste(color, t))
+        sobre = tinta(color)
         r, g, b = (round(v * 255) for v in color.rgb())
-        parrafo(x + 10, 250, a - 16, f[0], 15, tinta, "Manrope-Bold")
-        parrafo(x + 10, 200, a - 16, f[1], 11, tinta, "Inter-Bold")
-        parrafo(x + 10, 180, a - 16, f"RGB {r}, {g}, {b}", 9, tinta)
-        parrafo(x + 10, 150, a - 16, f[2], 9, tinta)
+        parrafo(x + 10, 250, a - 16, f[0], 15, sobre, "Manrope-Bold")
+        parrafo(x + 10, 200, a - 16, f[1], 11, sobre, "Inter-Bold")
+        parrafo(x + 10, 180, a - 16, f"RGB {r}, {g}, {b}", 9, sobre)
+        parrafo(x + 10, 150, a - 16, f[2], 9, sobre)
         ratio = contraste(color, MARFIL)
         uso = "texto sobre marfil" if ratio >= 4.5 else "no usar como texto sobre marfil"
         if f[0] != "Marfil":
-            parrafo(x + 10, 95, a - 16, f"{ratio:.2f}:1, {uso}".replace(".", ","), 8, tinta)
+            parrafo(x + 10, 95, a - 16, f"{ratio:.2f}:1, {uso}".replace(".", ","), 8, sobre)
         x += a
     texto(32, H - 60, "Color", 34, "Manrope-Bold", CARBON)
     caja(0, 0, W, 35, CARBON)
@@ -352,12 +361,12 @@ def g_aplicaciones(n):
         caja(x, 210, 108, 180, MARFIL, 8)
         caja(x, 210, 108, 52, color, 8)
         arte(f"ICO-{i + 1:02d}", x + 14, 268, 80, 112)
-        texto(x + 54, 232, etapa, 13, "Manrope-Bold", BLANCO, "c")
+        texto(x + 54, 232, etapa, 13, "Manrope-Bold", tinta(color), "c")
     texto(40, 188, "Portacredenciales por etapa", 10, color=MARFIL)
     caja(590, 210, 180, 180, AZUL)
     paisaje(590, 290, 180, 100, ARENA)
     texto(604, 258, "Este es el", 22, "Manrope-Bold", MARFIL)
-    texto(604, 232, "camino", 22, "Manrope-Bold", NARANJA)
+    texto(604, 232, "camino", 22, "Manrope-Bold", MARFIL)
     texto(590, 188, "Anuncio 1:1", 10, color=MARFIL)
     for i, codigo in enumerate(("ICO-05", "ICO-11")):
         lz.setFillColor(MARFIL)
@@ -461,25 +470,26 @@ def generar_marca():
     cerrar(claro=True)
 
     caja(0, 0, W, H, CARBON)
-    caja(44, H - 76, 34, 3, NARANJA)
-    texto(44, H - 112, "Contenido", 31, "Manrope-Bold", MARFIL)
-    texto(W - 44, H - 108, "EL CAMINO  /  SISTEMA DE MARCA", 8, "Inter-Bold", ARENA, "r")
+    caja(44, H - 60, 34, 3, NARANJA)
+    texto(44, H - 96, "Contenido", 31, "Manrope-Bold", MARFIL)
+    texto(W - 44, H - 92, "EL CAMINO  /  SISTEMA DE MARCA", 8, "Inter-Bold", ARENA, "r")
     for i, p in enumerate(partes):
-        y = 402 - i * 49
+        y = 388 - i * 47
         lz.setStrokeColor(colors.Color(1, 1, 1, alpha=.16))
         lz.setLineWidth(.5)
         lz.line(44, y - 13, W - 44, y - 13)
         texto(44, y, f"{i + 1:02d}", 18, "Manrope-Bold", ARENA)
         texto(105, y, p["titulo"], 22, "Manrope-Bold", MARFIL)
-        texto(W - 44, y + 2, "CAPÍTULO", 7, "Inter-Bold", GRIS, "r")
+        texto(W - 44, y + 2, "CAPÍTULO", 7, "Inter-Bold", ARENA, "r")
     cerrar(claro=True)
 
     for n, p in enumerate(partes):
         paisaje(0, 0, 560, H, ARENA if FONDOS[n] != ARENA else AZUL)
         caja(560, 0, 400, H, FONDOS[n])
-        texto(600, 430, f"{n + 1:02d}", 80, "Manrope-Bold", NARANJA)
+        texto(600, 430, f"{n + 1:02d}", 80, "Manrope-Bold", MARFIL)
         y = titular(600, 340, p["titulo"], 320, 38, MARFIL)
         parrafo(600, y - 4, 310, p["bajada"], 14, MARFIL)
+        caja(0, 0, W, 35, CARBON)
         cerrar(n, claro=True)
         for tipo, nombre in p["bloques"]:
             if tipo == "grafica":
@@ -489,7 +499,8 @@ def generar_marca():
 
     paisaje(0, 0, W, H, ARENA)
     texto(44, 450, "Este es", 72, "Manrope-Bold", CARBON)
-    texto(44, 375, "el camino.", 72, "Manrope-Bold", VERDE)
+    texto(44, 375, "el camino.", 72, "Manrope-Bold", CARBON)
+    caja(0, 0, W, 35, CARBON)
     cerrar(claro=True)
     lz.save()
     print(f"Generado salida/sistema-de-marca.pdf ({pagina} páginas)")

@@ -13,7 +13,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Flowable, LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
 
-from maestro import RAIZ, VERSION, generar
+from maestro import RAIZ, VERSION, colores, generar
 
 SALIDA = RAIZ / "salida"
 ID = RAIZ / "identidad"
@@ -42,14 +42,7 @@ def tablas(texto):
     return grupos
 
 
-def seccion(texto, titulo):
-    hallado = re.search(rf"(?ms)^## {re.escape(titulo)}\n(.*?)(?=^#{{1,2}} |\Z)", texto)
-    if not hallado:
-        raise SystemExit(f"Falta la sección '{titulo}'")
-    return hallado[1]
-
-
-PALETA = {f[0]: f[1] for f in tablas(seccion(leer("identidad/README.md"), "Paleta de referencia"))[0][1:]}
+PALETA = colores()
 NARANJA, CARBON, MARFIL = (colors.HexColor(PALETA[k]) for k in ("Naranja Mamaya", "Carbón", "Marfil"))
 
 
@@ -59,15 +52,15 @@ def estilo(nombre, **kw):
 
 
 E = {
-    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=22, leading=28, textColor=CARBON, spaceBefore=19, spaceAfter=13, keepWithNext=True, borderColor=colors.HexColor("#C8A477"), borderWidth=0, borderPadding=(0, 0, 0, 0)),
-    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor("#176477"), spaceBefore=16, spaceAfter=8, keepWithNext=True),
-    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=12, leading=17, textColor=colors.HexColor("#334646"), spaceBefore=10, spaceAfter=5, keepWithNext=True),
+    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=22, leading=28, textColor=CARBON, spaceBefore=19, spaceAfter=13, keepWithNext=True, borderColor=colors.HexColor(PALETA["Arena"]), borderWidth=0, borderPadding=(0, 0, 0, 0)),
+    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor(PALETA["Azul"]), spaceBefore=16, spaceAfter=8, keepWithNext=True),
+    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=12, leading=17, textColor=colors.HexColor(PALETA["Gris Mamaya"]), spaceBefore=10, spaceAfter=5, keepWithNext=True),
     "p": estilo("p", fontSize=10, leading=15, spaceAfter=6),
     "li": estilo("li", fontSize=9.8, leading=14.5, leftIndent=14, bulletIndent=2, spaceAfter=4),
     "celda": estilo("celda", fontSize=8.6, leading=12.2, spaceAfter=0, splitLongWords=0),
     "pie": estilo("pie", fontSize=7.2, leading=9, alignment=1),
     "portada": estilo("portada", fontName="Manrope-Bold", fontSize=35, leading=42, textColor=CARBON, alignment=0, spaceAfter=12),
-    "bajada": estilo("bajada", fontSize=12.5, leading=19, textColor=colors.HexColor("#334646"), spaceAfter=12),
+    "bajada": estilo("bajada", fontSize=12.5, leading=19, textColor=colors.HexColor(PALETA["Gris Mamaya"]), spaceAfter=12),
 }
 
 
@@ -91,7 +84,7 @@ class PortadaEditorial(Flowable):
         c.rect(0, 0, panel, h, stroke=0, fill=1)
         c.setFillColor(MARFIL)
         c.rect(panel, 0, w - panel, h, stroke=0, fill=1)
-        c.setFillColor(colors.HexColor("#F5821F"))
+        c.setFillColor(colors.HexColor(PALETA["Naranja Mamaya"]))
         c.rect(12 * mm, h - 18 * mm, 11 * mm, 1.1 * mm, stroke=0, fill=1)
         c.setFillColor(MARFIL)
         c.setFont("Inter-Bold", 7.2)
@@ -108,20 +101,20 @@ class PortadaEditorial(Flowable):
         c.setFont("Inter-Regular", 7)
         c.drawString(12 * mm, 21 * mm, "NADIE EMPIEZA SOLO.")
         x = panel + 13 * mm
-        c.setFillColor(colors.HexColor("#287653"))
+        c.setFillColor(colors.HexColor(PALETA["Verde"]))
         c.setFont("Inter-Bold", 7.2)
         c.drawString(x, h - 21 * mm, "DOCUMENTO INSTITUCIONAL  /  01")
         c.setFillColor(CARBON)
         c.setFont("Manrope-Bold", 31)
         c.drawString(x, h - 48 * mm, "Documento")
         c.drawString(x, h - 62 * mm, "maestro")
-        c.setFillColor(colors.HexColor("#334646"))
+        c.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
         c.setFont("Inter-Regular", 9)
         c.drawString(x, h - 77 * mm, "Programa de desarrollo, reconocimiento")
         c.drawString(x, h - 83 * mm, "y transferencia de conocimiento")
         c.setFont("Inter-Bold", 7.1)
         c.drawString(x, h - 91 * mm, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
-        c.setFillColor(colors.HexColor("#C8A477"))
+        c.setFillColor(colors.HexColor(PALETA["Arena"]))
         c.circle(w - 28 * mm, 27 * mm, 15 * mm, stroke=0, fill=1)
         p = c.beginPath()
         p.moveTo(panel, 0)
@@ -131,7 +124,7 @@ class PortadaEditorial(Flowable):
         p.lineTo(w - 14 * mm, 34 * mm)
         p.lineTo(w - 14 * mm, 0)
         p.close()
-        c.setFillColor(colors.HexColor("#334646"))
+        c.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
         c.drawPath(p, stroke=0, fill=1)
         p = c.beginPath()
         p.moveTo(w - 48 * mm, 0)
@@ -171,8 +164,8 @@ def tabla(filas):
         celdas.append([Paragraph(linea(c), estilo_celda) for c in fila])
     t = LongTable(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
     reglas = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334646")),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#C8A477")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(PALETA["Gris Mamaya"])),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor(PALETA["Arena"])),
         ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
@@ -213,15 +206,15 @@ def markdown(texto):
 def pagina(lienzo, doc):
     lienzo.saveState()
     if doc.page > 1:
-        lienzo.setFillColor(colors.HexColor("#C8A477"))
+        lienzo.setFillColor(colors.HexColor(PALETA["Arena"]))
         lienzo.rect(21 * mm, A4[1] - 13 * mm, 16 * mm, 1.1 * mm, stroke=0, fill=1)
-        lienzo.setFillColor(colors.HexColor("#334646"))
+        lienzo.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
         lienzo.setFont("Inter-Bold", 7)
         lienzo.drawString(42 * mm, A4[1] - 13.5 * mm, "EL CAMINO  /  DOCUMENTO MAESTRO")
         lienzo.setStrokeColor(colors.HexColor("#D8CCB9"))
         lienzo.setLineWidth(.4)
         lienzo.line(21 * mm, A4[1] - 16 * mm, A4[0] - 21 * mm, A4[1] - 16 * mm)
-        lienzo.setFillColor(colors.HexColor("#334646"))
+        lienzo.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
         lienzo.setFont("Inter-Regular", 7.2)
         lienzo.drawString(21 * mm, 10 * mm, f"EL CAMINO  ·  VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
         lienzo.drawRightString(A4[0] - 21 * mm, 10 * mm, f"{doc.page:02d}")
@@ -252,9 +245,9 @@ def main():
 
     generar_marca()
     portada = [Spacer(1, 15 * mm), PortadaEditorial(), Spacer(1, 15 * mm),
-               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=20, leading=27, textColor=colors.HexColor("#287653"))),
+               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=20, leading=27, textColor=colors.HexColor(PALETA["Verde"]))),
                Spacer(1, 2 * mm),
-               Paragraph("El conocimiento que se comparte protege la operación.", estilo("portada_frase", fontSize=9.5, leading=14, textColor=colors.HexColor("#334646"))),
+               Paragraph("El conocimiento que se comparte protege la operación.", estilo("portada_frase", fontSize=9.5, leading=14, textColor=colors.HexColor(PALETA["Gris Mamaya"]))),
                PageBreak()]
     contenido = re.sub(r"(?s)^.*?^> Este es el camino\.\s*", "", generar(), count=1, flags=re.M)
     guardar("documento-maestro.pdf", portada + markdown(contenido), "El Camino: Documento maestro")
