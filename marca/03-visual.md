@@ -37,7 +37,7 @@ El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco**
 | Texto | Inter Regular | 16 px | 10 pt |
 | Etiqueta | Inter Bold | 12 px | 8 pt |
 
-En Word, PowerPoint y Excel se usan Arial Narrow para los títulos y Arial para el texto.
+En Word, PowerPoint y Excel los generadores usan **Arial Narrow** para títulos y **Arial** para texto como sustitutos compatibles con Office; no reemplazan las fuentes maestras de la identidad.
 
 <!-- pagina: tipografia -->
 

@@ -1,4 +1,10 @@
 # Cambios
+## Segunda pasada de saneamiento
+- Alineadas las rutas del kit de activos con la estructura real de `identidad/`; aclarado el uso provisional de artes y sus ubicaciones previstas.
+- Documentado el uso de Arial Narrow y Arial como sustitutos compatibles en Office, sin cambiar las fuentes maestras Barlow Condensed e Inter.
+- Añadida la generación DOCX del certificado para acompañar la salida PDF.
+
+# Cambios
 ## Limpieza de repositorio
 - Retirados los recortes PNG de iconografía derivados de la lámina 3.0 y la lámina obsoleta; no eran artes maestras ni material de producción.
 - Actualizados los documentos de identidad y entregables para reflejar que las 16 artes siguen pendientes de creación/aprobación.

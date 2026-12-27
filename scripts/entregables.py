@@ -20,7 +20,7 @@ from maestro import RAIZ, VERSION
 from office import PALETA, TEXTO, TITULO
 
 SALIDA = RAIZ / "salida"
-FICHAS = ["plantillas/ficha-evidencia", "plantillas/ficha-evaluacion", "plantillas/ficha-mentoria",
+FICHAS = ["plantillas/certificado", "plantillas/ficha-evidencia", "plantillas/ficha-evaluacion", "plantillas/ficha-mentoria",
           "plantillas/documento-biblioteca", "implementacion/informe-piloto", "implementacion/revision-anual"]
 FILAS = 500
 ETAPAS = ["Iniciado", "Aprendiz", "Guardián", "Maestro"]

@@ -174,7 +174,7 @@ Responsable y fecha se asignan al aprobar el plan.
 | GOV-06 a GOV-08 | En diseño (plantillas) | [informe](implementacion/informe-piloto.md), [sostenibilidad](implementacion/sostenibilidad.md), [revisión](implementacion/revision-anual.md) |
 | COM-01 presentación ejecutiva | En revisión | [fuente](comunicacion/presentacion-direccion.md) |
 | DOC-01, DOC-02, DOC-03, DOC-06 | En revisión | [plantillas](plantillas/) |
-| DOC-04, DOC-05 | En diseño (texto base) | [certificado](plantillas/certificado.md) |
+| DOC-04, DOC-05 | En diseño (fuente Markdown; PDF y DOCX generables) | [certificado](plantillas/certificado.md) |
 | DOC-07 biblioteca | En diseño (plantilla) | [documento](plantillas/documento-biblioteca.md) |
 | DOC-08 guía de uso | En revisión | [guía](plantillas/guia-de-uso.md) |
 | DOC-09 reglamento | En revisión | [gobierno](programa/06-gobierno.md) |

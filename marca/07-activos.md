@@ -1,14 +1,15 @@
 # Kit de activos y plantillas
 La entrega práctica para el día a día.
 
-## Carpetas
-- **logotipos:** SVG, PNG y una tinta.
-- **fuentes:** Barlow Condensed, Inter y sus licencias.
-- **iconografia:** borrador y final.
-- **fotos:** con registro de permisos.
-- **plantillas:** presentación, papelería, redes y ceremonia.
+## Ubicación de activos
+- **Logotipos:** `identidad/logo/` (firma institucional disponible); los vectores propios de El Camino siguen pendientes.
+- **Fuentes:** `identidad/fuentes/`, con Barlow Condensed, Inter y sus licencias.
+- **Iconografía:** `identidad/iconos/pendientes.md` contiene las especificaciones. Los artes de trabajo se ubican en `identidad/iconos/borrador/` y los aprobados en `identidad/iconos/final/`; el generador de marca busca primero el arte final y usa el borrador solo como vista provisional.
+- **Recursos gráficos:** `identidad/recursos/`.
+- **Fotografía:** conservar los permisos de uso junto a los archivos; no incorporar imágenes de personas sin consentimiento.
+- **Plantillas:** `plantillas/` y `comunicacion/`.
 
-Nombres de archivo en minúsculas, sin tildes y con versión: camino_logo_horizontal_v1.svg.
+Nombres de archivo en minúsculas, sin tildes y con versión: `camino_logo_horizontal_v1.svg`. Las carpetas de borradores y finales se crean cuando haya archivos aprobados para alojar.
 
 ## Plantillas
 | Plantilla | Formato | Prioridad |
