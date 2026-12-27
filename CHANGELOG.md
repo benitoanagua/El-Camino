@@ -1,5 +1,8 @@
 # Cambios
 ## Segunda pasada de saneamiento
+- Aclarado el avance a Guardián y Maestro: los logros se validan según el procedimiento ordinario; el Consejo aprueba el paso a Maestro.
+- Ajustada la ficha de evaluación para aplicar el periodo de evidencia específico de cada logro y no imponer una regla temporal universal.
+- Alineados la presentación y el informe del piloto con los cuatro criterios de aprobación; documentado cómo calcular los indicadores.
 - Unificado el concepto de ICO-13 (Nunca Más) con el registro vigente: escudo que corta o interrumpe un ciclo.
 - Alineadas las rutas del kit de activos con la estructura real de `identidad/`; aclarado el uso provisional de artes y sus ubicaciones previstas.
 - Documentado el uso de Arial Narrow y Arial como sustitutos compatibles en Office, sin cambiar las fuentes maestras Barlow Condensed e Inter.

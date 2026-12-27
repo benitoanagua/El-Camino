@@ -14,8 +14,8 @@ Propuesta para aprobar el piloto
 
 ## El piloto
 - 4 meses con 3 a 5 personas.
-- Se aprueba con 80 % de mentorías cumplidas, validaciones en plazo y al menos 2 logros validados.
-- Los participantes deben considerar claros los criterios.
+- Se aprueba con 80 % de mentorías cumplidas, todas las validaciones dentro del plazo, al menos 2 logros validados y claridad de criterios para al menos el 80 % de los participantes.
+- Al menos el 80 % de los participantes debe considerar claros los criterios.
 
 ## Qué cuesta
 - Tiempo de mentoría: de 51 a 85 horas-persona en el piloto, sin validaciones ni ceremonias.
