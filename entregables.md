@@ -180,5 +180,5 @@ Responsable y fecha se asignan al aprobar el plan.
 | DOC-09 reglamento | En revisión | [gobierno](programa/06-gobierno.md) |
 | DOC-10 manual del Maestro | En revisión | [manual](plantillas/manual-maestro.md) |
 | ID | En diseño (provisional) | [identidad](identidad/README.md) |
-| ICO | En diseño (14 borradores; faltan ICO-15 y 16) | [arte pendiente](identidad/iconos/pendientes.md) |
+| ICO | Especificaciones de 16 piezas documentadas; artes maestras y variantes aún no incorporadas ni aprobadas | [registro de arte](identidad/iconos/pendientes.md) |
 | PHY, DIG, COM-02 a COM-08 | Pendiente (hay guion de ceremonia) | [ceremonia](comunicacion/ceremonia.md) |

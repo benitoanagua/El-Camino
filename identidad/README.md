@@ -1,6 +1,6 @@
 # Identidad visual
 
-## Dirección aprobada
+## Dirección de marca
 - Personalidad: editorial institucional de alto contraste.
 - Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
 - Logotipo Mamaya Tech: conservar el original sin modificaciones; firma institucional secundaria.
@@ -8,19 +8,19 @@
 - Tipografías: Barlow Condensed para títulos e identidad; Inter para textos e interfaces.
 
 ## Paleta de referencia
-La fuente de los valores es [tokens.json](tokens.json); la verificación avisa si un documento difiere.
+La fuente de los valores es [tokens.json](tokens.json); la verificación automática comprueba su consistencia.
 
-| Token | Valor provisional | Uso |
+| Token | Valor de referencia | Uso |
 |---|---|---|
 | Arena | #C8A477 | Iniciado |
 | Azul | #176477 | Aprendiz |
 | Verde | #287653 | Guardián |
 | Carbón | #292C2D | Maestro |
 | Marfil | #F5F1E8 | Fondos |
-| Naranja Mamaya | #F5821F | Acento corporativo |
+| Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
 | Gris Mamaya | #334646 | Firma corporativa |
 
-Los códigos de Mamaya Tech se midieron en el [logotipo PNG](logo/mamaya-tech.png); confirmarlos con el vector oficial antes de imprimir. Los colores de etapa son referencias de trabajo.
+Los códigos de Mamaya Tech se midieron sobre el PNG disponible; deben confirmarse con el vector oficial antes de producción impresa. Los colores de etapa son referencias de trabajo.
 
 ## Reglas
 - No fusionar logotipos.
@@ -29,22 +29,18 @@ Los códigos de Mamaya Tech se midieron en el [logotipo PNG](logo/mamaya-tech.pn
 - Mantener contraste y legibilidad.
 - La identidad debe funcionar en digital e impresión.
 
-## Pendiente
+## Pendientes
 - Construcción vectorial del logotipo de El Camino.
 - Versiones horizontal, vertical y símbolo.
 - Manual de construcción y aplicación.
 - Confirmación de códigos corporativos.
 
-## Iconografía y láminas
-[Sistema iconográfico](iconografia.md).
-
-![Lámina borrador](laminas/lamina-emblemas-y-logros-v3.0-borrador.png)
-
-**Borrador, anterior a la 3.1.** Pendiente: nuevos símbolos, piezas de equipo, Gris Mamaya, logotipo oficial y versiones simplificadas.
+## Iconografía
+Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). No hay ilustraciones maestras aprobadas ni artes de producción en este repositorio.
 
 ## Símbolo del programa
 Representa el camino (crecimiento), el horizonte (aprendizaje continuo) y el arco (acompañamiento).
 
 ## Archivos
-- [Arte pendiente](iconos/pendientes.md).
-- Fuentes Barlow Condensed e Inter en `fuentes/`, con licencia OFL.
+- [Registro de arte pendiente](iconos/pendientes.md).
+- Fuentes Barlow Condensed e Inter en `fuentes/`, con sus licencias OFL.
