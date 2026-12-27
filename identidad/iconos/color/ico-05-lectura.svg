@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title>ICO-05 Lectura color</title><desc>Icono vectorial de Lectura para El Camino.</desc>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#176477" stroke-width="5"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M26 43 Q45 35 64 48 V96 Q44 83 26 91 Z M102 43 Q83 35 64 48 V96 Q84 83 102 91 Z' fill='#176477' stroke='#292C2D'/><path d='M64 48 V96 M83 39 V57 L89 52 L95 57 V40' fill='none' stroke='#F5821F'/></g>
+</svg>

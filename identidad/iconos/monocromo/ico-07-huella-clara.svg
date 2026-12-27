@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title>ICO-07 Huella Clara monocromo</title><desc>Icono vectorial de Huella Clara para El Camino.</desc>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#292C2D" stroke-width="5"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M34 37 Q64 26 94 37 V96 Q64 86 34 96 Z' fill='#292C2D' stroke='#292C2D'/><path d='M48 58 C42 49 48 42 54 48 C59 54 55 63 51 65 Z M73 58 C67 49 73 42 79 48 C84 54 80 63 76 65 Z M54 79 Q64 69 74 79' fill='none' stroke='#292C2D'/><path d='M64 87 V96' stroke='#292C2D'/></g>
+</svg>

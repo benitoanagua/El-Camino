@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title>ICO-11 Detective de Raíz monocromo</title><desc>Icono vectorial de Detective de Raíz para El Camino.</desc>
+<path d="M64 10 L111 28 V62 Q108 101 64 119 Q20 101 17 62 V28 Z" fill="none" stroke="#292C2D" stroke-width="5" stroke-linejoin="round"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><circle cx='56' cy='48' r='23' fill='none' stroke='#292C2D' stroke-width='6'/><path d='M73 65 L96 89' stroke='#292C2D' stroke-width='8' stroke-linecap='round'/><path d='M55 72 V88 M55 88 L39 102 M55 88 L70 102 M55 88 L55 108 M55 90 L83 96' fill='none' stroke='#292C2D' stroke-width='5'/></g>
+</svg>

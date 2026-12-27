@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title>ICO-09 Pido Refuerzos monocromo</title><desc>Icono vectorial de Pido Refuerzos para El Camino.</desc>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#292C2D" stroke-width="5"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M25 72 L43 54 Q49 48 55 54 L63 62 L72 53 Q79 47 85 54 L103 72 L88 88 L73 75 L64 84 L54 75 L40 90 Z' fill='#292C2D' stroke='#292C2D'/><path d='M48 60 L64 76 L80 60 M64 76 V91' fill='none' stroke='#292C2D'/></g>
+</svg>
