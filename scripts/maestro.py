@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "DOCUMENTO_MAESTRO.md"
@@ -31,13 +32,33 @@ CIERRE = """**Un buen analista resuelve problemas. Un Maestro desarrolla persona
 """
 
 
+def normalizar_enlaces(linea, fuente):
+    """Convierte los enlaces relativos de cada fuente a rutas relativas a la raíz."""
+    patron = re.compile(r"(!?\[[^\]]*\]\()([^\s)]+)(\))")
+
+    def reemplazar(match):
+        destino = match.group(2)
+        partes = urlsplit(destino)
+        if partes.scheme or partes.netloc or not partes.path:
+            return match.group(0)
+        ruta = (fuente.parent / unquote(partes.path)).resolve()
+        try:
+            relativa = ruta.relative_to(RAIZ.resolve()).as_posix()
+        except ValueError:
+            return match.group(0)
+        nuevo = urlunsplit(("", "", relativa, partes.query, partes.fragment))
+        return f"{match.group(1)}{nuevo}{match.group(3)}"
+
+    return patron.sub(reemplazar, linea)
+
+
 def generar():
     numero = 0
     partes = [PORTADA]
     for fuente in FUENTES:
         lineas = []
         for linea in fuente.read_text(encoding="utf-8").strip().split("\n"):
-            linea = linea.replace("](../", "](")  # el maestro está en la raíz
+            linea = normalizar_enlaces(linea, fuente)
             if linea.startswith("## "):
                 numero += 1
                 linea = f"## {numero}. {linea[3:]}"
@@ -48,10 +69,18 @@ def generar():
 
 
 def enlaces_rotos():
+    patron = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
     for md in RAIZ.rglob("*.md"):
-        for destino in re.findall(r"\]\(([^)#]+)", md.read_text(encoding="utf-8")):
-            if not destino.startswith(("http:", "https:", "mailto:")) and not (md.parent / destino).exists():
-                yield f"{md.relative_to(RAIZ)} -> {destino}"
+        if any(parte in {"\.git", ".venv", "__pycache__"} for parte in md.parts):
+            continue
+        texto = md.read_text(encoding="utf-8")
+        for destino in patron.findall(texto):
+            partes = urlsplit(destino.strip().split()[0].strip("<>"))
+            if partes.scheme or partes.netloc or not partes.path:
+                continue
+            ruta = md.parent / unquote(partes.path)
+            if not ruta.exists():
+                yield f"{md.relative_to(RAIZ)} -> {partes.path}"
 
 
 def colores():
@@ -72,7 +101,6 @@ def colores_distintos():
         for nombre, valor in paleta.items():
             if not re.search(rf"\|\s*{nombre}\s*\|\s*{valor}\s*\|", texto):
                 yield f"{ruta}: {nombre} debe ser {valor}"
-
 
     texto = (RAIZ / "marca" / "06-sistema-digital.md").read_text(encoding="utf-8")
     for token, nombre in (

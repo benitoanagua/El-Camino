@@ -23,15 +23,29 @@ El estado de cada entregable está en [entregables.md](entregables.md). Las deci
 3. Confirma ambos cambios. GitHub comprueba que coincidan y que no haya enlaces rotos.
 
 ## Generar los entregables
-Los PDF usan XeLaTeX. En Arch: `sudo pacman -S texlive-xetex texlive-latexextra texlive-pictures texlive-langspanish`.
 
-```
-pip install -r requirements.txt
-python3 scripts/pdf.py          # documento maestro, guías, certificado y sistema de marca
-python3 scripts/entregables.py  # fichas .docx, Bitácora .xlsx y presentación .pptx
+Se mantienen dos generadores porque producen materiales distintos:
+
+- `scripts/entregables.py`: Bitácora XLSX, presentación PPTX y siete fichas DOCX.
+- `scripts/pdf.py`: documento maestro, guías, certificado y sistema de marca en PDF. Este último usa composiciones vectoriales propias (TikZ), por lo que no es equivalente a convertir los DOCX o PPTX a PDF.
+
+La generación PDF requiere XeLaTeX. En Arch Linux:
+
+```bash
+sudo pacman -S texlive-xetex texlive-latexextra texlive-pictures texlive-langspanish
 ```
 
-Todo queda en `salida/` y GitHub Actions lo publica como artefacto. El contenido se edita en Markdown; el diseño está en `latex/elcamino.sty`, `scripts/` e `identidad/tokens.json`.
+Después, instala las dependencias Python y genera los archivos:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/maestro.py
+.venv/bin/python scripts/pdf.py
+.venv/bin/python scripts/entregables.py
+```
+
+Los archivos se guardan en `salida/`; GitHub Actions ejecuta las verificaciones y publica los entregables como artefacto. El contenido se edita en Markdown; el diseño PDF está en `latex/elcamino.sty`, `scripts/` e `identidad/tokens.json`.
 
 ## Cuidados
 - No guardar contraseñas, códigos de aprobación ni datos personales de clientes.

@@ -1,5 +1,6 @@
-"""Convierte el Markdown del repositorio a LaTeX y compila con XeLaTeX."""
+"""Convierte Markdown del repositorio a LaTeX y compila los PDF editoriales con XeLaTeX."""
 import re
+import shutil
 import subprocess
 
 from maestro import RAIZ, VERSION, colores
@@ -95,12 +96,18 @@ def a_latex(texto, larga=True):
 
 
 def compilar(nombre, documento):
+    ejecutable = shutil.which("xelatex")
+    if not ejecutable:
+        raise SystemExit(
+            "No se encontró XeLaTeX (xelatex). En Arch Linux instálalo con: "
+            "sudo pacman -S texlive-xetex texlive-latexextra texlive-pictures texlive-langspanish"
+        )
     preparar()
     (TEX / f"{nombre}.tex").write_text(documento, encoding="utf-8")
-    orden = ["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"{nombre}.tex"]
-    for _ in range(2):  # la segunda pasada coloca los elementos absolutos
+    orden = [ejecutable, "-interaction=nonstopmode", "-halt-on-error", f"{nombre}.tex"]
+    for _ in range(2):
         hecho = subprocess.run(orden, cwd=TEX, capture_output=True, text=True, errors="replace")
         if hecho.returncode:
-            raise SystemExit(f"XeLaTeX falló en {nombre}:\n{hecho.stdout[-3000:]}")
+            raise SystemExit(f"XeLaTeX falló en {nombre}:\n{hecho.stdout[-3000:]}\n{hecho.stderr[-1000:]}")
     (TEX / f"{nombre}.pdf").replace(SALIDA / f"{nombre}.pdf")
     print(f"Generado salida/{nombre}.pdf")
