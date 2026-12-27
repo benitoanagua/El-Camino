@@ -1,4 +1,8 @@
 # Cambios
+## Limpieza de repositorio
+- Retirados los recortes PNG de iconografía derivados de la lámina 3.0 y la lámina obsoleta; no eran artes maestras ni material de producción.
+- Actualizados los documentos de identidad y entregables para reflejar que las 16 artes siguen pendientes de creación/aprobación.
+
 ## 3.3 (propuesta)
 - Nueva línea gráfica: riel lateral, títulos condensados y bloques de color, con los mismos colores.
 - PDF con XeLaTeX en lugar de ReportLab; guías y certificado en PDF.
