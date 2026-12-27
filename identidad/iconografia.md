@@ -67,6 +67,9 @@ El caminante será el único emblema con figura humana como elemento principal.
 5. Se mantiene legibilidad a tamaños pequeños.
 6. Las versiones físicas y digitales conservan el carácter de la ilustración.
 
+## Estado de los primeros vectores
+La primera familia SVG de 16 iconos, en color y monocromo, está en `identidad/iconos/`. El logotipo horizontal y el símbolo independiente están en `identidad/logo/`. Son propuestas vectoriales para revisión, no artes maestras aprobadas ni archivos autorizados para fabricación. El detalle de archivos y validaciones pendientes está en [registro de arte](iconos/pendientes.md).
+
 ## Flujo de diseño
 1. Boceto conceptual individual.
 2. Revisión de metáfora y legibilidad.

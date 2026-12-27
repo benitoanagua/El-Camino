@@ -35,13 +35,13 @@ La paleta queda fijada como referencia de diseño para esta línea gráfica. Los
 - La identidad debe funcionar en digital e impresión.
 
 ## Pendientes
-- Construcción vectorial del logotipo de El Camino.
+- Revisión y aprobación del primer logotipo vectorial de El Camino (propuesta inicial disponible en `logo/`).
 - Versiones horizontal, vertical y símbolo.
 - Manual de construcción y aplicación.
 - Confirmación de códigos corporativos para impresión.
 
 ## Iconografía
-Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). No hay ilustraciones maestras aprobadas ni artes de producción en este repositorio.
+Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Hay una primera familia SVG conceptual en `iconos/`, todavía pendiente de revisión y aprobación como arte maestro o de producción.
 
 ## Símbolo del programa
 Representa el camino (crecimiento), el horizonte (aprendizaje continuo) y el arco (acompañamiento).
