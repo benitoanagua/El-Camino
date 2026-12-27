@@ -15,7 +15,7 @@ Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 | [comunicacion](comunicacion/ceremonia.md) | Ceremonia y [frases](comunicacion/frases.md) |
 | [implementacion](implementacion/plan.md) | Plan, indicadores, [presupuesto](implementacion/presupuesto.md) y [aprobaciones](implementacion/aprobaciones.md) |
 
-El estado de cada entregable está en [entregables.md](entregables.md).
+El estado de cada entregable está en [entregables.md](entregables.md). Las decisiones formales se registran en [Aprobaciones](implementacion/aprobaciones.md).
 
 ## Cómo cambiar algo
 1. Edita el archivo en `programa/` o `implementacion/`, nunca el documento maestro.

@@ -1,4 +1,12 @@
 # Cambios
+## Gobernanza y puesta en marcha
+- Documentadas las responsabilidades y límites de Dirección, líder, Consejo, maestros e integrantes.
+- Formalizadas como propuestas pendientes de aprobación la composición y mecánica del Consejo, con reglas de conflicto de interés, recusación y suplencia.
+- Añadido registro de decisiones pendientes para instalación, mandato del Consejo, presupuesto, Bitácora y autorización del piloto.
+- Aclarado el uso provisional y controlado de la Bitácora hasta que Dirección seleccione la herramienta oficial.
+- Reforzados en el Manual del Maestro los límites de validación, autoridad y confidencialidad.
+
+# Cambios
 ## Segunda pasada de saneamiento
 - Aclarado el avance a Guardián y Maestro: los logros se validan según el procedimiento ordinario; el Consejo aprueba el paso a Maestro.
 - Ajustada la ficha de evaluación para aplicar el periodo de evidencia específico de cada logro y no imponer una regla temporal universal.
