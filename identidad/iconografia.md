@@ -33,7 +33,7 @@ El caminante será el único emblema con figura humana como elemento principal.
 |---|---|---|
 | ICO-11 | Detective de Raíz | Lupa sobre raíces. |
 | ICO-12 | Puente | Arco de piedra, sin paisaje. |
-| ICO-13 | Nunca Más | Escudo sobre una grieta sellada. |
+| ICO-13 | Nunca Más | Escudo que corta o interrumpe un ciclo. |
 | ICO-14 | Legado | Brote que sale de un árbol. |
 
 ## Piezas de equipo

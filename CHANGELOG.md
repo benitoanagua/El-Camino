@@ -1,5 +1,6 @@
 # Cambios
 ## Segunda pasada de saneamiento
+- Unificado el concepto de ICO-13 (Nunca Más) con el registro vigente: escudo que corta o interrumpe un ciclo.
 - Alineadas las rutas del kit de activos con la estructura real de `identidad/`; aclarado el uso provisional de artes y sus ubicaciones previstas.
 - Documentado el uso de Arial Narrow y Arial como sustitutos compatibles en Office, sin cambiar las fuentes maestras Barlow Condensed e Inter.
 - Añadida la generación DOCX del certificado para acompañar la salida PDF.
