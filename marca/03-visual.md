@@ -4,9 +4,9 @@ La estrategia y la voz, traducidas a lo gráfico.
 <!-- pagina: logotipo -->
 
 ## Reglas del logotipo
-El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco** (acompañamiento). El vector definitivo está pendiente.
+El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco** (acompañamiento). El vector definitivo está pendiente. La geometría, proporciones y tamaños de esta sección son criterios de diseño propuestos y deben probarse sobre el arte vectorial antes de aprobarse.
 
-| Regla propuesta | Valor |
+| Criterio de diseño propuesto | Valor |
 |---|---|
 | Área de protección | La altura de la «E» del nombre en los cuatro lados |
 | Tamaño mínimo del logotipo | 30 mm o 120 px de ancho |
@@ -16,6 +16,8 @@ El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco**
 <!-- pagina: incorrectos -->
 
 ## Color
+La paleta y sus relaciones cromáticas forman parte de la línea gráfica consolidada. Los valores HEX son referencias digitales; la preparación de imprenta requiere conversión y prueba de color.
+
 | Color | HEX | Significado y uso |
 |---|---|---|
 | Arena | #C8A477 | El inicio del recorrido (Iniciado) |

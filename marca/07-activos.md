@@ -1,6 +1,9 @@
 # Kit de activos y plantillas
 La entrega práctica para el día a día.
 
+## Estado de la línea gráfica
+La línea gráfica de `identidad/linea-grafica.md` es la referencia consolidada y casi definitiva. Las aplicaciones deben respetarla. Las pruebas pendientes sirven para validar legibilidad, contraste, adaptación de formato y reproducción; no son una invitación a rediseñar el lenguaje visual.
+
 ## Ubicación de activos
 - **Logotipos:** `identidad/logo/` (firma institucional disponible); los vectores propios de El Camino siguen pendientes.
 - **Fuentes:** `identidad/fuentes/`, con Barlow Condensed, Inter y sus licencias.
@@ -20,10 +23,10 @@ Nombres de archivo en minúsculas, sin tildes y con versión: `camino_logo_horiz
 | Anuncio interno | 1080 × 1080 px | Durante el piloto |
 | Firma y fondo de videollamada | PNG | Lanzamiento |
 
-## Pendientes para aprobar
-- Propósito, posicionamiento y promesa.
+## Pendientes de desarrollo y aprobación
+- Aprobación del programa, propósito, posicionamiento y promesa (propuestas organizacionales).
 - Vector del logotipo de El Camino y vector oficial de Mamaya Tech.
-- Valores CMYK y Pantone, confirmados con la imprenta.
+- Valores CMYK y Pantone, confirmados con la imprenta, antes de producción física.
 - Arte final de las 16 piezas.
 - Medidas del logotipo y tiempos de animación, probados en piezas reales.
 - Responsable de la marca y presupuesto.

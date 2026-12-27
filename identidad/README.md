@@ -1,5 +1,10 @@
 # Identidad visual
 
+## Estado de definición
+La línea gráfica descrita en [Línea gráfica](linea-grafica.md) es la base visual consolidada y está **casi definitiva**. Se conserva como dirección de diseño; los ajustes restantes deben surgir de pruebas de aplicación, legibilidad y producción, no de un rediseño general.
+
+Esta madurez no equivale a aprobación integral del programa ni a aprobación de todos los activos. El logotipo vectorial de El Camino, las artes maestras de iconografía, las especificaciones de fabricación y las aplicaciones finales siguen pendientes.
+
 ## Dirección de marca
 - Personalidad: editorial institucional de alto contraste.
 - Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
@@ -20,7 +25,7 @@ La fuente de los valores es [tokens.json](tokens.json); la verificación automá
 | Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
 | Gris Mamaya | #334646 | Firma corporativa |
 
-Los códigos de Mamaya Tech se midieron sobre el PNG disponible; deben confirmarse con el vector oficial antes de producción impresa. Los colores de etapa son referencias de trabajo.
+La paleta queda fijada como referencia de diseño para esta línea gráfica. Los códigos corporativos de Mamaya Tech se midieron sobre el PNG disponible y deben confirmarse con el vector oficial antes de producción impresa; los valores digitales no sustituyen una conversión CMYK/Pantone validada por imprenta.
 
 ## Reglas
 - No fusionar logotipos.
@@ -33,7 +38,7 @@ Los códigos de Mamaya Tech se midieron sobre el PNG disponible; deben confirmar
 - Construcción vectorial del logotipo de El Camino.
 - Versiones horizontal, vertical y símbolo.
 - Manual de construcción y aplicación.
-- Confirmación de códigos corporativos.
+- Confirmación de códigos corporativos para impresión.
 
 ## Iconografía
 Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). No hay ilustraciones maestras aprobadas ni artes de producción en este repositorio.

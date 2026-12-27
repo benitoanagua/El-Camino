@@ -6,7 +6,6 @@
 **Documento maestro — Versión 3.3 (propuesta para aprobación)**
 
 > Este es el camino.
-
 # Fundamentos y cultura
 
 ## 1. Resumen
@@ -85,12 +84,13 @@ Decimos **líder** (no jefe), **maestro** (no instructor) y **colega** (no compa
 |---|---|---|---|---|
 | Iniciado | 0 a 3 meses | Inducción, Aranda, rutas de atención, escalamiento, acompañar a su maestro | Registrar y clasificar correctamente 5 casos, confirmados por su maestro | Llavero trenzado, portacredencial arena, maestro asignado |
 | Aprendiz | 3 a 12 meses | Atender incidentes habituales, validar, documentar, escalar, priorizar | **Los 6 logros de Aprendiz** | 6 adhesivos, portacredencial azul |
-| Guardián | 12 a 22 meses | Casos complejos, causas raíz, coordinación, emergencias, prevención, apoyar aprendices | **Los 4 logros de Guardián** y evaluación del Consejo | 4 pines, portacredencial verde |
-| Maestro | Desde 22 a 24 meses | Acompañar, enseñar, validar, mantener la Biblioteca, mejorar el programa | Última etapa; el título es permanente | Anillo de sello, título Maestro de la Operación, portacredencial carbón, Consejo de Maestros |
+| Guardián | 12 a 22 meses | Casos complejos, causas raíz, coordinación, emergencias, prevención, apoyar aprendices | **Los 4 logros de Guardián**, validados según el procedimiento de evaluación | 4 pines, portacredencial verde |
+| Maestro | Desde 22 a 24 meses | Acompañar, enseñar, validar, mantener la Biblioteca, mejorar el programa | **Los 10 logros de Aprendiz y Guardián validados** y aprobación del Consejo de Maestros. El título es permanente. | Anillo de sello, título Maestro de la Operación, portacredencial carbón, Consejo de Maestros |
 
 - El portacredencial de cada color se entrega al **entrar** en la etapa. Cada adhesivo o pin se entrega al ganarlo.
 - El título de Maestro no se retira. Para integrar el Consejo y validar hace falta estar en mentoría activa.
 - El requisito de Iniciado lo confirma el maestro asignado en 15 días y se registra en la Bitácora. No cuenta entre los 10 logros.
+- Los logros de Aprendiz y Guardián se validan conforme a `programa/04-evaluacion.md`. El Consejo evalúa el paso a Maestro; no es una instancia adicional para validar cada logro de Guardián.
 - Los plazos son orientativos. Quien necesite más tiempo conserva todo lo ganado.
 
 ## 9. Experiencia previa
@@ -200,46 +200,92 @@ El Camino no crea niveles de soporte ni sustituye cargos o procedimientos existe
 
 ## 19. Alcance y reglas generales
 
-Equipo de Soporte Funcional. No crea niveles de soporte ni sustituye cargos.
+Equipo de Soporte Funcional. El programa desarrolla competencias y reconoce evidencias; no crea niveles de soporte ni sustituye cargos, responsabilidades operativas o procedimientos vigentes.
 
 - Sin rankings, cupos ni premios por cantidad de tickets o rapidez.
 - Lo ganado no vence ni se retira.
-- Los criterios cambian como máximo una vez al año y no quitan avances.
-- Prohibido guardar contraseñas, códigos de aprobación o datos personales de clientes; las capturas se difuminan.
+- Los criterios se revisan como máximo una vez al año. Todo cambio requiere aprobación de Dirección, se comunica antes de entrar en vigor y no reduce avances ya reconocidos.
+- Prohibido guardar contraseñas, códigos de aprobación o datos personales de clientes. Las capturas se difuminan antes de incorporarlas a evidencias.
+- Las propuestas de gobierno de este documento no se consideran aprobadas hasta que Dirección las registre en [Aprobaciones](implementacion/aprobaciones.md).
 
-## 20. Roles
+## 20. Roles y límites de decisión
 
-| Actor | Responsabilidad |
+| Actor | Responsabilidad y autoridad |
 |---|---|
-| Dirección | Aprobación, presupuesto, recursos y continuidad |
-| Líder de Soporte Funcional | Operación del programa, asignación de maestros, tiempos de acompañamiento, informes |
-| Consejo de Maestros | Validar el paso a Maestro, resolver reclamos, cuidar credo y criterios, revisión anual |
-| Maestros | Mentoría, validación y transferencia |
-| Integrantes | Desarrollo y evidencias |
-
-La dirección designa el primer Consejo por experiencia, conocimiento y capacidad de mentoría.
+| Dirección | Aprueba el programa, presupuesto, recursos, alcance, composición del Consejo y cambios de reglas. Designa suplencias cuando corresponde. Decide continuidad y lanzamiento. |
+| Líder de Soporte Funcional | Coordina la operación, asigna maestros, reserva tiempos, mantiene el registro operativo y presenta informes. No puede aprobar su propia evidencia ni sustituir una validación independiente. |
+| Consejo de Maestros | Evalúa el paso a Maestro, resuelve reclamos en segunda instancia, recomienda mejoras y realiza la revisión anual. No modifica por sí solo reglas, presupuesto ni condiciones de empleo. |
+| Maestros | Acompañan, recomiendan logros, validan cuando no hay conflicto de interés y transfieren conocimiento. |
+| Integrantes | Participan, presentan evidencias y pueden solicitar aclaraciones o revisión. |
 
 ## 21. Consejo de Maestros
 
-- El primer Consejo (fundador) lo designa la dirección. Actúa sin título ni anillo: cada integrante los obtiene al cumplir los 10 logros, validados sin su participación.
-- Propuesta: 3 integrantes, quórum de 2 y decisión por mayoría; si hay empate o conflicto de interés, la dirección designa un suplente.
-- Valida el paso a Maestro (30 días) y resuelve reclamos; no participa quien rechazó.
-- Cuida el credo, la Biblioteca y los criterios, y hace la revisión anual.
+### Designación e instalación
 
-### Por definir
-Incorporación y renovación de integrantes.
+La Dirección designa al Consejo fundador por experiencia, conocimiento funcional, integridad y capacidad de mentoría. La designación debe quedar registrada con fecha, integrantes, alcance y aceptación.
 
-## 22. Seguimiento y sostenibilidad
+El Consejo fundador puede ejercer sus funciones sin título ni anillo de Maestro. Cada integrante obtiene el título y reconocimiento cuando cumpla los diez logros, evaluados sin su participación ni la de personas con conflicto de interés.
 
-Revisión semanal maestro y aprendiz, ceremonia mensual, revisión trimestral individual y revisión anual del programa. Se requiere tiempo de mentoría, responsables, presupuesto anual y Biblioteca mantenida. Los criterios cambian como máximo una vez al año y no quitan avances. Los reconocimientos no vencen.
+### Composición y funcionamiento propuestos
 
-## 23. Decisiones pendientes
+La siguiente mecánica es una **propuesta pendiente de aprobación de Dirección**:
 
-Aprobación y presupuesto, alcance inicial, primeros maestros y Consejo, tiempo de mentoría, herramienta de Bitácora, proveedores y uso del lema fuera del equipo.
+- Tres integrantes titulares.
+- Quórum de dos integrantes sin conflicto de interés para el asunto tratado.
+- Decisiones por mayoría simple de quienes participan válidamente.
+- Si no hay quórum por recusaciones o ausencias, la Dirección designa un suplente para ese asunto.
+- El Consejo registra fecha, asunto, participantes, recusaciones, decisión y fundamento. No incluye datos confidenciales de clientes.
+
+El Consejo se reúne cuando haya una solicitud de paso a Maestro, un reclamo o una revisión programada. El líder convoca y facilita los antecedentes, pero no vota por el solo hecho de coordinar el programa.
+
+### Conflictos de interés y recusación
+
+Un integrante no participa en la evaluación de su propio avance, de una persona a quien mentoriza directamente ni de un asunto en el que tenga interés personal. Debe declarar el conflicto antes de revisar la evidencia.
+
+La recusación se registra. La persona recusada no recibe ni influye en la deliberación del asunto. Si las recusaciones impiden el quórum, Dirección designa un suplente independiente para ese caso.
+
+### Funciones y decisiones
+
+1. Resolver solicitudes de paso a Maestro dentro de 30 días.
+2. Resolver reclamos en segunda instancia dentro de 15 días desde su recepción, procurando que ninguna persona revise una decisión en la que participó.
+3. Revisar anualmente los criterios, indicadores, Biblioteca y funcionamiento del programa.
+4. Formular recomendaciones documentadas a Dirección. Los cambios de reglas solo rigen después de su aprobación por Dirección.
+5. Mantener criterios consistentes y tratar evidencias con confidencialidad.
+
+### Incorporación y renovación
+
+La duración del nombramiento, la renovación y el procedimiento para cubrir vacantes siguen **pendientes de decisión de Dirección**. No se presume un periodo de mandato. Toda designación, renovación o sustitución debe quedar en el registro de aprobaciones.
+
+## 22. Validación, reclamos y suplencias
+
+Los validadores, plazos y reglas de recusación para cada logro se definen en [Evaluación y registro](04-evaluacion.md).
+
+Cuando todavía no haya maestros suficientes, se aplica la suplencia prevista allí: el líder y una persona designada por Dirección. La persona designada debe ser independiente de la evidencia y no tener conflicto de interés.
+
+Quien recibe una observación conoce qué falta y cómo corregirlo. Puede solicitar revisión al Consejo dentro de 15 días. No participa en la revisión quien tomó parte en la decisión impugnada; si no hay integrantes suficientes, Dirección designa suplencia independiente.
+
+## 23. Seguimiento y sostenibilidad
+
+- Revisión semanal entre maestro y aprendiz.
+- Ceremonia mensual, según disponibilidad y aprobación del programa.
+- Revisión trimestral individual.
+- Revisión anual del programa por el Consejo y el líder, con recomendaciones a Dirección.
+- La Dirección confirma recursos, tiempo de mentoría, presupuesto y continuidad.
+
+## 24. Decisiones pendientes de Dirección
+
+- Aprobar el modelo y alcance inicial del programa.
+- Designar al líder y al Consejo fundador.
+- Aprobar o ajustar la composición, quórum y mayoría propuestos.
+- Definir duración, renovación y vacantes del Consejo.
+- Aprobar el presupuesto y el tiempo reservado para mentoría.
+- Seleccionar la herramienta oficial de Bitácora y autorizar sus accesos.
+- Aprobar proveedores y artes antes de fabricar reconocimientos.
+- Confirmar el uso del lema fuera del equipo.
 
 # Implementación
 
-## 24. Plan
+## 25. Plan
 
 | Fase | Duración | Responsable | Resultado |
 |---|---|---|---|
@@ -251,7 +297,7 @@ Aprobación y presupuesto, alcance inicial, primeros maestros y Consejo, tiempo 
 
 **El piloto se aprueba si:** se cumple el 80 % de las mentorías, las validaciones salen en plazo, al menos 2 logros llegan a validarse (con casos históricos si hace falta) y los participantes consideran claros los criterios. El piloto prueba la mecánica; los 2 años se revisan cada año.
 
-## 25. Indicadores
+## 26. Indicadores
 
 La línea base se mide durante las 2 semanas de alineación, sobre los 3 meses anteriores. Las metas son propuestas y no se usan para rankings.
 
@@ -266,7 +312,6 @@ La línea base se mide durante las 2 semanas de alineación, sobre los 3 meses a
 | Participantes que consideran claros los criterios | 80 % | Líder | Trimestral |
 
 **Recurrencia:** casos repetidos por la misma causa en los 3 meses posteriores a la intervención, comparados con los 3 meses anteriores.
-
 **Un buen analista resuelve problemas. Un Maestro desarrolla personas capaces de resolverlos.**
 
 # ESTE ES EL CAMINO.

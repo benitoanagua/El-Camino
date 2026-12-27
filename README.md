@@ -3,7 +3,7 @@ Programa de desarrollo, reconocimiento y transferencia de conocimiento de Mamaya
 
 > Este es el camino.
 
-**Estado:** versión 3.3, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
+**Estado:** versión 3.3, propuesta de programa. Todas las definiciones operativas, de gobierno y de implementación siguen sujetas a aprobación. La línea gráfica es la excepción: su base visual está casi definitiva y se utiliza como referencia de diseño, pendiente de validaciones de aplicación y producción.
 
 Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 
