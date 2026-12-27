@@ -1,4 +1,10 @@
 # Cambios
+## 3.3 (propuesta)
+- Nueva línea gráfica: riel lateral, títulos condensados y bloques de color, con los mismos colores.
+- PDF con XeLaTeX en lugar de ReportLab; guías y certificado en PDF.
+- Fichas en Word; presentación y Bitácora con el mismo estilo.
+- Barlow Condensed reemplaza a Manrope.
+
 ## 3.2 (propuesta)
 - Maestro con título permanente; Memoria, Legado, requisito de Iniciado y Consejo fundador aclarados.
 - Piloto de 4 meses, línea base e indicadores definidos.

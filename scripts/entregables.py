@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera salida/bitacora.xlsx y salida/presentacion-direccion.pptx.
+"""Genera la Bitácora (xlsx), la presentación para dirección (pptx) y las fichas (docx).
 
 Uso: pip install -r requirements.txt && python3 scripts/entregables.py"""
 import re
@@ -11,11 +11,17 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
+from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt as Punto, RGBColor as Color
 
-from maestro import RAIZ, VERSION, colores
+from maestro import RAIZ, VERSION
+from office import PALETA, TEXTO, TITULO
 
 SALIDA = RAIZ / "salida"
-PALETA = {k: v.lstrip("#") for k, v in colores().items()}
+FICHAS = ["plantillas/ficha-evidencia", "plantillas/ficha-evaluacion", "plantillas/ficha-mentoria",
+          "plantillas/documento-biblioteca", "implementacion/informe-piloto", "implementacion/revision-anual"]
 FILAS = 500
 ETAPAS = ["Iniciado", "Aprendiz", "Guardián", "Maestro"]
 ESTADOS = ["borrador", "enviada", "observada", "validada"]
@@ -37,11 +43,14 @@ def logros():
 def cabecera(hoja, valores, ancho=18):
     hoja.append(valores)
     for i, celda in enumerate(hoja[1], 1):
-        celda.font = Font(name="Arial", bold=True, color=PALETA["Marfil"])
-        celda.fill = PatternFill("solid", fgColor=PALETA["Gris Mamaya"])
+        celda.font = Font(name=TITULO, size=12, bold=True, color=PALETA["Marfil"])
+        celda.fill = PatternFill("solid", fgColor=PALETA["Carbón"])
         celda.alignment = Alignment(wrap_text=True, vertical="center")
         hoja.column_dimensions[get_column_letter(i)].width = ancho
     hoja.freeze_panes = "B2"
+    hoja.row_dimensions[1].height = 34
+    hoja.sheet_view.showGridLines = True
+    hoja.sheet_properties.tabColor = PALETA["Arena"]
 
 
 def bitacora():
@@ -77,6 +86,15 @@ def bitacora():
                   "Ejemplo: integrante «Persona de ejemplo», etapa «Aprendiz», logro «Lectura», estado «enviada».",
                   "No registrar contraseñas, códigos de aprobación ni datos personales de clientes."):
         ayuda.append([linea])
+    ayuda.insert_rows(1)
+    ayuda["A1"] = "EL CAMINO · BITÁCORA"
+    for fila in ayuda.iter_rows():
+        fila[0].font = Font(name=TEXTO, size=11, color=PALETA["Carbón"])
+        fila[0].alignment = Alignment(wrap_text=True, vertical="center")
+    ayuda["A1"].font = Font(name=TITULO, size=28, bold=True, color=PALETA["Marfil"])
+    ayuda["A1"].fill = PatternFill("solid", fgColor=PALETA["Carbón"])
+    ayuda.row_dimensions[1].height = 48
+    ayuda.sheet_view.showGridLines = False
     ayuda.column_dimensions["A"].width = 100
     libro.save(SALIDA / "bitacora.xlsx")
 
@@ -90,42 +108,114 @@ def presentacion():
     def color(nombre):
         return RGBColor.from_string(PALETA[nombre])
 
-    def escribir(marco, texto, tam, tinta="Carbón", negrita=False):
+    def escribir(marco, texto, tam, tinta, fuente=TEXTO):
+        marco.word_wrap = True
         marco.text = texto
         for p in marco.paragraphs:
-            p.font.name, p.font.size, p.font.bold = "Arial", Pt(tam), negrita
+            p.alignment, p.space_after = 1, Pt(18)  # 1: izquierda
+            p.font.name, p.font.size, p.font.bold = fuente, Pt(tam), fuente == TITULO
             p.font.color.rgb = color(tinta)
-            p.space_after = Pt(14)
-
-    def lamina(diseno, fondo):
-        nueva = deck.slides.add_slide(deck.slide_layouts[diseno])
-        nueva.background.fill.solid()
-        nueva.background.fill.fore_color.rgb = color(fondo)
-        return nueva
 
     def ubicar(forma, x, y, ancho, alto):
-        forma.left, forma.top, forma.width, forma.height = map(Inches, (x, y, ancho, alto))
+        forma.left, forma.top, forma.width, forma.height = (Inches(v) for v in (x, y, ancho, alto))
 
-    portada = lamina(0, "Carbón")
+    def barra(hoja, x, y, ancho, alto, nombre):
+        forma = hoja.shapes.add_shape(1, *(Inches(v) for v in (x, y, ancho, alto)))
+        forma.fill.solid()
+        forma.fill.fore_color.rgb = color(nombre)
+        forma.line.fill.background()
+
+    def lamina(diseno, fondo, tinta, acento, folio):
+        hoja = deck.slides.add_slide(deck.slide_layouts[diseno])
+        hoja.background.fill.solid()
+        hoja.background.fill.fore_color.rgb = color(fondo)
+        barra(hoja, 1, 0, 2.6, .14, acento)
+        barra(hoja, .5, .3, .01, 6.9, tinta)
+        riel = hoja.shapes.add_textbox(0, 0, 1, 1)
+        ubicar(riel, -3.15, 3.55, 6.8, .4)
+        riel.rotation = 270
+        escribir(riel.text_frame, f"El Camino · Versión {VERSION} · {folio:02d}", 9, tinta)
+        return hoja
+
+    portada = lamina(0, "Carbón", "Marfil", "Arena", 1)
     cabeza, sub = portada.shapes.title, portada.placeholders[1]
-    ubicar(cabeza, 1, 2, 11.3, 1.6)
-    ubicar(sub, 1, 3.9, 11.3, 1.4)
-    escribir(cabeza.text_frame, titulo, 60, "Marfil", True)
-    escribir(sub.text_frame, f"{bajada.strip()}\nMamaya Tech · versión {VERSION}", 22, "Marfil")
+    ubicar(cabeza, 1, 1.6, 11.3, 2.2)
+    ubicar(sub, 1, 4.6, 11.3, 1.6)
+    escribir(cabeza.text_frame, titulo.upper(), 110, "Marfil", TITULO)
+    escribir(sub.text_frame, f"{bajada.strip()}\nMamaya Tech", 24, "Arena")
 
-    for bloque in bloques[1:]:
+    for n, bloque in enumerate(bloques[1:], 2):
         nombre, _, cuerpo = bloque.partition("\n")
-        hoja = lamina(1, "Marfil")
+        cierre = n == len(bloques)
+        fondo, tinta, acento = ("Azul", "Marfil", "Arena") if cierre else ("Marfil", "Carbón", "Verde")
+        hoja = lamina(1, fondo, tinta, acento, n)
         cabeza, texto = hoja.shapes.title, hoja.placeholders[1]
-        ubicar(cabeza, .8, .5, 11.7, 1.2)
-        ubicar(texto, .8, 2.1, 11.7, 4.6)
-        escribir(cabeza.text_frame, nombre, 36, "Carbón", True)
-        escribir(texto.text_frame, "\n".join(l[2:] for l in cuerpo.split("\n") if l.startswith("- ")), 24)
+        ubicar(cabeza, 1, .6, 4.2, 3)
+        ubicar(texto, 5.8, .9, 6.7, 5.8)
+        escribir(cabeza.text_frame, nombre.upper(), 54, tinta, TITULO)
+        escribir(texto.text_frame, "\n".join(l[2:] for l in cuerpo.split("\n") if l.startswith("- ")), 24, tinta)
     deck.save(SALIDA / "presentacion-direccion.pptx")
+
+
+def sombrear(celda, nombre):
+    fondo = OxmlElement("w:shd")
+    fondo.set(qn("w:val"), "clear")
+    fondo.set(qn("w:fill"), PALETA[nombre])
+    celda._tc.get_or_add_tcPr().append(fondo)
+
+
+def formato(run, tam=10, tinta="Carbón", fuente=TEXTO, negrita=False):
+    run.font.name, run.font.size, run.font.bold = fuente, Punto(tam), negrita
+    run.font.color.rgb = Color.from_string(PALETA[tinta])
+
+
+def ficha(ruta):
+    """Convierte una plantilla Markdown en un formulario de Word."""
+    doc = Document()
+    hoja = doc.sections[0]
+    hoja.page_width, hoja.page_height = Mm(210), Mm(297)
+    hoja.left_margin, hoja.right_margin, hoja.top_margin, hoja.bottom_margin = Mm(22), Mm(18), Mm(18), Mm(18)
+    formato(hoja.header.paragraphs[0].add_run(f"EL CAMINO  ·  VERSIÓN {VERSION}"), 8, "Gris Mamaya")
+    normal = doc.styles["Normal"].font
+    normal.name, normal.size = TEXTO, Punto(10)
+    filas = []
+    for linea in leer(f"{ruta}.md").split("\n") + [""]:
+        if linea.startswith("|"):
+            celdas = [c.strip() for c in linea.strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in celdas):
+                filas.append(celdas)
+            continue
+        if filas:
+            tabla = doc.add_table(rows=len(filas), cols=len(filas[0]), style="Table Grid")
+            for i, fila in enumerate(filas):
+                tabla.rows[i].height = Mm(7 if i == 0 else 10)
+                for j, valor in enumerate(fila):
+                    celda = tabla.cell(i, j)
+                    formato(celda.paragraphs[0].add_run(valor), 10, "Marfil" if i == 0 else "Carbón", negrita=i == 0)
+                    if i == 0 or j == 0:
+                        sombrear(celda, "Carbón" if i == 0 else "Marfil")
+            doc.add_paragraph()
+            filas = []
+        texto = linea.strip().replace("**", "")
+        texto = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texto)
+        if not texto:
+            continue
+        nivel = len(texto) - len(texto.lstrip("#"))
+        if nivel:
+            parrafo = doc.add_heading(level=nivel)
+            nombre = texto.lstrip("# ")
+            formato(parrafo.add_run(nombre.upper() if nivel == 1 else nombre),
+                    30 if nivel == 1 else 15, "Carbón" if nivel == 1 else "Azul", TITULO, True)
+        else:
+            estilo = "List Bullet" if texto.startswith("- ") else None
+            formato(doc.add_paragraph(style=estilo).add_run(texto.removeprefix("- ").replace("[ ]", "☐")))
+    doc.save(SALIDA / f"{ruta.split('/')[1]}.docx")
 
 
 if __name__ == "__main__":
     SALIDA.mkdir(exist_ok=True)
     bitacora()
     presentacion()
-    print("Generados salida/bitacora.xlsx y salida/presentacion-direccion.pptx")
+    for ruta in FICHAS:
+        ficha(ruta)
+    print(f"Generados en salida/: bitacora.xlsx, presentacion-direccion.pptx y {len(FICHAS)} fichas .docx")

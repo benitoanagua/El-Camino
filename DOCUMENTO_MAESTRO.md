@@ -3,7 +3,7 @@
 ## Programa de desarrollo, reconocimiento y transferencia de conocimiento
 
 **Una iniciativa de Mamaya Tech**
-**Documento maestro — Versión 3.2 (propuesta para aprobación)**
+**Documento maestro — Versión 3.3 (propuesta para aprobación)**
 
 > Este es el camino.
 

@@ -1,7 +1,7 @@
 # Catálogo maestro de entregables
 ## EL CAMINO — Mamaya Tech
 
-**Versión 3.2 (propuesta)**
+**Versión 3.3 (propuesta)**
 
 Este catálogo organiza los entregables como un proyecto de identidad, desarrollo organizacional y experiencia interna.
 
@@ -21,7 +21,7 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 | ID-03 | Relación institucional | Aplicación de firma Mamaya Tech. |
 | ID-04 | Construcción gráfica | Geometría, proporciones y áreas de protección. |
 | ID-05 | Sistema cromático | Colores corporativos, etapas y fondos. |
-| ID-06 | Sistema tipográfico | Manrope, Inter y jerarquías. |
+| ID-06 | Sistema tipográfico | Barlow Condensed, Inter y jerarquías. |
 | ID-07 | Recursos gráficos | Texturas, fondos, separadores y elementos decorativos. |
 | ID-08 | Manual de identidad | Reglas y usos incorrectos. |
 

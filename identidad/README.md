@@ -1,11 +1,11 @@
 # Identidad visual
 
 ## Dirección aprobada
-- Personalidad: institucional premium.
+- Personalidad: editorial institucional de alto contraste.
 - Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
 - Logotipo Mamaya Tech: conservar el original sin modificaciones; firma institucional secundaria.
 - Símbolo del programa: camino y horizonte. No es obligatorio repetirlo en la iconografía.
-- Tipografías: Manrope para títulos e identidad; Inter para textos e interfaces.
+- Tipografías: Barlow Condensed para títulos e identidad; Inter para textos e interfaces.
 
 ## Paleta de referencia
 La fuente de los valores es [tokens.json](tokens.json); la verificación avisa si un documento difiere.
@@ -47,4 +47,4 @@ Representa el camino (crecimiento), el horizonte (aprendizaje continuo) y el arc
 
 ## Archivos
 - [Arte pendiente](iconos/pendientes.md).
-- Fuentes Manrope e Inter en `fuentes/`, con licencia OFL.
+- Fuentes Barlow Condensed e Inter en `fuentes/`, con licencia OFL.

@@ -31,13 +31,13 @@ El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco**
 ## Tipografía
 | Nivel | Fuente | Pantalla | Impreso |
 |---|---|---|---|
-| Portada | Manrope Bold | 48 px | 36 pt |
-| Título | Manrope Bold | 28 px | 22 pt |
-| Subtítulo | Manrope Bold | 20 px | 14 pt |
+| Portada | Barlow Condensed ExtraBold, mayúsculas | 48 px | 36 pt |
+| Título | Barlow Condensed ExtraBold, mayúsculas | 28 px | 22 pt |
+| Subtítulo | Barlow Condensed ExtraBold, mayúsculas | 20 px | 14 pt |
 | Texto | Inter Regular | 16 px | 10 pt |
 | Etiqueta | Inter Bold | 12 px | 8 pt |
 
-En documentos de oficina sin estas fuentes se usa Arial.
+En Word, PowerPoint y Excel se usan Arial Narrow para los títulos y Arial para el texto.
 
 <!-- pagina: tipografia -->
 

@@ -1,257 +1,71 @@
 #!/usr/bin/env python3
-"""Genera los PDF: documento maestro y sistema de marca (ver marca.py).
+"""Genera los PDF con XeLaTeX: documento maestro, guías, certificado y sistema de marca.
 
-Uso: pip install -r requirements.txt && python3 scripts/pdf.py"""
+Uso: python3 scripts/pdf.py  (necesita XeLaTeX, ver README)"""
 import re
-from xml.sax.saxutils import escape
 
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Flowable, LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
-
-from maestro import RAIZ, VERSION, colores, generar
-
-SALIDA = RAIZ / "salida"
-ID = RAIZ / "identidad"
-LOGO = ID / "logo" / "mamaya-tech.png"
-for nombre in ("Manrope-Bold", "Inter-Regular", "Inter-Bold"):
-    pdfmetrics.registerFont(TTFont(nombre, str(ID / "fuentes" / f"{nombre}.ttf")))
-pdfmetrics.registerFontFamily("Inter-Regular", normal="Inter-Regular", bold="Inter-Bold",
-                              italic="Inter-Regular", boldItalic="Inter-Bold")
+from latex import a_latex, compilar, en_linea
+from maestro import RAIZ, generar
+from marca import generar_marca
 
 
-def leer(ruta):
-    return (RAIZ / ruta).read_text(encoding="utf-8")
+def documento_a4(nombre, titulo, acento, cuerpo):
+    partes = titulo.split()
+    compilar(nombre, rf"""\documentclass[10pt]{{article}}
+\usepackage[a4paper,left=24mm,right=18mm,top=20mm,bottom=18mm]{{geometry}}
+\usepackage{{elcamino}}
+\pagestyle{{empty}}
+\AddToHook{{shipout/foreground}}{{\ifnum\value{{page}}>1 \riel{{carbon}}{{El Camino · {en_linea(titulo)}}}{{\thepage}}\fi}}
+\color{{carbon}}
+\begin{{document}}
+\begin{{tikzpicture}}[remember picture,overlay]
+  \fill[carbon] (current page.south west) rectangle (current page.north east);
+  \fill[{acento}] ([xshift=24mm]current page.north west) rectangle ++(60mm,-5mm);
+\end{{tikzpicture}}
+\riel{{marfil}}{{El Camino · Mamaya Tech}}{{}}
+\par\vspace*{{55mm}}
+{{\condensada\fontsize{{64pt}}{{62pt}}\selectfont\color{{marfil}}\MakeUppercase{{{en_linea(partes[0])}}}\\
+\color{{arena}}\MakeUppercase{{{en_linea(" ".join(partes[1:]))}}}\par}}
+\vfill
+{{\color{{marfil}} Propuesta para aprobación\par Nadie empieza solo.}}
+\clearpage
+{cuerpo}
+\end{{document}}""")
 
 
-def tablas(texto):
-    """Devuelve cada tabla Markdown como lista de filas."""
-    grupos, actual = [], []
-    for linea in texto.split("\n") + [""]:
-        if linea.startswith("|"):
-            celdas = [c.strip() for c in linea.strip("|").split("|")]
-            if not all(re.fullmatch(r":?-+:?", c) for c in celdas):
-                actual.append(celdas)
-        elif actual:
-            grupos.append(actual)
-            actual = []
-    return grupos
-
-
-PALETA = colores()
-NARANJA, CARBON, MARFIL = (colors.HexColor(PALETA[k]) for k in ("Naranja Mamaya", "Carbón", "Marfil"))
-
-
-def estilo(nombre, **kw):
-    base = dict(fontName="Inter-Regular", fontSize=9.5, leading=13.5, textColor=CARBON, spaceAfter=4)
-    return ParagraphStyle(nombre, **{**base, **kw})
-
-
-E = {
-    "h1": estilo("h1", fontName="Manrope-Bold", fontSize=22, leading=28, textColor=CARBON, spaceBefore=19, spaceAfter=13, keepWithNext=True, borderColor=colors.HexColor(PALETA["Arena"]), borderWidth=0, borderPadding=(0, 0, 0, 0)),
-    "h2": estilo("h2", fontName="Manrope-Bold", fontSize=15, leading=21, textColor=colors.HexColor(PALETA["Azul"]), spaceBefore=16, spaceAfter=8, keepWithNext=True),
-    "h3": estilo("h3", fontName="Manrope-Bold", fontSize=12, leading=17, textColor=colors.HexColor(PALETA["Gris Mamaya"]), spaceBefore=10, spaceAfter=5, keepWithNext=True),
-    "p": estilo("p", fontSize=10, leading=15, spaceAfter=6),
-    "li": estilo("li", fontSize=9.8, leading=14.5, leftIndent=14, bulletIndent=2, spaceAfter=4),
-    "celda": estilo("celda", fontSize=8.6, leading=12.2, spaceAfter=0, splitLongWords=0),
-    "pie": estilo("pie", fontSize=7.2, leading=9, alignment=1),
-    "portada": estilo("portada", fontName="Manrope-Bold", fontSize=35, leading=42, textColor=CARBON, alignment=0, spaceAfter=12),
-    "bajada": estilo("bajada", fontSize=12.5, leading=19, textColor=colors.HexColor(PALETA["Gris Mamaya"]), spaceAfter=12),
-}
-
-
-
-class PortadaEditorial(Flowable):
-    """Portada vectorial sobria: firma, jerarquía tipográfica y paisaje conceptual."""
-    def __init__(self):
-        super().__init__()
-        self.width = A4[0] - 42 * mm
-        self.height = 145 * mm
-
-    def wrap(self, availWidth, availHeight):
-        return self.width, self.height
-
-    def draw(self):
-        c = self.canv
-        w, h = self.width, self.height
-        panel = 58 * mm
-        c.saveState()
-        c.setFillColor(CARBON)
-        c.rect(0, 0, panel, h, stroke=0, fill=1)
-        c.setFillColor(MARFIL)
-        c.rect(panel, 0, w - panel, h, stroke=0, fill=1)
-        c.setFillColor(colors.HexColor(PALETA["Naranja Mamaya"]))
-        c.rect(12 * mm, h - 18 * mm, 11 * mm, 1.1 * mm, stroke=0, fill=1)
-        c.setFillColor(MARFIL)
-        c.setFont("Inter-Bold", 7.2)
-        c.drawString(12 * mm, h - 27 * mm, "MAMAYA TECH")
-        c.setFont("Inter-Regular", 6.2)
-        c.drawString(12 * mm, h - 32 * mm, "PROGRAMA INTERNO")
-        c.setFont("Manrope-Bold", 21)
-        c.drawString(12 * mm, h - 58 * mm, "EL")
-        c.drawString(12 * mm, h - 70 * mm, "CAMINO")
-        c.setStrokeColor(colors.HexColor("#64706D"))
-        c.setLineWidth(.55)
-        c.line(12 * mm, 29 * mm, panel - 12 * mm, 29 * mm)
-        c.setFillColor(MARFIL)
-        c.setFont("Inter-Regular", 7)
-        c.drawString(12 * mm, 21 * mm, "NADIE EMPIEZA SOLO.")
-        x = panel + 13 * mm
-        c.setFillColor(colors.HexColor(PALETA["Verde"]))
-        c.setFont("Inter-Bold", 7.2)
-        c.drawString(x, h - 21 * mm, "DOCUMENTO INSTITUCIONAL  /  01")
-        c.setFillColor(CARBON)
-        c.setFont("Manrope-Bold", 31)
-        c.drawString(x, h - 48 * mm, "Documento")
-        c.drawString(x, h - 62 * mm, "maestro")
-        c.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
-        c.setFont("Inter-Regular", 9)
-        c.drawString(x, h - 77 * mm, "Programa de desarrollo, reconocimiento")
-        c.drawString(x, h - 83 * mm, "y transferencia de conocimiento")
-        c.setFont("Inter-Bold", 7.1)
-        c.drawString(x, h - 91 * mm, f"VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
-        c.setFillColor(colors.HexColor(PALETA["Arena"]))
-        c.circle(w - 28 * mm, 27 * mm, 15 * mm, stroke=0, fill=1)
-        p = c.beginPath()
-        p.moveTo(panel, 0)
-        p.lineTo(panel, 28 * mm)
-        p.lineTo(w - 63 * mm, 50 * mm)
-        p.lineTo(w - 36 * mm, 23 * mm)
-        p.lineTo(w - 14 * mm, 34 * mm)
-        p.lineTo(w - 14 * mm, 0)
-        p.close()
-        c.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
-        c.drawPath(p, stroke=0, fill=1)
-        p = c.beginPath()
-        p.moveTo(w - 48 * mm, 0)
-        p.curveTo(w - 18 * mm, 9 * mm, w - 60 * mm, 18 * mm, w - 40 * mm, 37 * mm)
-        p.curveTo(w - 68 * mm, 21 * mm, w - 55 * mm, 10 * mm, w - 72 * mm, 0)
-        p.close()
-        c.setFillColor(MARFIL)
-        c.drawPath(p, stroke=0, fill=1)
-        c.restoreState()
-
-def linea(t):
-    t = escape(t)
-    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
-    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-    return re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
-
-
-def tabla(filas):
-    """Tabla editorial con columnas proporcionadas y texto sin cortes arbitrarios."""
-    n = len(filas[0])
-    ancho = A4[0] - 42 * mm
-    largos = []
-    for i in range(n):
-        muestras = [len(re.sub(r"[*_]", "", f[i])) for f in filas]
-        largos.append(max(12, min(42, max(muestras, default=12))))
-    minimo = [ancho * .11 for _ in range(n)]
-    pesos = [max(1, v) for v in largos]
-    disponible = ancho - sum(minimo)
-    col_widths = [m + disponible * p / sum(pesos) for m, p in zip(minimo, pesos)]
-    celdas = []
-    for ri, fila in enumerate(filas):
-        estilo_celda = estilo(
-            f"tabla_{ri}", fontName="Inter-Bold" if ri == 0 else "Inter-Regular",
-            fontSize=8.6, leading=12.2, textColor=MARFIL if ri == 0 else CARBON,
-            spaceAfter=0, splitLongWords=0
-        )
-        celdas.append([Paragraph(linea(c), estilo_celda) for c in fila])
-    t = LongTable(celdas, colWidths=col_widths, repeatRows=1, hAlign="LEFT")
-    reglas = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(PALETA["Gris Mamaya"])),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor(PALETA["Arena"])),
-        ("LINEBELOW", (0, 1), (-1, -1), .35, colors.HexColor("#D8CCB9")),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-        ("TOPPADDING", (0, 0), (-1, 0), 9),
-        ("BOTTOMPADDING", (0, 0), (-1, 0), 9),
-        ("TOPPADDING", (0, 1), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 1), (-1, -1), 7),
-    ]
-    for ri in range(1, len(filas)):
-        if ri % 2 == 0:
-            reglas.append(("BACKGROUND", (0, ri), (-1, ri), colors.HexColor("#EEE9DF")))
-    t.setStyle(TableStyle(reglas))
-    return [t, Spacer(1, 9)]
-
-
-def markdown(texto):
-    flujo, filas = [], []
-    for l in re.sub(r"<!--.*?-->", "", texto, flags=re.S).split("\n") + [""]:
-        if l.startswith("|"):
-            filas.append(l)
-            continue
-        if filas:
-            flujo += tabla(tablas("\n".join(filas))[0])
-            filas = []
-        l = l.strip()
-        if not l or l == "---":
-            continue
-        if m := re.match(r"(#{1,3}) (.+)", l):
-            flujo.append(Paragraph(linea(m[2]), E[f"h{len(m[1])}"]))
-        elif m := re.match(r"(?:-|(\d+\.)) (.+)", l):
-            flujo.append(Paragraph(linea(m[2]), E["li"], bulletText=m[1] or "•"))
-        else:
-            flujo.append(Paragraph(linea(l.removeprefix("> ")), E["p"]))
-    return flujo
-
-
-def pagina(lienzo, doc):
-    lienzo.saveState()
-    if doc.page > 1:
-        lienzo.setFillColor(colors.HexColor(PALETA["Arena"]))
-        lienzo.rect(21 * mm, A4[1] - 13 * mm, 16 * mm, 1.1 * mm, stroke=0, fill=1)
-        lienzo.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
-        lienzo.setFont("Inter-Bold", 7)
-        lienzo.drawString(42 * mm, A4[1] - 13.5 * mm, "EL CAMINO  /  DOCUMENTO MAESTRO")
-        lienzo.setStrokeColor(colors.HexColor("#D8CCB9"))
-        lienzo.setLineWidth(.4)
-        lienzo.line(21 * mm, A4[1] - 16 * mm, A4[0] - 21 * mm, A4[1] - 16 * mm)
-        lienzo.setFillColor(colors.HexColor(PALETA["Gris Mamaya"]))
-        lienzo.setFont("Inter-Regular", 7.2)
-        lienzo.drawString(21 * mm, 10 * mm, f"EL CAMINO  ·  VERSIÓN {VERSION}  ·  PROPUESTA PARA APROBACIÓN")
-        lienzo.drawRightString(A4[0] - 21 * mm, 10 * mm, f"{doc.page:02d}")
-    lienzo.restoreState()
-
-
-def guardar(nombre, flujo, titulo):
-    doc = SimpleDocTemplate(str(SALIDA / nombre), pagesize=A4, title=titulo, author="Mamaya Tech",
-                            leftMargin=21 * mm, rightMargin=21 * mm, topMargin=23 * mm, bottomMargin=21 * mm)
-    doc.build(flujo, onFirstPage=pagina, onLaterPages=pagina)
-
-
-def iconos():
-    piezas = []
-    for t in tablas(leer("identidad/iconografia.md")):
-        for f in t[1:]:
-            if f[0].startswith("ICO-"):
-                # Las etapas traen "Concepto: detalle" en la tercera columna.
-                piezas.append(f[:3])
-    if len(piezas) != 16:
-        raise SystemExit(f"Se esperaban 16 piezas en iconografia.md y hay {len(piezas)}")
-    return piezas
+def certificado():
+    compilar("certificado", r"""\documentclass{article}
+\usepackage[a4paper,landscape,left=30mm,right=20mm,top=25mm,bottom=20mm]{geometry}
+\usepackage{elcamino}
+\pagestyle{empty}
+\begin{document}
+\color{marfil}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[carbon] (current page.south west) rectangle (current page.north east);
+  \fill[arena] ([xshift=30mm]current page.north west) rectangle ++(80mm,-6mm);
+  \fill[naranja] ([xshift=30mm]current page.south west) rectangle ++(40mm,3mm);
+\end{tikzpicture}
+\riel{marfil}{El Camino · Certificado}{}
+\titular{marfil}{80pt}{El Camino}
+\vspace{12mm}
+Mamaya Tech reconoce a\par
+\titular{arena}{44pt}{[Nombre]}
+por alcanzar\par
+\titular{marfil}{32pt}{[Etapa o logro]}
+\vfill
+Evidencia validada el \textbf{[fecha]} por \textbf{[validadores]}.\hfill Nadie empieza solo.
+\end{document}""")
 
 
 def main():
-    SALIDA.mkdir(exist_ok=True)
-    from marca import generar_marca
-
-    generar_marca()
-    portada = [Spacer(1, 15 * mm), PortadaEditorial(), Spacer(1, 15 * mm),
-               Paragraph("Nadie empieza solo.", estilo("cierre_portada", fontName="Manrope-Bold", fontSize=20, leading=27, textColor=colors.HexColor(PALETA["Verde"]))),
-               Spacer(1, 2 * mm),
-               Paragraph("El conocimiento que se comparte protege la operación.", estilo("portada_frase", fontSize=9.5, leading=14, textColor=colors.HexColor(PALETA["Gris Mamaya"]))),
-               PageBreak()]
     contenido = re.sub(r"(?s)^.*?^> Este es el camino\.\s*", "", generar(), count=1, flags=re.M)
-    guardar("documento-maestro.pdf", portada + markdown(contenido), "El Camino: Documento maestro")
-    print("Generado salida/documento-maestro.pdf")
+    documento_a4("documento-maestro", "Documento maestro", "naranja", a_latex(contenido.replace("# ESTE ES EL CAMINO.", "## Este es el camino.")))
+    for nombre, titulo, acento in (("guia-de-uso", "Guía de uso", "azul"),
+                                   ("manual-maestro", "Manual del Maestro", "verde")):
+        texto = (RAIZ / "plantillas" / f"{nombre}.md").read_text(encoding="utf-8")
+        documento_a4(nombre, titulo, acento, r"\clearpage " + a_latex(texto.split("\n", 1)[1]))
+    certificado()
+    generar_marca()
 
 
 if __name__ == "__main__":

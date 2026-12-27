@@ -3,7 +3,7 @@ Programa de desarrollo, reconocimiento y transferencia de conocimiento de Mamaya
 
 > Este es el camino.
 
-**Estado:** versión 3.2, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
+**Estado:** versión 3.3, propuesta para aprobación. Cantidades, metas y plazos se calibran en el piloto.
 
 Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 
@@ -22,14 +22,16 @@ El estado de cada entregable está en [entregables.md](entregables.md).
 2. Ejecuta `python3 scripts/maestro.py`.
 3. Confirma ambos cambios. GitHub comprueba que coincidan y que no haya enlaces rotos.
 
-## Generar PDF
-`pip install -r requirements.txt && python3 scripts/pdf.py` crea en `salida/` el sistema de marca y el documento maestro. GitHub Actions también los publica como artefacto de cada ejecución.
+## Generar los entregables
+Los PDF usan XeLaTeX. En Arch: `sudo pacman -S texlive-xetex texlive-latexextra texlive-pictures texlive-langspanish`.
 
-El arte que falta está en [pendientes](identidad/iconos/pendientes.md). La línea gráfica transversal está en [Editorial Journey](identidad/linea-grafica.md), con tokens en `identidad/tokens.json` y recursos SVG en `identidad/recursos/`.
+```
+pip install -r requirements.txt
+python3 scripts/pdf.py          # documento maestro, guías, certificado y sistema de marca
+python3 scripts/entregables.py  # fichas .docx, Bitácora .xlsx y presentación .pptx
+```
 
-El sistema de marca se escribe en `marca/`, un archivo por parte. Se edita el texto y se vuelve a ejecutar el script; no necesita IA ni internet tras instalar las dependencias.
-
-`python3 scripts/entregables.py` crea la Bitácora en Excel y la presentación para dirección (`comunicacion/presentacion-direccion.md`).
+Todo queda en `salida/` y GitHub Actions lo publica como artefacto. El contenido se edita en Markdown; el diseño está en `latex/elcamino.sty`, `scripts/` e `identidad/tokens.json`.
 
 ## Cuidados
 - No guardar contraseñas, códigos de aprobación ni datos personales de clientes.

@@ -3,7 +3,7 @@ La entrega práctica para el día a día.
 
 ## Carpetas
 - **logotipos:** SVG, PNG y una tinta.
-- **fuentes:** Manrope, Inter y sus licencias.
+- **fuentes:** Barlow Condensed, Inter y sus licencias.
 - **iconografia:** borrador y final.
 - **fotos:** con registro de permisos.
 - **plantillas:** presentación, papelería, redes y ceremonia.
