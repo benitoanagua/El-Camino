@@ -74,6 +74,15 @@ def colores_distintos():
                 yield f"{ruta}: {nombre} debe ser {valor}"
 
 
+    texto = (RAIZ / "marca" / "06-sistema-digital.md").read_text(encoding="utf-8")
+    for token, nombre in (
+        ("fondo", "Marfil"), ("texto", "Carbón"), ("etapa.iniciado", "Arena"), ("etapa.aprendiz", "Azul"),
+        ("etapa.guardian", "Verde"), ("etapa.maestro", "Carbón"), ("acento", "Naranja Mamaya"),
+    ):
+        if f"| color.{token} | {paleta[nombre]} |" not in texto:
+            yield f"marca/06-sistema-digital.md: color.{token} debe ser {paleta[nombre]}"
+
+
 def bitacora_distinta():
     columnas = (RAIZ / "plantillas" / "bitacora.csv").read_text(encoding="utf-8").strip().split(",")
     if len(columnas) != len(set(columnas)) or "estado" not in columnas:

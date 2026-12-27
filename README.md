@@ -29,6 +29,8 @@ El arte que falta está en [pendientes](identidad/iconos/pendientes.md). La lín
 
 El sistema de marca se escribe en `marca/`, un archivo por parte. Se edita el texto y se vuelve a ejecutar el script; no necesita IA ni internet tras instalar las dependencias.
 
+`python3 scripts/entregables.py` crea la Bitácora en Excel y la presentación para dirección (`comunicacion/presentacion-direccion.md`).
+
 ## Cuidados
 - No guardar contraseñas, códigos de aprobación ni datos personales de clientes.
 - No fabricar piezas antes de aprobar sus artes.

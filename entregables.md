@@ -171,13 +171,14 @@ Responsable y fecha se asignan al aprobar el plan.
 | GOV-01, GOV-02 | En revisión | [gobierno](programa/06-gobierno.md) |
 | GOV-03 presupuesto | En diseño (sin precios) | [presupuesto](implementacion/presupuesto.md) |
 | GOV-04, GOV-05 | En revisión | [plan](implementacion/plan.md) |
-| GOV-06 a GOV-08 | Pendiente | |
+| GOV-06 a GOV-08 | En diseño (plantillas) | [informe](implementacion/informe-piloto.md), [sostenibilidad](implementacion/sostenibilidad.md), [revisión](implementacion/revision-anual.md) |
+| COM-01 presentación ejecutiva | En revisión | [fuente](comunicacion/presentacion-direccion.md) |
 | DOC-01, DOC-02, DOC-03, DOC-06 | En revisión | [plantillas](plantillas/) |
 | DOC-04, DOC-05 | En diseño (texto base) | [certificado](plantillas/certificado.md) |
-| DOC-07 biblioteca | Pendiente | |
+| DOC-07 biblioteca | En diseño (plantilla) | [documento](plantillas/documento-biblioteca.md) |
 | DOC-08 guía de uso | En revisión | [guía](plantillas/guia-de-uso.md) |
 | DOC-09 reglamento | En revisión | [gobierno](programa/06-gobierno.md) |
 | DOC-10 manual del Maestro | En revisión | [manual](plantillas/manual-maestro.md) |
 | ID | En diseño (provisional) | [identidad](identidad/README.md) |
 | ICO | En diseño (14 borradores; faltan ICO-15 y 16) | [arte pendiente](identidad/iconos/pendientes.md) |
-| PHY, DIG, COM | Pendiente (hay guion de ceremonia) | [ceremonia](comunicacion/ceremonia.md) |
+| PHY, DIG, COM-02 a COM-08 | Pendiente (hay guion de ceremonia) | [ceremonia](comunicacion/ceremonia.md) |

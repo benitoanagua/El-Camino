@@ -5,6 +5,9 @@
 - Bitácora con estados; ficha de evaluación, certificado, guía de uso y manual del Maestro.
 - Presupuesto estructurado y estado de entregables.
 - Contraste y portada del sistema de marca; colores desde `identidad/tokens.json`, verificados en CI.
+- Bitácora en Excel y presentación para dirección generadas por script.
+- Plantilla de Biblioteca; informe del piloto, sostenibilidad y revisión anual.
+- CI con Python fijo, sin ejecuciones duplicadas.
 
 ## 3.1 (propuesta)
 - Documento maestro corregido y movido a la raíz.

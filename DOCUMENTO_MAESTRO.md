@@ -192,7 +192,7 @@ Una fila por logro presentado, en la [plantilla](plantillas/bitacora.csv): integ
 
 ## 18. Biblioteca
 
-Guías, procedimientos, soluciones, errores conocidos, casos de referencia, lecciones y material de capacitación. Cada documento tiene responsable y fecha de revisión.
+Guías, procedimientos, soluciones, errores conocidos, casos de referencia, lecciones y material de capacitación. Cada documento tiene responsable y fecha de revisión, y usa la [plantilla de la Biblioteca](plantillas/documento-biblioteca.md). Se revisa al menos una vez al año.
 
 El Camino no crea niveles de soporte ni sustituye cargos o procedimientos existentes.
 
