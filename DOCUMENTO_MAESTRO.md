@@ -149,8 +149,8 @@ Las muestras mínimas son propuestas y se calibran en el piloto. Cumplir la cant
 
 ## 13. Pasos de evaluación
 
-1. La persona presenta la [ficha de evidencia](../plantillas/ficha-evidencia.md).
-2. Los validadores revisan la matriz de logros y completan la [ficha de evaluación](../plantillas/ficha-evaluacion.md).
+1. La persona presenta la [ficha de evidencia](plantillas/ficha-evidencia.md).
+2. Los validadores revisan la matriz de logros y completan la [ficha de evaluación](plantillas/ficha-evaluacion.md).
 3. Se registra el resultado en la Bitácora.
 4. El reconocimiento se entrega en la ceremonia.
 
@@ -169,7 +169,7 @@ Las muestras mínimas son propuestas y se calibran en el piloto. Cumplir la cant
 
 ## 15. Bitácora del Camino
 
-Una fila por logro presentado, en la [plantilla](../plantillas/bitacora.csv): integrante, etapa, ingreso, maestro, logro, caso Aranda o evidencia alternativa, meses cubiertos, actividad, resultado, competencia, valor, estado, fecha de envío, recomendación del maestro, validadores, fecha de validación, qué falta y observaciones.
+Una fila por logro presentado, en la [plantilla](plantillas/bitacora.csv): integrante, etapa, ingreso, maestro, logro, caso Aranda o evidencia alternativa, meses cubiertos, actividad, resultado, competencia, valor, estado, fecha de envío, recomendación del maestro, validadores, fecha de validación, qué falta y observaciones.
 
 **Estados:** borrador, enviada, observada, validada.
 
@@ -192,7 +192,7 @@ Una fila por logro presentado, en la [plantilla](../plantillas/bitacora.csv): in
 
 ## 18. Biblioteca
 
-Guías, procedimientos, soluciones, errores conocidos, casos de referencia, lecciones y material de capacitación. Cada documento tiene responsable y fecha de revisión, y usa la [plantilla de la Biblioteca](../plantillas/documento-biblioteca.md). Se revisa al menos una vez al año.
+Guías, procedimientos, soluciones, errores conocidos, casos de referencia, lecciones y material de capacitación. Cada documento tiene responsable y fecha de revisión, y usa la [plantilla de la Biblioteca](plantillas/documento-biblioteca.md). Se revisa al menos una vez al año.
 
 El Camino no crea niveles de soporte ni sustituye cargos o procedimientos existentes.
 
@@ -206,7 +206,7 @@ Equipo de Soporte Funcional. El programa desarrolla competencias y reconoce evid
 - Lo ganado no vence ni se retira.
 - Los criterios se revisan como máximo una vez al año. Todo cambio requiere aprobación de Dirección, se comunica antes de entrar en vigor y no reduce avances ya reconocidos.
 - Prohibido guardar contraseñas, códigos de aprobación o datos personales de clientes. Las capturas se difuminan antes de incorporarlas a evidencias.
-- Las propuestas de gobierno de este documento no se consideran aprobadas hasta que Dirección las registre en [Aprobaciones](../implementacion/aprobaciones.md).
+- Las propuestas de gobierno de este documento no se consideran aprobadas hasta que Dirección las registre en [Aprobaciones](implementacion/aprobaciones.md).
 
 ## 20. Roles y límites de decisión
 
@@ -258,7 +258,7 @@ La duración del nombramiento, la renovación y el procedimiento para cubrir vac
 
 ## 22. Validación, reclamos y suplencias
 
-Los validadores, plazos y reglas de recusación para cada logro se definen en [Evaluación y registro](04-evaluacion.md).
+Los validadores, plazos y reglas de recusación para cada logro se definen en [Evaluación y registro](programa/04-evaluacion.md).
 
 Cuando todavía no haya maestros suficientes, se aplica la suplencia prevista allí: el líder y una persona designada por Dirección. La persona designada debe ser independiente de la evidencia y no tener conflicto de interés.
 

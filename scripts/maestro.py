@@ -71,7 +71,7 @@ def generar():
 def enlaces_rotos():
     patron = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
     for md in RAIZ.rglob("*.md"):
-        if any(parte in {"\.git", ".venv", "__pycache__"} for parte in md.parts):
+        if any(parte in {".git", ".venv", "__pycache__"} for parte in md.parts):
             continue
         texto = md.read_text(encoding="utf-8")
         for destino in patron.findall(texto):
