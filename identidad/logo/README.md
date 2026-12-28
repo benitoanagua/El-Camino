@@ -32,7 +32,7 @@ Esta paleta corresponde al logotipo. Los colores de las cuatro etapas del progra
 - Todos los archivos son PNG con canal alfa real; los fondos transparentes no se imprimen.
 - La variante invertida contiene únicamente elementos blancos visibles (`#FFFFFF`); no incorpora un fondo carbón. Debe colocarse sobre una superficie oscura, que la aplicación proporciona.
 - La versión monocromática principal y el símbolo monocromático utilizan una sola tinta carbón.
-- No se distribuye una variante lineal del símbolo; se retiró del conjunto para evitar una versión de legibilidad inconsistente.
+- La familia del símbolo se limita a las versiones a color y monocromática.
 - No deformar, recolorear ni reconstruir el escudo.
 - La firma «MAMAYA TECH» de estas composiciones es tipográfica y provisional. No es el logotipo corporativo oficial. El PNG original se conserva intacto en `mamaya-tech.png` y deberá usarse en composiciones corporativas finales cuando corresponda.
 - Estos archivos son artes de revisión, no autorización de fabricación. Validar tamaños, contraste y reproducción antes de aprobarlos.
