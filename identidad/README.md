@@ -2,34 +2,33 @@
 
 ## Estado de definición
 
-La dirección visual seleccionada para el logotipo de El Camino es **Concepto C — Insignia**. La exploración elegida combina un escudo contemporáneo, una estrella de orientación, montañas y un camino en espacio negativo.
+La dirección visual seleccionada para el logotipo de El Camino es **Concepto C — Insignia**: un escudo contemporáneo que integra una estrella de orientación, montañas y un camino en espacio negativo.
 
-La selección define la dirección creativa, pero no significa que el arte final esté aprobado para producción. El escudo todavía debe revisarse en tamaños reducidos, fondos claros y oscuros, y reproducción monocromática.
+La dirección creativa está seleccionada, pero el arte final sigue pendiente de aprobación para producción. Se validará en tamaños reducidos, fondos claros y oscuros, y reproducción monocromática.
 
-## Formato maestro del logotipo
+## Formato maestro
 
-El formato de trabajo aprobado para el arte principal es **PNG con transparencia real (canal alfa / RGBA)**.
+El formato de trabajo del símbolo principal es **PNG con transparencia real (canal alfa / RGBA)**.
 
-- El PNG transparente será el recurso maestro de uso inmediato.
-- No se continuará desarrollando el logotipo mediante SVG dibujado manualmente. Las versiones SVG generadas en la exploración anterior no representan el diseño aprobado y no deben utilizarse como arte final.
-- No incrustar el nombre «EL CAMINO» ni la firma «MAMAYA TECH» dentro del símbolo maestro. El escudo debe poder utilizarse solo; los logotipos compuestos se prepararán como composiciones independientes.
-- Mantener bordes limpios, masas de color sólidas y suficiente separación entre estrella, montañas y camino.
-- No simular transparencia con un fondo cuadriculado. El archivo debe tener canal alfa real.
-- Para impresión de gran formato o producción que requiera escalado ilimitado, se evaluará una fuente vectorial profesional después de aprobar el PNG maestro. No se improvisará un SVG manual.
+- El archivo debe conservar transparencia real; no se aceptan fondos blancos ni cuadriculados simulando transparencia.
+- El símbolo maestro no llevará texto ni firmas corporativas incrustadas.
+- Las composiciones con el nombre «EL CAMINO» se prepararán por separado.
+- El logotipo original de Mamaya Tech se conserva sin modificaciones y se utiliza como firma institucional secundaria cuando corresponda.
+- Se priorizan masas de color sólidas, bordes limpios y separación suficiente entre estrella, montañas y camino.
+- Para impresión de gran formato se preparará un original de producción adecuado después de aprobar la imagen maestra.
 
-El recurso PNG generado durante la exploración está pendiente de incorporarse al repositorio en `identidad/logo/`. Hasta que se publique y revise ese archivo, el arte se considera **propuesta de trabajo**, no activo definitivo.
+El PNG de exploración todavía debe incorporarse a `identidad/logo/` y revisarse. Hasta entonces es una **propuesta de trabajo**, no un activo definitivo.
 
 ## Dirección de marca
 
 - Personalidad: editorial institucional de alto contraste.
 - Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
-- Logotipo Mamaya Tech: conservar el original sin modificaciones; la firma institucional debe ser secundaria y utilizar el recurso corporativo original cuando corresponda.
-- Símbolo del programa: camino, horizonte y orientación. La estrella funciona como referencia de propósito y dirección.
+- Símbolo: camino, horizonte y orientación.
 - Tipografías del sistema: Barlow Condensed para títulos e identidad; Inter para textos e interfaces.
 
 ## Paleta de referencia
 
-La fuente de los valores es [tokens.json](tokens.json); la verificación automática comprueba su consistencia.
+La fuente de los valores es [tokens.json](tokens.json).
 
 | Token | Valor de referencia | Uso |
 |---|---|---|
@@ -41,7 +40,7 @@ La fuente de los valores es [tokens.json](tokens.json); la verificación automá
 | Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
 | Gris Mamaya | #334646 | Firma corporativa |
 
-La paleta queda fijada como referencia de diseño para esta línea gráfica. Los códigos corporativos de Mamaya Tech se midieron sobre el PNG disponible y deben confirmarse con el vector oficial antes de producción impresa; los valores digitales no sustituyen una conversión CMYK/Pantone validada por imprenta.
+Los códigos corporativos de Mamaya Tech deben confirmarse con el original oficial antes de producción impresa. Los valores digitales no sustituyen una conversión CMYK/Pantone validada por imprenta.
 
 ## Reglas de uso
 
@@ -49,25 +48,24 @@ La paleta queda fijada como referencia de diseño para esta línea gráfica. Los
 - No recolorear, deformar ni aplicar efectos al logotipo original de Mamaya Tech.
 - El naranja Mamaya no es color de etapa.
 - Mantener contraste y legibilidad en fondos claros y oscuros.
-- La transparencia del PNG debe ser real; no añadir fondos blancos o cuadriculados al archivo maestro.
-- No utilizar las antiguas propuestas SVG como logotipo aprobado.
+- La transparencia de los archivos maestros debe ser real.
 - No fabricar piezas antes de aprobar sus artes.
 
 ## Pendientes del logotipo
 
-1. Incorporar el PNG maestro con transparencia real en `identidad/logo/`.
-2. Revisar su legibilidad en tamaños grandes y pequeños.
-3. Preparar variantes de color, monocromática e invertida a partir del mismo arte aprobado.
-4. Definir las composiciones con el nombre «EL CAMINO» y la firma corporativa secundaria.
-5. Documentar área de seguridad, tamaño mínimo y fondos permitidos después de las pruebas.
+1. Incorporar el PNG maestro transparente en `identidad/logo/`.
+2. Revisar legibilidad en tamaños grandes y pequeños.
+3. Preparar variantes de color, monocromática e invertida a partir del arte aprobado.
+4. Definir composiciones con el nombre «EL CAMINO» y la firma corporativa secundaria.
+5. Documentar área de seguridad, tamaño mínimo y fondos permitidos.
 
-## Flujo de trabajo del repositorio
+## Flujo de trabajo
 
-Los cambios de identidad visual se desarrollarán directamente en la rama `main`, según la instrucción de trabajo vigente. No crear una rama de identidad separada para esta etapa.
+Los cambios de identidad visual se desarrollarán directamente en la rama `main`. No crear una rama de identidad separada para esta etapa.
 
 ## Iconografía
 
-Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Hay una primera familia SVG conceptual en `iconos/`, todavía pendiente de revisión y aprobación como arte maestro o de producción.
+Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Las especificaciones conceptuales se conservan; las ilustraciones anteriores se retiraron y deberán rehacerse en el flujo de imagen aprobado.
 
 ## Archivos
 
