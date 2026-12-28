@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title>ICO-14 Legado color</title><desc>Icono vectorial de Legado para El Camino.</desc>
-<path d="M64 10 L111 28 V62 Q108 101 64 119 Q20 101 17 62 V28 Z" fill="none" stroke="#287653" stroke-width="5" stroke-linejoin="round"/>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M64 101 V59 M64 77 L43 60 M64 72 L85 52' fill='none' stroke='#292C2D' stroke-width='7' stroke-linecap='round'/><path d='M43 60 C25 59 25 42 42 39 C55 40 58 52 43 60 Z M85 52 C101 48 100 30 83 29 C70 31 69 44 85 52 Z' fill='#287653' stroke='#292C2D'/><path d='M64 59 C54 43 61 28 72 24 C81 39 77 52 64 59 Z' fill='#F5821F' stroke='#292C2D'/></g>
-</svg>
