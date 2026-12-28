@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title>ICO-15 Misión Conjunta color</title><desc>Icono vectorial de Misión Conjunta para El Camino.</desc>
-<path d="M64 10 L111 37 V91 L64 118 L17 91 V37 Z" fill="none" stroke="#334646" stroke-width="5" stroke-linejoin="round"/>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M35 65 C24 49 31 34 43 23 C55 38 55 51 48 65 Z M64 60 C51 41 61 23 64 16 C80 34 77 48 72 60 Z M81 65 C74 50 76 38 88 25 C101 41 103 54 93 65 Z' fill='#F5821F' stroke='#292C2D'/><path d='M40 65 V101 M64 60 V101 M88 65 V101 M32 101 H96' fill='none' stroke='#292C2D' stroke-width='6'/></g>
-</svg>
