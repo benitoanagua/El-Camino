@@ -1,25 +1,25 @@
 # Registro de arte pendiente
 
-Este directorio conserva las especificaciones y el estado de producción. Ya existe una **primera familia vectorial conceptual** en `identidad/iconos/color/` y `identidad/iconos/monocromo/`, además del logotipo y símbolo en `identidad/logo/`.
-
-**Estado de los SVG:** propuesta inicial para revisión visual. No se consideran artes aprobadas para fabricación ni versiones finales de marca.
+Este directorio conserva las especificaciones y el estado de producción. Las ilustraciones conceptuales anteriores se retiraron; se mantienen las metáforas y los criterios para rehacer la familia.
 
 ## Entrega y validación pendiente
+
 Por cada pieza:
 - Revisión conceptual y óptica de la metáfora.
 - Prueba real a 24 px y a 2,5 cm, en color y monocromo.
 - Ajuste de equilibrio, centro óptico y legibilidad.
 - Variante simplificada cuando la prueba a tamaño pequeño lo requiera.
 - Aplicaciones sobre fondos y colores de etapa.
-- PNG transparente de alta resolución y PDF de impresión cuando corresponda.
-- Para el logotipo, convertir el wordmark a contornos usando la fuente oficial antes de producción.
+- Imagen PNG transparente de alta resolución y PDF de impresión cuando corresponda.
 
-No guardar aquí capturas de trabajo, exportaciones temporales ni versiones sin identificar. Los originales editables deben conservarse y versionarse; las variantes finales deben estar claramente identificadas.
+No guardar aquí capturas de trabajo, exportaciones temporales ni versiones sin identificar. Los archivos fuente nativos deben conservarse y versionarse; las variantes finales deben estar claramente identificadas.
 
 ## Dirección artística
+
 Ilustración conceptual editorial, elegante y cercana; geometría limpia, rellenos planos, contornos consistentes y nivel de detalle contenido. Fondo transparente, máximo tres colores más contorno y un acento naranja. Sin degradados, sombras difusas ni texturas ruidosas.
 
 ## Piezas
+
 ### Emblemas de etapa
 - **ICO-01 Iniciado:** caminante minimalista que inicia el recorrido.
 - **ICO-02 Aprendiz:** brújula, orientación y búsqueda de dirección.
@@ -45,7 +45,7 @@ Ilustración conceptual editorial, elegante y cercana; geometría limpia, rellen
 - **ICO-16 Señal de Gratitud:** farol que pasa de una mano a otra.
 
 ## Otras imágenes pendientes
-- Logotipo vectorial oficial de Mamaya Tech (SVG).
+- Logotipo oficial de Mamaya Tech, usando el archivo corporativo original sin modificaciones.
 - Artes de producción y especificaciones de llavero, portacredenciales, pines, adhesivos y anillo.
 - Exportaciones finales y archivos de fabricación.
 
@@ -55,4 +55,3 @@ Ilustración conceptual editorial, elegante y cercana; geometría limpia, rellen
 3. Ningún concepto se repite innecesariamente.
 4. Se mantiene legibilidad en tamaños pequeños y en monocromo.
 5. Las variantes físicas y digitales conservan el carácter de la ilustración.
-6. Cada SVG está limpio, editable y sin dependencias raster.
