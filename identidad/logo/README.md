@@ -1,20 +1,17 @@
 # Logotipo e insignia — Concepto C
 
-Familia de activos del sistema de identidad, organizada por función. Los archivos son artes de revisión; la aprobación de producción sigue pendiente.
+Familia de activos del sistema de identidad. **El formato de trabajo y entrega para el logotipo es exclusivamente PNG. No crear ni mantener variantes SVG.** Los artes actuales son provisionales y no deben considerarse aprobados para producción.
 
 ## Composición principal
 
 - `principal/el-camino-principal-color.png`: composición principal a color.
-- `principal/el-camino-principal-color.svg`: contenedor SVG con el PNG original incrustado.
-- `variantes/el-camino-principal-monocromo.png`: composición completa a una tinta carbón.
-- `variantes/el-camino-principal-monocromo.svg`: contenedor SVG con el PNG monocromático incrustado.
-- `variantes/el-camino-invertido.png`: composición completa en blanco puro para fondos oscuros, con transparencia real.
-- `variantes/el-camino-invertido.svg`: contenedor SVG con el PNG invertido incrustado.
+- `variantes/el-camino-principal-monocromo.png`: composición completa monocromática.
+- `variantes/el-camino-invertido.png`: composición blanca para fondos oscuros, con transparencia.
 
 ## Símbolo independiente
 
 - `simbolo/el-camino-simbolo-color.png`: insignia independiente a color.
-- `simbolo/el-camino-simbolo-monocromo.png`: insignia independiente a una tinta carbón.
+- `simbolo/el-camino-simbolo-monocromo.png`: insignia independiente monocromática.
 
 ## Paleta de la insignia
 
@@ -30,10 +27,10 @@ Esta paleta corresponde al logotipo. Los colores de las cuatro etapas del progra
 
 ## Reglas y estado
 
-- Los PNG de la composición principal comparten dimensiones, proporciones y transparencia.
-- La variante monocromática conserva la arena como espacio negativo y utiliza carbón para las áreas de marca.
-- La variante invertida utiliza blanco puro para todos los elementos visibles y conserva el canal de transparencia; no contiene fondo oscuro.
-- Los archivos SVG de la composición principal incluyen el PNG correspondiente como imagen incrustada. Son compatibles con flujos que requieren contenedores SVG, pero **no son trazados vectoriales editables**.
-- No deformar, recolorear ni reconstruir el escudo.
+- Mantener los archivos de marca en PNG; no exportar, solicitar ni añadir SVG.
+- Las variantes deben conservar la misma composición, proporciones y calidad de borde.
+- La variante invertida debe tener elementos blancos y transparencia real; no debe incluir un fondo blanco ni oscuro.
+- No degradar los bordes mediante escalados repetidos ni capturas de pantalla.
+- No deformar, recolorear ni reconstruir el escudo sin una revisión visual del arte.
 - La firma «MAMAYA TECH» de estas composiciones es tipográfica y provisional. No es el logotipo corporativo oficial. El PNG original se conserva intacto en `mamaya-tech.png` y deberá usarse en composiciones corporativas finales cuando corresponda.
-- No fabricar piezas antes de aprobar los artes y validar reproducción, contraste y uso de la firma corporativa.
+- Los artes actuales quedan en revisión. No fabricar piezas ni tratarlos como versión final hasta aprobar la calidad del símbolo, el nombre y la variante invertida.
