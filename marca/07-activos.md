@@ -8,7 +8,7 @@ La línea gráfica de `identidad/linea-grafica.md` es la referencia consolidada 
 - **Logotipo e insignia:** `identidad/logo/`, agrupados en `principal/`, `variantes/` y `simbolo/`. El catálogo y estado están en `identidad/logo/README.md`.
 - **Logotipo Mamaya Tech:** `identidad/logo/mamaya-tech.png`; conservar el archivo original sin modificaciones.
 - **Variantes principales:** composición a color en `principal/`, monocromática e invertida blanca transparente en `variantes/`.
-- **Símbolo:** insignia a color, monocromática y lineal en `simbolo/`.
+- **Símbolo:** insignia a color y monocromática en `simbolo/`.
 - **Fuentes:** `identidad/fuentes/`, con Barlow Condensed, Inter y sus licencias.
 - **Iconografía:** `identidad/iconos/pendientes.md` contiene las especificaciones conceptuales. Las ilustraciones deben rehacerse y aprobarse en PNG antes de producción.
 - **Recursos gráficos:** `identidad/recursos/`; los recursos anteriores se retiraron y se recrearán cuando sean necesarios.

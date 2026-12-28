@@ -46,7 +46,7 @@ Esta paleta de marca es independiente de los colores de las etapas del programa,
 - No fusionar ni modificar el logotipo de Mamaya Tech.
 - No usar el naranja como color de etapa.
 - Mantener contraste y legibilidad en fondos claros y oscuros.
-- Usar el símbolo independiente para aplicaciones pequeñas; comprobar la versión lineal en cada soporte.
+- Usar el símbolo independiente para aplicaciones pequeñas; elegir la versión a color o monocromática según el contraste del fondo.
 - Aplicar la variante invertida blanca únicamente sobre fondos oscuros; no añadirle un fondo al archivo.
 - No fabricar piezas antes de aprobar sus artes.
 

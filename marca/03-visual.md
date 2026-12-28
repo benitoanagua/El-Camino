@@ -4,7 +4,7 @@ La estrategia y la voz, traducidas a lo gráfico.
 <!-- pagina: logotipo -->
 
 ## Reglas del logotipo
-La insignia seleccionada integra **camino** (crecimiento), **horizonte** (aprendizaje) y **orientación** (propósito). La familia PNG está disponible en `identidad/logo/`: composición principal a color, composición principal monocromática, composición invertida blanca y símbolo independiente a color, monocromático y lineal. Los archivos y sus estados están descritos en el [catálogo de logotipo](../identidad/logo/README.md).
+La insignia seleccionada integra **camino** (crecimiento), **horizonte** (aprendizaje) y **orientación** (propósito). La familia PNG está disponible en `identidad/logo/`: composición principal a color, composición principal monocromática, composición invertida blanca y símbolo independiente a color y monocromático. Los archivos y sus estados están descritos en el [catálogo de logotipo](../identidad/logo/README.md).
 
 La variante invertida es blanco puro sobre transparencia y debe colocarse sobre un fondo oscuro; el color del fondo pertenece a la aplicación, no al PNG. La identidad aún requiere pruebas de tamaño, contraste, reproducción y uso de la firma corporativa antes de su aprobación de producción.
 
@@ -13,7 +13,7 @@ La variante invertida es blanco puro sobre transparencia y debe colocarse sobre 
 | Área de protección | La altura de la «E» del nombre en los cuatro lados |
 | Tamaño mínimo del logotipo | 30 mm o 120 px de ancho |
 | Tamaño mínimo del símbolo | 7 mm o 24 px |
-| Versiones | Principal a color, principal monocromática, invertida blanca y símbolo independiente a color, monocromático y lineal |
+| Versiones | Principal a color, principal monocromática, invertida blanca y símbolo independiente a color y monocromático |
 
 <!-- pagina: incorrectos -->
 

@@ -2,7 +2,7 @@
 
 Familia de activos PNG del sistema de identidad, organizada por función.
 
-## Carpetas
+## Archivos
 
 ### `principal/`
 - `el-camino-principal-color.png`: composición principal a color.
@@ -13,8 +13,7 @@ Familia de activos PNG del sistema de identidad, organizada por función.
 
 ### `simbolo/`
 - `el-camino-simbolo-color.png`: insignia independiente a color.
-- `el-camino-simbolo-monocromo.png`: insignia independiente a una tinta.
-- `el-camino-simbolo-lineal.png`: contorno independiente para usos secundarios; comprobar legibilidad en el tamaño final.
+- `el-camino-simbolo-monocromo.png`: insignia independiente a una tinta carbón.
 
 ## Paleta de la insignia
 
@@ -32,9 +31,8 @@ Esta paleta corresponde al logotipo. Los colores de las cuatro etapas del progra
 
 - Todos los archivos son PNG con canal alfa real; los fondos transparentes no se imprimen.
 - La variante invertida contiene únicamente elementos blancos visibles (`#FFFFFF`); no incorpora un fondo carbón. Debe colocarse sobre una superficie oscura, que la aplicación proporciona.
-- La versión monocromática principal utiliza una sola tinta carbón.
+- La versión monocromática principal y el símbolo monocromático utilizan una sola tinta carbón.
+- No se distribuye una variante lineal del símbolo; se retiró del conjunto para evitar una versión de legibilidad inconsistente.
 - No deformar, recolorear ni reconstruir el escudo.
 - La firma «MAMAYA TECH» de estas composiciones es tipográfica y provisional. No es el logotipo corporativo oficial. El PNG original se conserva intacto en `mamaya-tech.png` y deberá usarse en composiciones corporativas finales cuando corresponda.
 - Estos archivos son artes de revisión, no autorización de fabricación. Validar tamaños, contraste y reproducción antes de aprobarlos.
-- La versión lineal requiere una prueba de escala antes de asignarle usos de tamaño mínimo.
-
