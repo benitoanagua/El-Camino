@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title>ICO-03 Fortaleza monocromo</title><desc>Icono vectorial de Fortaleza para El Camino.</desc>
-<path d="M64 10 L111 28 V62 Q108 101 64 119 Q20 101 17 62 V28 Z" fill="none" stroke="#292C2D" stroke-width="5" stroke-linejoin="round"/>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M36 88 V49 L47 39 L58 49 L69 39 L80 49 L92 39 V88 Z' fill='#292C2D' stroke='#292C2D'/><path d='M55 88 V70 Q64 58 73 70 V88 M44 57 H49 M79 57 H84' fill='none' stroke='#292C2D'/></g>
-</svg>
