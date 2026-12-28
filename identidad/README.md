@@ -2,61 +2,57 @@
 
 ## Estado de definición
 
-La dirección visual seleccionada para el logotipo de El Camino es **Concepto C — Insignia**: un escudo contemporáneo que integra una estrella de orientación, montañas y un camino en espacio negativo.
+La dirección visual seleccionada para el logotipo de El Camino es **Concepto C — Insignia**: un escudo institucional contemporáneo que integra una estrella de orientación, montañas y un camino en espacio negativo.
 
-La dirección creativa está seleccionada, pero el arte final sigue pendiente de aprobación para producción. Se validará en tamaños reducidos, fondos claros y oscuros, y reproducción monocromática.
+La primera familia de archivos PNG ya está incorporada en `identidad/logo/` y agrupada en tres carpetas: `principal/`, `variantes/` y `simbolo/`. Los recursos son propuestas de trabajo; todavía deben superar las pruebas de legibilidad y producción antes de considerarse artes finales.
 
 ## Formato maestro
 
-El formato de trabajo del símbolo principal es **PNG con transparencia real (canal alfa / RGBA)**.
+El formato de trabajo aprobado para el logotipo es **PNG con transparencia real (canal alfa / RGBA)**.
 
-- El archivo debe conservar transparencia real; no se aceptan fondos blancos ni cuadriculados simulando transparencia.
-- El símbolo maestro no llevará texto ni firmas corporativas incrustadas.
-- Las composiciones con el nombre «EL CAMINO» se prepararán por separado.
-- El logotipo original de Mamaya Tech se conserva sin modificaciones y se utiliza como firma institucional secundaria cuando corresponda.
-- Se priorizan masas de color sólidas, bordes limpios y separación suficiente entre estrella, montañas y camino.
-- Para impresión de gran formato se preparará un original de producción adecuado después de aprobar la imagen maestra.
+- No simular transparencia con fondos blancos o cuadriculados.
+- Conservar el símbolo independiente para poder aplicarlo sin el nombre.
+- Mantener masas de color sólidas y suficiente separación entre estrella, montañas y camino.
+- La variante invertida utiliza un fondo carbón sólido.
+- Para impresión de gran formato se preparará una salida de producción adecuada después de aprobar el arte maestro.
 
-El PNG de exploración todavía debe incorporarse a `identidad/logo/` y revisarse. Hasta entonces es una **propuesta de trabajo**, no un activo definitivo.
+Consulta el [catálogo de logotipo e insignia](logo/README.md) para ver los archivos disponibles y su estado.
 
 ## Dirección de marca
 
-- Personalidad: editorial institucional de alto contraste.
+- Personalidad: editorial institucional, sobria y contemporánea.
 - Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
+- Logotipo original de Mamaya Tech: conservarlo sin modificaciones. La firma tipográfica que aparece en el primer lockup es provisional y no reemplaza el original corporativo.
 - Símbolo: camino, horizonte y orientación.
 - Tipografías del sistema: Barlow Condensed para títulos e identidad; Inter para textos e interfaces.
 
-## Paleta de referencia
+## Paleta de marca de la insignia
 
-La fuente de los valores es [tokens.json](tokens.json).
+La paleta del logotipo, tomada de la referencia visual seleccionada, es:
 
-| Token | Valor de referencia | Uso |
+| Color | Valor | Uso |
 |---|---|---|
-| Arena | #C8A477 | Iniciado |
-| Azul | #176477 | Aprendiz |
-| Verde | #287653 | Guardián |
-| Carbón | #292C2D | Maestro |
-| Marfil | #F5F1E8 | Fondos |
-| Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
-| Gris Mamaya | #334646 | Firma corporativa |
+| Carbón | #1F2A2D | Contorno, tipografía y fondos invertidos |
+| Teal | #0F766E | Montañas y planos principales |
+| Arena | #E9E2D5 | Cielo y planos cálidos |
+| Naranja | #F5821F | Estrella y acento focal |
 
-Los códigos corporativos de Mamaya Tech deben confirmarse con el original oficial antes de producción impresa. Los valores digitales no sustituyen una conversión CMYK/Pantone validada por imprenta.
+Esta paleta de marca es independiente de los colores de las etapas del programa, que se mantienen en [tokens.json](tokens.json). Los valores corporativos de Mamaya Tech deben confirmarse con el original oficial antes de impresión.
 
 ## Reglas de uso
 
-- No fusionar los logotipos de El Camino y Mamaya Tech.
-- No recolorear, deformar ni aplicar efectos al logotipo original de Mamaya Tech.
-- El naranja Mamaya no es color de etapa.
+- No fusionar ni modificar el logotipo de Mamaya Tech.
+- No usar el naranja como color de etapa.
 - Mantener contraste y legibilidad en fondos claros y oscuros.
-- La transparencia de los archivos maestros debe ser real.
+- Usar el símbolo independiente para aplicaciones pequeñas; comprobar la versión lineal en cada soporte.
 - No fabricar piezas antes de aprobar sus artes.
 
 ## Pendientes del logotipo
 
-1. Incorporar el PNG maestro transparente en `identidad/logo/`.
-2. Revisar legibilidad en tamaños grandes y pequeños.
-3. Preparar variantes de color, monocromática e invertida a partir del arte aprobado.
-4. Definir composiciones con el nombre «EL CAMINO» y la firma corporativa secundaria.
+1. Validar el lockup principal y las variantes en tamaños grandes y pequeños.
+2. Completar el lockup monocromático y una versión simplificada para tamaños reducidos.
+3. Sustituir la firma tipográfica provisional por el recurso original de Mamaya Tech en las composiciones corporativas que lo requieran.
+4. Preparar archivos de producción y probarlos con imprenta.
 5. Documentar área de seguridad, tamaño mínimo y fondos permitidos.
 
 ## Flujo de trabajo
@@ -65,9 +61,10 @@ Los cambios de identidad visual se desarrollarán directamente en la rama `main`
 
 ## Iconografía
 
-Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Las especificaciones conceptuales se conservan; las ilustraciones anteriores se retiraron y deberán rehacerse en el flujo de imagen aprobado.
+Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Las especificaciones conceptuales se conservan; las ilustraciones anteriores se retiraron y deberán rehacerse en PNG dentro de la dirección aprobada.
 
 ## Archivos
 
+- [Catálogo de logotipo e insignia](logo/README.md).
 - [Registro de arte pendiente](iconos/pendientes.md).
 - Fuentes Barlow Condensed e Inter en `fuentes/`, con sus licencias OFL.

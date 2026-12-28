@@ -4,29 +4,30 @@ La estrategia y la voz, traducidas a lo gráfico.
 <!-- pagina: logotipo -->
 
 ## Reglas del logotipo
-La insignia seleccionada integra **camino** (crecimiento), **horizonte** (aprendizaje) y **orientación** (propósito). El arte maestro PNG con transparencia real está pendiente de incorporación y aprobación. La geometría, proporciones y tamaños de esta sección son criterios de diseño propuestos y deben probarse sobre el archivo maestro antes de aprobarse.
+La insignia seleccionada integra **camino** (crecimiento), **horizonte** (aprendizaje) y **orientación** (propósito). La primera familia PNG está disponible en `identidad/logo/`: lockup principal a color, variante invertida y símbolo independiente a color, monocromático y lineal. Los archivos y sus estados están descritos en el [catálogo de logotipo](../identidad/logo/README.md).
+
+La identidad aún requiere pruebas de tamaño, contraste, reproducción y uso de la firma corporativa antes de su aprobación de producción.
 
 | Criterio de diseño propuesto | Valor |
 |---|---|
 | Área de protección | La altura de la «E» del nombre en los cuatro lados |
 | Tamaño mínimo del logotipo | 30 mm o 120 px de ancho |
 | Tamaño mínimo del símbolo | 7 mm o 24 px |
-| Versiones | Horizontal, símbolo solo, una tinta y negativo |
+| Versiones | Principal a color, invertida, símbolo a color, monocromático y lineal |
 
 <!-- pagina: incorrectos -->
 
 ## Color
-La paleta y sus relaciones cromáticas forman parte de la línea gráfica consolidada. Los valores HEX son referencias digitales; la preparación de imprenta requiere conversión y prueba de color.
+La paleta del logotipo se toma de la referencia visual seleccionada. Los valores HEX son referencias digitales; la preparación de imprenta requiere conversión y prueba de color.
 
 | Color | HEX | Significado y uso |
 |---|---|---|
-| Arena | #C8A477 | El inicio del recorrido (Iniciado) |
-| Azul | #176477 | Aprendizaje (Aprendiz) |
-| Verde | #287653 | Protección (Guardián) |
-| Carbón | #292C2D | Experiencia (Maestro) y texto |
-| Marfil | #F5F1E8 | Fondo principal |
-| Naranja Mamaya | #F5821F | Acento institucional, nunca una etapa |
-| Gris Mamaya | #334646 | Firma corporativa |
+| Carbón | #1F2A2D | Estructura, contorno y fondos invertidos |
+| Teal | #0F766E | Montañas y planos principales |
+| Arena | #E9E2D5 | Cielo y planos cálidos |
+| Naranja | #F5821F | Estrella y acento focal |
+
+Los colores de las cuatro etapas continúan en `identidad/tokens.json` y no se sustituyen por la paleta del logotipo.
 
 <!-- pagina: color -->
 

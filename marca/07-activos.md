@@ -2,17 +2,18 @@
 La entrega práctica para el día a día.
 
 ## Estado de la línea gráfica
-La línea gráfica de `identidad/linea-grafica.md` es la referencia consolidada y casi definitiva. Las aplicaciones deben respetarla. Las pruebas pendientes sirven para validar legibilidad, contraste, adaptación de formato y reproducción; no son una invitación a rediseñar el lenguaje visual.
+La línea gráfica de `identidad/linea-grafica.md` es la referencia consolidada y casi definitiva. Las aplicaciones deben respetarla. Las pruebas pendientes sirven para validar legibilidad, contraste, adaptación de formato y reproducción.
 
 ## Ubicación de activos
-- **Logotipos:** `identidad/logo/`; el símbolo propio de El Camino está en desarrollo y el recurso corporativo de Mamaya Tech se conserva sin modificaciones.
+- **Logotipo e insignia:** `identidad/logo/`, agrupados en `principal/`, `variantes/` y `simbolo/`. El catálogo y estado están en `identidad/logo/README.md`.
+- **Logotipo Mamaya Tech:** `identidad/logo/mamaya-tech.png`; conservar el archivo original sin modificaciones.
 - **Fuentes:** `identidad/fuentes/`, con Barlow Condensed, Inter y sus licencias.
-- **Iconografía:** `identidad/iconos/pendientes.md` contiene las especificaciones conceptuales. Las ilustraciones deben rehacerse y aprobarse antes de producción.
+- **Iconografía:** `identidad/iconos/pendientes.md` contiene las especificaciones conceptuales. Las ilustraciones deben rehacerse y aprobarse en PNG antes de producción.
 - **Recursos gráficos:** `identidad/recursos/`; los recursos anteriores se retiraron y se recrearán cuando sean necesarios.
 - **Fotografía:** conservar los permisos de uso junto a los archivos; no incorporar imágenes de personas sin consentimiento.
 - **Plantillas:** `plantillas/` y `comunicacion/`.
 
-Nombres de archivo en minúsculas, sin tildes y con versión. Los archivos maestros de imagen deben tener transparencia real cuando corresponda. Las carpetas de borradores y finales se crean cuando haya archivos aprobados para alojar.
+Los archivos maestros de imagen deben tener transparencia real cuando corresponda. Las variantes deben identificarse por uso y estado. No fabricar piezas antes de aprobar sus artes.
 
 ## Plantillas
 | Plantilla | Formato | Prioridad |
@@ -25,8 +26,8 @@ Nombres de archivo en minúsculas, sin tildes y con versión. Los archivos maest
 
 ## Pendientes de desarrollo y aprobación
 - Aprobación del programa, propósito, posicionamiento y promesa (propuestas organizacionales).
-- Logotipo final de El Camino y uso del recurso oficial de Mamaya Tech.
+- Validación final del logotipo de El Camino y uso del recurso oficial de Mamaya Tech en lockups corporativos.
+- Lockup monocromático completo y pruebas de tamaño mínimo.
 - Valores CMYK y Pantone, confirmados con la imprenta, antes de producción física.
 - Arte final de las 16 piezas.
-- Medidas del logotipo y tiempos de animación, probados en piezas reales.
 - Responsable de la marca y presupuesto.
