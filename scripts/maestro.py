@@ -122,10 +122,10 @@ def main():
     texto = generar()
     if "--check" in sys.argv:
         if not SALIDA.exists() or SALIDA.read_text(encoding="utf-8") != texto:
-            SALIDA.write_text(texto, encoding="utf-8", newline="\\n")
+            SALIDA.write_text(texto, encoding="utf-8", newline="\n")
             print("DOCUMENTO_MAESTRO.md regenerado desde sus fuentes.")
     else:
-        SALIDA.write_text(texto, encoding="utf-8", newline="\\n")
+        SALIDA.write_text(texto, encoding="utf-8", newline="\n")
     errores += [f"Enlace roto: {e}" for e in enlaces_rotos()]
     errores += [*colores_distintos(), *bitacora_distinta()]
     print("\n".join(errores) or "Todo en orden.")
