@@ -50,11 +50,11 @@ def generar_marca():
   header(c,title,3+i*2,*CAP[i]); c.setFillColor(col(CAP[i][1])); c.setFont("Helvetica",10)
   if len(lines)>1: c.drawString(22*mm,H-70*mm,lines[1][:120])
   c.showPage()
-  sections=re.split(r"(?m)(?=^## |^<!-- pagina:)", "\\n".join(lines[2:]))
+  sections=re.split(r"(?m)(?=^## |^<!-- pagina:)", "\n".join(lines[2:]))
   for section in sections:
    section=section.strip()
    if not section: continue
-   m=re.match(r"<!-- pagina: ([\\w-]+) -->",section)
+   m=re.match(r"<!-- pagina: ([\w-]+) -->",section)
    if m: graphic(c,m.group(1),i); c.showPage(); continue
    header(c,title,4+i*2,*CAP[i])
    frame=Frame(22*mm,20*mm,W-44*mm,H-52*mm,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)
