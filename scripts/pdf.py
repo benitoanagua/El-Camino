@@ -31,11 +31,11 @@ def certificado():
  c.save(); print("Generado salida/certificado.pdf")
 def main():
  OUT.mkdir(exist_ok=True)
- body=re.sub(r"(?s)^.*?^> Este es el camino\\.\\s*","",generar(),count=1,flags=re.M).replace("# ESTE ES EL CAMINO.","## Este es el camino.")
+ body=re.sub(r"(?s)^.*?^> Este es el camino\.\s*","",generar(),count=1,flags=re.M).replace("# ESTE ES EL CAMINO.","## Este es el camino.")
  doc_pdf("documento-maestro","Documento maestro",body)
  for n,t in (("guia-de-uso","Guía de uso"),("manual-maestro","Manual del Maestro")):
   raw=(RAIZ/"plantillas"/f"{n}.md").read_text(encoding="utf-8")
-  doc_pdf(n,t,raw.split("\\n",1)[-1])
+  doc_pdf(n,t,raw.split("\n",1)[-1])
  certificado()
  from marca import generar_marca
  generar_marca()
