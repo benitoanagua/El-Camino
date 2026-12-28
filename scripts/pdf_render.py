@@ -33,10 +33,10 @@ S.add(ParagraphStyle("CellEC",parent=S["BodyEC"],fontSize=7,leading=9))
 S.add(ParagraphStyle("HeadEC",parent=S["CellEC"],fontName=BOLD,textColor=col("marfil")))
 def md_inline(s):
  s=escape(s.strip())
- s=re.sub(r"\\*\\*(.+?)\\*\\*",r"<b>\\1</b>",s)
- s=re.sub(r"(?<!\\*)\\*([^*]+)\\*(?!\\*)",r"<i>\\1</i>",s)
- s=re.sub(r"`([^`]+)`",r"<font name='Courier'>\\1</font>",s)
- s=re.sub(r"\\[([^\\]]+)\\]\\(([^)]+)\\)",r"<link href='\\2' color='#176477'><u>\\1</u></link>",s)
+ s=re.sub(r"\*\*(.+?)\*\*",r"<b>\1</b>",s)
+ s=re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)",r"<i>\1</i>",s)
+ s=re.sub(r"`([^`]+)`",r"<font name='Courier'>\1</font>",s)
+ s=re.sub(r"\[([^\]]+)\]\(([^)]+)\)",r"<link href='\2' color='#176477'><u>\1</u></link>",s)
  return s
 def story(md):
  out=[]; table=[]; bullets=[]
@@ -67,7 +67,7 @@ def story(md):
   if line.startswith("#"):
    n=min(len(line)-len(line.lstrip("#")),3); out.append(Paragraph(md_inline(line.lstrip("# ")),S[f"H{n}EC"]))
   elif re.match(r"^[-*] ",line): bullets.append(line[2:])
-  elif re.match(r"^\\d+[.)] ",line): bullets.append(re.sub(r"^\\d+[.)] ","",line))
+  elif re.match(r"^\d+[.)] ",line): bullets.append(re.sub(r"^\d+[.)] ","",line))
   elif line.startswith(">"): out.append(Paragraph(md_inline(line.lstrip("> ")),S["BodyEC"]))
   else: out.append(Paragraph(md_inline(line),S["BodyEC"]))
  flush(); return out
