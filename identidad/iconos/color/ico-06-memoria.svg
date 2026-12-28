@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title>ICO-06 Memoria color</title><desc>Icono vectorial de Memoria para El Camino.</desc>
-<circle cx="64" cy="64" r="51" fill="none" stroke="#176477" stroke-width="5"/>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M28 42 L49 31 L72 41 L99 31 V87 L74 99 L50 88 L28 99 Z' fill='#176477' stroke='#292C2D'/><path d='M49 31 V88 M73 41 V99 M40 74 L58 62 L74 68 L88 51' fill='none' stroke='#292C2D'/><circle cx='88' cy='51' r='5' fill='#F5821F' stroke='#292C2D'/></g>
-</svg>
