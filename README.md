@@ -11,7 +11,7 @@ Para leer todo junto: [documento maestro](DOCUMENTO_MAESTRO.md) (generado).
 |---|---|
 | [programa](programa/) | Fuente única de las reglas |
 | [plantillas](plantillas/) | Fichas y Bitácora |
-| [identidad](identidad/README.md) | Marca, iconografía, línea gráfica y recursos vectoriales |
+| [identidad](identidad/README.md) | Marca, iconografía, línea gráfica y recursos gráficos |
 | [comunicacion](comunicacion/ceremonia.md) | Ceremonia y [frases](comunicacion/frases.md) |
 | [implementacion](implementacion/plan.md) | Plan, indicadores, [presupuesto](implementacion/presupuesto.md) y [aprobaciones](implementacion/aprobaciones.md) |
 
