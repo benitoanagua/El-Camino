@@ -37,17 +37,20 @@ El caminante será el único emblema con figura humana como elemento principal.
 | ICO-14 | Legado | Brote que sale de un árbol. |
 
 ## Piezas de equipo
+
 | Código | Pieza | Concepto |
 |---|---|---|
 | ICO-15 | Misión Conjunta | Varias antorchas encendidas juntas. |
 | ICO-16 | Señal de Gratitud | Farol que pasa de una mano a otra. |
 
 ## Reglas de legibilidad
+
 - Tres niveles de detalle: certificado, adhesivo y pin (un solo objeto).
 - Fondo liso, máximo tres colores más contorno y naranja en un solo detalle.
 - Prueba en blanco y negro a 2,5 cm: tres colegas deben identificar cada pieza.
 
 ## Variantes requeridas por símbolo
+
 - Principal a color.
 - Monocromática.
 - Simplificada para tamaños pequeños.
@@ -55,11 +58,14 @@ El caminante será el único emblema con figura humana como elemento principal.
 - Aplicación sobre color de etapa.
 - Preparada para impresión física.
 
-## Formatos
-- Maestro: SVG editable.
-- Exportación: PNG de alta resolución y PDF cuando corresponda.
+## Formato de entrega
+
+- Maestro de trabajo: imagen PNG de alta resolución con transparencia real.
+- Entregas de impresión: PDF preparado según las especificaciones de producción.
+- Conservar archivos fuente de ilustración en el formato nativo de la herramienta creativa utilizada.
 
 ## Criterios de aceptación
+
 1. Cada símbolo comunica su concepto sin depender del texto.
 2. Las 16 ilustraciones forman una familia visual coherente.
 3. Ningún concepto se repite innecesariamente.
@@ -67,13 +73,15 @@ El caminante será el único emblema con figura humana como elemento principal.
 5. Se mantiene legibilidad a tamaños pequeños.
 6. Las versiones físicas y digitales conservan el carácter de la ilustración.
 
-## Estado de los primeros vectores
-La primera familia SVG de 16 iconos, en color y monocromo, está en `identidad/iconos/`. El logotipo horizontal y el símbolo independiente están en `identidad/logo/`. Son propuestas vectoriales para revisión, no artes maestras aprobadas ni archivos autorizados para fabricación. El detalle de archivos y validaciones pendientes está en [registro de arte](iconos/pendientes.md).
+## Estado de las ilustraciones
+
+Las primeras ilustraciones conceptuales fueron retiradas. Se conservan las metáforas y especificaciones en este documento; las 16 piezas deberán rediseñarse y aprobarse antes de incorporarse a `identidad/iconos/`. No hay artes iconográficas finales autorizadas para fabricación.
 
 ## Flujo de diseño
+
 1. Boceto conceptual individual.
 2. Revisión de metáfora y legibilidad.
 3. Aprobación de dirección de arte.
 4. Ilustración final en la línea gráfica aprobada.
-5. Vectorización y variantes.
+5. Preparación de variantes y archivos de producción.
 6. Prueba en aplicación física y digital.
