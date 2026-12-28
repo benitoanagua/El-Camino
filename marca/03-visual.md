@@ -4,7 +4,7 @@ La estrategia y la voz, traducidas a lo gráfico.
 <!-- pagina: logotipo -->
 
 ## Reglas del logotipo
-El símbolo une **camino** (crecimiento), **horizonte** (aprendizaje) y **arco** (acompañamiento). El vector definitivo está pendiente. La geometría, proporciones y tamaños de esta sección son criterios de diseño propuestos y deben probarse sobre el arte vectorial antes de aprobarse.
+La insignia seleccionada integra **camino** (crecimiento), **horizonte** (aprendizaje) y **orientación** (propósito). El arte maestro PNG con transparencia real está pendiente de incorporación y aprobación. La geometría, proporciones y tamaños de esta sección son criterios de diseño propuestos y deben probarse sobre el archivo maestro antes de aprobarse.
 
 | Criterio de diseño propuesto | Valor |
 |---|---|
@@ -49,7 +49,7 @@ En Word, PowerPoint y Excel los generadores usan **Arial Narrow** para títulos 
 | Panorama | La operación que se protege: plantas, despachos, puntos de venta |
 | Detalle | Manos, pantallas sin datos, apuntes |
 | Personas | Colegas trabajando juntos, sin poses forzadas |
-| Ilustración | Emblemas e insignias con contorno y textura comunes |
+| Ilustración | Emblemas e insignias con tratamiento visual común |
 
 Luz natural y color cálido. Toda foto de personas requiere su consentimiento, y ninguna muestra contraseñas, códigos ni datos de clientes.
 
