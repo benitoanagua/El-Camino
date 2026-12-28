@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title>ICO-04 Antorcha color</title><desc>Icono vectorial de Antorcha para El Camino.</desc>
-<path d="M15 105 V65 A49 49 0 0 1 113 65 V105" fill="none" stroke="#292C2D" stroke-width="5" stroke-linecap="round"/>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d='M64 18 C82 38 82 49 64 59 C47 49 47 37 64 18 Z' fill='#F5821F' stroke='#292C2D'/><path d='M54 58 L74 58 L70 101 H58 Z' fill='#292C2D' stroke='#292C2D'/><path d='M49 101 H79' stroke='#292C2D'/></g>
-</svg>
