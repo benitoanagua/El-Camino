@@ -1,39 +1,36 @@
-# Especificaciones de iconografía
+# Catálogo de iconografía
 
-**Estado:** conceptos documentados; ilustraciones anteriores retiradas. No hay artes aprobadas para fabricación.
+**Estado:** dirección Cyberpunk × Anime RPG elegida a nivel conceptual. Los PNG individuales finales todavía no están incorporados.
 
-Este directorio conserva la documentación de las 16 piezas. Las metáforas y criterios están en [sistema iconográfico](../iconografia.md) y en el [registro de arte pendiente](pendientes.md).
+La colección consta de 16 emblemas, símbolos e insignias. Cada pieza llevará una palabra única integrada en una placa o banda. Los nombres oficiales del programa se mantienen; las palabras visibles son rótulos gráficos.
 
-## Piezas
-
-| Código | Pieza | Metáfora |
+| Código | Nombre oficial / concepto | Palabra visible |
 |---|---|---|
-| ICO-01 | Caminante | iniciado |
-| ICO-02 | Brújula | aprendiz |
-| ICO-03 | Fortaleza | guardian |
-| ICO-04 | Antorcha | maestro |
-| ICO-05 | Lectura | aprendiz |
-| ICO-06 | Memoria | aprendiz |
-| ICO-07 | Huella Clara | aprendiz |
-| ICO-08 | Doble Check | aprendiz |
-| ICO-09 | Pido Refuerzos | aprendiz |
-| ICO-10 | Foco | aprendiz |
-| ICO-11 | Detective de Raíz | guardian |
-| ICO-12 | Puente | guardian |
-| ICO-13 | Nunca Más | guardian |
-| ICO-14 | Legado | guardian |
-| ICO-15 | Misión Conjunta | equipo |
-| ICO-16 | Señal de Gratitud | equipo |
+| ICO-01 | Iniciado — Caminante | INICIADO |
+| ICO-02 | Aprendiz — Brújula | APRENDIZ |
+| ICO-03 | Guardián — Fortaleza | GUARDIÁN |
+| ICO-04 | Maestro — Antorcha | MAESTRO |
+| ICO-05 | Lectura | LECTURA |
+| ICO-06 | Memoria | MEMORIA |
+| ICO-07 | Huella Clara | HUELLA |
+| ICO-08 | Doble Check | VALIDADO |
+| ICO-09 | Pido Refuerzos | APOYO |
+| ICO-10 | Foco | FOCO |
+| ICO-11 | Detective de Raíz | RAÍCES |
+| ICO-12 | Puente | PUENTE |
+| ICO-13 | Nunca Más | PREVENCIÓN |
+| ICO-14 | Legado | LEGADO |
+| ICO-15 | Misión Conjunta | EQUIPO |
+| ICO-16 | Señal de Gratitud | GRATITUD |
 
-## Criterios de ilustración
-
-- Composición editorial, elegante y cercana.
-- Formas sólidas, contornos controlados y detalle contenido.
-- Fondo transparente real.
-- Naranja reservado a un detalle focal.
-- Versiones a color y monocromáticas.
-- Pruebas ópticas a 24 px, 2,5 cm y en aplicaciones físicas.
+## Estilo
+Anime RPG cyberpunk, juvenil, épico y tecnológico; siluetas claras, contorno oscuro, borde blanco/marfil tipo sticker troquelado, sombreado cel y efectos holográficos/circuitales controlados. La paleta oficial se mantiene; el cian neón es un acento secundario.
 
 ## Entrega
+- Un PNG individual por pieza.
+- Solo la versión principal a color, con transparencia real.
+- Una sola palabra visible por emblema.
+- Sin SVG y sin variantes secundarias en esta etapa.
+- Las versiones manuales posteriores las realizará el usuario.
 
-El recurso maestro de trabajo será PNG de alta resolución con canal alfa. Para impresión se preparará un PDF de producción con las especificaciones de la imprenta. Se conservará también el archivo fuente nativo de la herramienta creativa.
+Consulta [Sistema iconográfico](../iconografia.md) y [Registro de pendientes](pendientes.md).

@@ -30,6 +30,10 @@ Este catálogo organiza los entregables como un proyecto de identidad, desarroll
 ## 2. Sistema iconográfico (ICO-01 a ICO-16)
 Detalle y aceptación: [iconografía](identidad/iconografia.md).
 
+**Dirección de arte vigente:** colección de stickers **Cyberpunk × Anime RPG**: juvenil, épica y tecnológica, con siluetas contundentes, contorno de troquel blanco/marfil, sombreado tipo cel, detalles holográficos/circuitales y acentos cian neón controlados. Se conserva la paleta oficial de `identidad/tokens.json`; el cian es un acento secundario y no un nuevo color de etapa.
+
+Cada una de las 16 piezas debe llevar una única palabra en español, integrada en una placa o banda legible. La nomenclatura del programa permanece sin cambios; las palabras son rótulos visuales propuestos. La entrega prevista por pieza es **una sola versión principal a color en PNG**, con transparencia real. No se producirán variantes monocromáticas, invertidas ni simplificadas: el usuario las derivará manualmente si las necesita. Las 16 artes individuales aún no están incorporadas ni aprobadas.
+
 ## 3. Reconocimientos físicos
 | Código | Pieza | Definición |
 |---|---|---|
@@ -120,16 +124,16 @@ Ver [ceremonia](comunicacion/ceremonia.md).
 
 ## Formatos
 
-| Tipo | Principal | Complementario |
+| Tipo | Formato de entrega | Nota |
 |---|---|---|
-| Logotipos e ilustraciones | SVG | PNG, PDF |
-| Manual de identidad | PDF | Fuente editable |
-| Documentación | DOCX | PDF |
-| Bitácora | XLSX o solución digital | PDF |
-| Presentaciones | PPTX | PDF |
-| Prototipos | Figma | PNG |
-| Impresión | PDF listo para imprenta | SVG |
-| Recursos digitales | SVG / PNG | WebP |
+| Logotipos, símbolos e iconografía | PNG | Único formato de imagen de marca e ilustración. |
+| Manual de identidad | PDF | Fuente documental en Markdown. |
+| Documentación | DOCX / PDF | Según plantilla y uso. |
+| Bitácora | XLSX o solución digital | PDF complementario cuando se necesite. |
+| Presentaciones | PPTX / PDF | Según el contexto. |
+| Prototipos | Figma / PNG | Exportaciones de revisión en PNG. |
+| Impresión | PDF de producción | Se prepara después de aprobar el arte y las especificaciones. |
+| Recursos digitales de marca | PNG | No generar ni entregar variantes SVG. |
 
 ## Criterios de aceptación
 1. Completitud.
@@ -180,5 +184,5 @@ Responsable y fecha se asignan al aprobar el plan.
 | DOC-09 reglamento | En revisión | [gobierno](programa/06-gobierno.md) |
 | DOC-10 manual del Maestro | En revisión | [manual](plantillas/manual-maestro.md) |
 | ID | En diseño (provisional) | [identidad](identidad/README.md) |
-| ICO | Especificaciones de 16 piezas documentadas; artes maestras y variantes aún no incorporadas ni aprobadas | [registro de arte](identidad/iconos/pendientes.md) |
+| ICO | 16 conceptos y palabras de rótulo documentados; dirección Cyberpunk × Anime RPG definida; 16 PNG principales pendientes de crear, revisar e incorporar | [registro de arte](identidad/iconos/pendientes.md) |
 | PHY, DIG, COM-02 a COM-08 | Pendiente (hay guion de ceremonia) | [ceremonia](comunicacion/ceremonia.md) |

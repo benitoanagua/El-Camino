@@ -1,4 +1,14 @@
 # Cambios
+
+## Pausa y consolidación de identidad visual — 2026-12-30
+- Registrado el estado de pausa y el punto de reanudación del proyecto.
+- Consolidada la dirección de iconografía Cyberpunk × Anime RPG, con enfoque de sticker coleccionable, juvenil, épico y tecnológico.
+- Definida una palabra visual única por cada una de las 16 insignias, sin modificar los nombres oficiales de los logros del programa.
+- Fijada la entrega de iconografía en una sola versión principal a color por pieza, en PNG con transparencia real. Las variantes se dejan para manipulación manual posterior.
+- Eliminadas contradicciones documentales que ofrecían SVG o pedían variantes monocromáticas/invertidas de las nuevas insignias.
+- Aclarado que los tableros de referencia generados son exploraciones de estilo, no las 16 artes maestras finales.
+- No se modificaron imágenes ni activos binarios en esta consolidación.
+
 ## Gobernanza y puesta en marcha
 - Documentadas las responsabilidades y límites de Dirección, líder, Consejo, maestros e integrantes.
 - Formalizadas como propuestas pendientes de aprobación la composición y mecánica del Consejo, con reglas de conflicto de interés, recusación y suplencia.
@@ -6,7 +16,6 @@
 - Aclarado el uso provisional y controlado de la Bitácora hasta que Dirección seleccione la herramienta oficial.
 - Reforzados en el Manual del Maestro los límites de validación, autoridad y confidencialidad.
 
-# Cambios
 ## Segunda pasada de saneamiento
 - Aclarado el avance a Guardián y Maestro: los logros se validan según el procedimiento ordinario; el Consejo aprueba el paso a Maestro.
 - Ajustada la ficha de evaluación para aplicar el periodo de evidencia específico de cada logro y no imponer una regla temporal universal.
@@ -16,14 +25,12 @@
 - Documentado el uso de Arial Narrow y Arial como sustitutos compatibles en Office, sin cambiar las fuentes maestras Barlow Condensed e Inter.
 - Añadida la generación DOCX del certificado para acompañar la salida PDF.
 
-# Cambios
 ## Limpieza de repositorio
 - Retirados los recortes PNG de iconografía derivados de la lámina 3.0 y la lámina obsoleta; no eran artes maestras ni material de producción.
 - Actualizados los documentos de identidad y entregables para reflejar que las 16 artes siguen pendientes de creación/aprobación.
 
 ## 3.3 (propuesta)
 - Nueva línea gráfica: riel lateral, títulos condensados y bloques de color, con los mismos colores.
-- PDF con XeLaTeX en lugar de ReportLab; guías y certificado en PDF.
 - Fichas en Word; presentación y Bitácora con el mismo estilo.
 - Barlow Condensed reemplaza a Manrope.
 

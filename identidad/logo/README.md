@@ -1,19 +1,24 @@
 # Logotipo e insignia — Concepto C
 
-Familia de activos del sistema de identidad. **El formato de trabajo y entrega para el logotipo es exclusivamente PNG. No crear ni mantener variantes SVG.** Los artes actuales son provisionales y no deben considerarse aprobados para producción.
+Familia de activos de El Camino. **El formato de trabajo y entrega es exclusivamente PNG. No crear ni mantener archivos SVG.**
 
-## Composición principal
+**Estado visual: en revisión.** El usuario indicó que los lockups y exportaciones actuales no son aceptables como resultado final. Los archivos existentes se conservan como material de referencia, pero no deben considerarse artes aprobadas ni usarse para fabricación hasta una nueva revisión visual.
 
+## Archivos existentes
+
+### Composición principal
 - `principal/el-camino-principal-color.png`: composición principal a color.
 - `variantes/el-camino-principal-monocromo.png`: composición completa monocromática.
-- `variantes/el-camino-invertido.png`: composición blanca para fondos oscuros, con transparencia.
+- `variantes/el-camino-invertido.png`: composición blanca para fondos oscuros.
 
-## Símbolo independiente
-
+### Símbolo independiente
 - `simbolo/el-camino-simbolo-color.png`: insignia independiente a color.
 - `simbolo/el-camino-simbolo-monocromo.png`: insignia independiente monocromática.
 
-## Paleta de la insignia
+### Recurso institucional
+- `mamaya-tech.png`: original corporativo de Mamaya Tech. Mantener intacto.
+
+## Paleta presente en los borradores
 
 | Color | HEX |
 |---|---|
@@ -23,14 +28,14 @@ Familia de activos del sistema de identidad. **El formato de trabajo y entrega p
 | Acento | `#F5821F` |
 | Blanco invertido | `#FFFFFF` |
 
-Esta paleta corresponde al logotipo. Los colores de las cuatro etapas del programa permanecen definidos por separado en `identidad/tokens.json`.
+Esta es la paleta observada en los borradores de logotipo, no una sustitución de los tokens generales del programa definidos en `identidad/tokens.json`.
 
-## Reglas y estado
-
-- Mantener los archivos de marca en PNG; no exportar, solicitar ni añadir SVG.
-- Las variantes deben conservar la misma composición, proporciones y calidad de borde.
-- La variante invertida debe tener elementos blancos y transparencia real; no debe incluir un fondo blanco ni oscuro.
-- No degradar los bordes mediante escalados repetidos ni capturas de pantalla.
-- No deformar, recolorear ni reconstruir el escudo sin una revisión visual del arte.
-- La firma «MAMAYA TECH» de estas composiciones es tipográfica y provisional. No es el logotipo corporativo oficial. El PNG original se conserva intacto en `mamaya-tech.png` y deberá usarse en composiciones corporativas finales cuando corresponda.
-- Los artes actuales quedan en revisión. No fabricar piezas ni tratarlos como versión final hasta aprobar la calidad del símbolo, el nombre y la variante invertida.
+## Reglas y pendientes
+- Conservar PNG como único formato de trabajo y entrega de los activos de marca.
+- No convertir capturas ni reescalar repetidamente para fabricar nuevos maestros.
+- Mantener composición, proporciones, bordes limpios y transparencia verificable al rehacer los artes.
+- La variante invertida debe ser blanca sobre transparencia, sin un fondo blanco ni oscuro incrustado.
+- La firma «MAMAYA TECH» de composiciones anteriores es tipográfica y provisional; no es el logotipo corporativo oficial.
+- No modificar `mamaya-tech.png`.
+- Antes de aprobar el logotipo habrá que revisar símbolo, nombre, firma institucional, bordes, tamaños y fondos de aplicación.
+- No fabricar piezas con los borradores actuales.

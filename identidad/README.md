@@ -1,73 +1,58 @@
 # Identidad visual
 
-## Estado de definición
+## Estado del proyecto
 
-La dirección visual seleccionada para el logotipo de El Camino es **Concepto C — Insignia**: un escudo institucional contemporáneo que integra una estrella de orientación, montañas y un camino en espacio negativo.
+**Estado: PAUSADO.** La dirección de iconografía está definida a nivel conceptual, pero todavía no hay una colección de 16 artes individuales aprobados. Los tableros de estilo generados durante la exploración son referencias; no son archivos maestros ni autorizan producción.
 
-La familia PNG está incorporada en `identidad/logo/` y agrupada en tres carpetas: `principal/`, `variantes/` y `simbolo/`. Los archivos se han normalizado para eliminar los bordes irregulares de las primeras exportaciones. Son artes de revisión; la aprobación de producción sigue pendiente.
+El logotipo y sus composiciones PNG actuales permanecen en revisión visual. No deben tratarse como artes finales ni fabricarse piezas a partir de ellos hasta resolver los defectos de composición, nitidez y consistencia señalados durante la revisión.
 
-## Formato maestro
+## Formato de trabajo
 
-El formato de trabajo aprobado para el logotipo es **PNG con transparencia real (canal alfa / RGBA)**.
+Los activos de marca e ilustración se trabajan y entregan **exclusivamente en PNG**. No crear, solicitar, mantener ni entregar SVG. Los archivos PNG que necesiten transparencia deben llevar canal alfa real; no se debe simular con un fondo blanco o cuadriculado.
 
-- No simular transparencia con fondos blancos o cuadriculados.
-- Conservar el símbolo independiente para aplicarlo sin el nombre.
-- Mantener masas de color sólidas y suficiente separación entre estrella, montañas y camino.
-- La variante invertida es blanca pura (`#FFFFFF`) y transparente. No incluye un fondo de color: debe colocarse sobre una superficie oscura.
-- La composición monocromática principal usa tinta carbón.
-- Para impresión de gran formato se preparará una salida de producción adecuada después de aprobar el arte maestro.
+Para iconografía, la entrega acordada es una sola versión principal a color por insignia. Las versiones monocromáticas, invertidas y simplificadas quedan fuera del alcance de esta etapa; el usuario las preparará manualmente si las necesita.
 
-Consulta el [catálogo de logotipo e insignia](logo/README.md) para ver los nombres de archivo y sus usos.
+## Arquitectura y dirección de marca
 
-## Dirección de marca
+- El Camino es una marca propia respaldada por Mamaya Tech.
+- El logotipo original de Mamaya Tech se conserva sin modificaciones. El archivo corporativo `logo/mamaya-tech.png` no se debe reconstruir, recolorear ni retocar.
+- El símbolo de El Camino mantiene los conceptos de camino, horizonte y orientación.
+- La línea documental de la marca es editorial e institucional; la colección de insignias utiliza un lenguaje visual propio, más expresivo y coleccionable.
+- Tipografías del sistema: Barlow Condensed para titulares y rótulos; Inter para textos e interfaces.
 
-- Personalidad: editorial institucional, sobria y contemporánea.
-- Arquitectura: marca propia El Camino respaldada por Mamaya Tech.
-- Logotipo original de Mamaya Tech: conservarlo sin modificaciones. La firma tipográfica que aparece en las primeras composiciones es provisional y no reemplaza el original corporativo.
-- Símbolo: camino, horizonte y orientación.
-- Tipografías del sistema: Barlow Condensed para títulos e identidad; Inter para textos e interfaces.
+## Paleta oficial del sistema
 
-## Paleta de marca de la insignia
-
-La paleta del logotipo, tomada de la referencia visual seleccionada, es:
+Los valores de sistema proceden de [tokens.json](tokens.json). El color cian neón de la iconografía es un acento secundario de exploración; no cambia los tokens oficiales ni se convierte en un color de etapa.
 
 | Color | Valor | Uso |
 |---|---|---|
-| Carbón | #1F2A2D | Contorno y tipografía |
-| Teal | #0F766E | Montañas y planos principales |
-| Arena | #E9E2D5 | Cielo y camino |
-| Naranja | #F5821F | Estrella y acento focal |
-| Blanco | #FFFFFF | Elementos de la variante invertida |
-
-Esta paleta de marca es independiente de los colores de las etapas del programa, que se mantienen en [tokens.json](tokens.json). Los valores corporativos de Mamaya Tech deben confirmarse con el original oficial antes de impresión.
-
-## Reglas de uso
-
-- No fusionar ni modificar el logotipo de Mamaya Tech.
-- No usar el naranja como color de etapa.
-- Mantener contraste y legibilidad en fondos claros y oscuros.
-- Usar el símbolo independiente para aplicaciones pequeñas; elegir la versión a color o monocromática según el contraste del fondo.
-- Aplicar la variante invertida blanca únicamente sobre fondos oscuros; no añadirle un fondo al archivo.
-- No fabricar piezas antes de aprobar sus artes.
-
-## Pendientes del logotipo
-
-1. Validar los lockups y el símbolo en tamaños grandes y pequeños.
-2. Completar pruebas de tamaño mínimo, contraste y reproducción.
-3. Sustituir la firma tipográfica provisional por el recurso original de Mamaya Tech en las composiciones corporativas que lo requieran.
-4. Preparar archivos de producción y probarlos con imprenta.
-5. Documentar área de seguridad, tamaño mínimo y fondos permitidos.
-
-## Flujo de trabajo
-
-Los cambios de identidad visual se desarrollarán directamente en la rama `main`. No crear una rama de identidad separada para esta etapa.
+| Arena | #C8A477 | Etapa Iniciado |
+| Azul | #176477 | Etapa Aprendiz |
+| Verde | #287653 | Etapa Guardián |
+| Carbón | #292C2D | Etapa Maestro y texto principal |
+| Marfil | #F5F1E8 | Superficie principal |
+| Naranja Mamaya | #F5821F | Acento puntual |
+| Gris Mamaya | #334646 | Firma y elementos institucionales |
 
 ## Iconografía
 
-Consulta el [sistema iconográfico](iconografia.md) y el [registro de arte pendiente](iconos/pendientes.md). Las especificaciones conceptuales se conservan; las ilustraciones anteriores se retiraron y deberán rehacerse en PNG dentro de la dirección aprobada.
+La dirección acordada es **Cyberpunk × Anime RPG**, con personalidad juvenil, épica y tecnológica. Cada emblema debe parecer un sticker coleccionable apto para laptop: silueta fuerte, borde blanco/marfil de troquel, contorno definido, sombreado tipo cel y detalles de energía/circuitos/holografía controlados.
 
-## Archivos
+Cada una de las 16 piezas debe llevar exactamente una palabra en español, integrada en una banda o placa legible. Los nombres oficiales del programa no se cambian; las palabras visibles son rótulos gráficos propuestos.
 
-- [Catálogo de logotipo e insignia](logo/README.md).
-- [Registro de arte pendiente](iconos/pendientes.md).
-- Fuentes Barlow Condensed e Inter en `fuentes/`, con sus licencias OFL.
+Consulta:
+- [Sistema iconográfico](iconografia.md).
+- [Catálogo de las 16 piezas y palabras](iconos/README.md).
+- [Registro de pendientes y reanudación](iconos/pendientes.md).
+
+## Logotipo
+
+El catálogo y estado de los PNG existentes están en [logo/README.md](logo/README.md). Los archivos actuales están en revisión, no aprobados para producción. La paleta de los borradores de logotipo no reemplaza los tokens oficiales del programa.
+
+## Línea gráfica documental
+
+La línea de `identidad/linea-grafica.md` gobierna documentos, presentaciones y piezas institucionales. No sustituye ni limita la dirección Cyberpunk × Anime RPG de las insignias.
+
+## Regla de aprobación
+
+No fabricar adhesivos, pines, llaveros, portacredenciales ni otras piezas antes de revisar y aprobar los PNG maestros, su legibilidad, su transparencia y la prueba física correspondiente.
